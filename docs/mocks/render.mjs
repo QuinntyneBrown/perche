@@ -60,7 +60,7 @@ function head(title, meta = '', base = '') {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · perche</title>
+<title>${title} · perché</title>
 ${meta}
 <link rel="stylesheet" href="${base}assets/tokens.css">
 <link rel="stylesheet" href="${base}assets/ui.css">
@@ -87,7 +87,7 @@ function snapshot(file) {
 <meta name="mock:kind" content="${screen.kind}">
 <meta name="mock:state" content="${state}">
 <meta name="mock:requirements" content="${screen.requirements.join(' ')}">
-<meta name="description" content="${title} in the perche offline walkthrough.">`;
+<meta name="description" content="${title} in the perché offline walkthrough.">`;
   const note = ['starting', 'thinking', 'downloading', 'finishing', 'checking', 'loading'].includes(design)
     ? 'Paused for inspection. Choose another state to advance.'
     : 'Scripted interview · Use fictional text';

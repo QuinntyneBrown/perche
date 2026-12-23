@@ -1,4 +1,4 @@
-# perche HTML mocks
+# perché HTML mocks
 
 Open [the gallery](index.html) from disk with JavaScript enabled. Keep `docs/` and `web/fonts/` together. **Try the interview** starts at model setup. The 27 Draft, 23 Interview and 14 Review links open fixed states from the [design index](../designs.md). The [design manual](pages/manual/default.html) and nine additional examples bring the set to 74 snapshots across 10 screen groups.
 

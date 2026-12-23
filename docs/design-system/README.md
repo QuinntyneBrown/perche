@@ -1,4 +1,4 @@
-# Perche design system
+# Perché design system
 
 Extracted on 22 December 2026 from [the gallery](../mocks/README.md). Open [the offline reference](index.html) in a browser. Run `python3 docs/design-system/render.py` from the repository to refresh the HTML. The catalog uses the checked-in skill references.
 

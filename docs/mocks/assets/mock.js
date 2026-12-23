@@ -118,7 +118,7 @@
     clearTimeout(timer);
     close();
     v = I.start(screen, state);
-    document.title = screen[0].toUpperCase() + screen.slice(1) + ' · perche';
+    document.title = screen[0].toUpperCase() + screen.slice(1) + ' · perché';
     $('.mock-bar summary').textContent = 'Restart from ' + app.dataset.screen;
     $('.mock-note').textContent = 'Scripted interview · Use fictional text';
     if (s) v.s = s;

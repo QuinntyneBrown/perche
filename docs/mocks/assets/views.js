@@ -29,7 +29,7 @@ globalThis.percheViews = (() => {
   const button = (action, label, cls = '', name = '', off = false) =>
     `<button type="button" data-action="${action}" class="${cls}"${name ? ` aria-label="${esc(name)}" title="${esc(name)}"` : ''}${off ? ' disabled' : ''}>${label}</button>`;
   const art = (type = 'logo', base = '../../../assets/') =>
-    `<span class="${type === 'logo' ? 'identity' : type}"><img class="light" alt="perche" src="${base}${type}-light.svg"><img class="dark" alt="perche" src="${base}${type}-dark.svg"></span>`;
+    `<span class="${type === 'logo' ? 'identity' : type}"><img class="light" alt="perché" src="${base}${type}-light.svg"><img class="dark" alt="perché" src="${base}${type}-dark.svg"></span>`;
   const theme = button('theme', icon('moon') + icon('sun'), 'tool', 'Use dark theme');
   const privacy = `<p class="privacy">${icon('lock')}On this device only · Reloading clears this tab</p>`;
   const sketch = `<svg class="sketch" viewBox="0 0 290 102" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
@@ -371,7 +371,7 @@ globalThis.percheViews = (() => {
     return `<main id="main" class="system">
     <header class="row apart">${art()}<div class="row"><h1 class="eyebrow">Design manual · 01</h1>${theme}</div></header>
     <section class="flag"><div class="stamp" aria-hidden="true"></div>
-     <div class="eyebrow">01 / The signature</div><span class="identity signature" role="img" aria-label="perche"></span>
+     <div class="eyebrow">01 / The signature</div><span class="identity signature" role="img" aria-label="perché"></span>
      <p>A little friction for a better decision.</p>
     </section>
     <div class="samples">${['Mark', 'Wordmark', 'Lockup'].map((label, i) => `<div>${art(['mark', 'wordmark', 'logo'][i])}<p>${label} <span>${[16, 72, 104][i]} px minimum</span></p></div>`).join('')}</div>
