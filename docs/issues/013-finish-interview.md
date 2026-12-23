@@ -14,6 +14,6 @@ None.
 
 - [x] [014 — Track challenge evidence and decision history](014-decision-state.md)
 - [x] [015 — Prepare and recover a local draft](015-draft-setup.md)
-- [ ] [016 — Answer and inspect decisions](016-answer-round.md)
+- [x] [016 — Answer and inspect decisions](016-answer-round.md)
 - [ ] [017 — Correct, confirm and copy the review](017-review.md)
 - [ ] [018 — Verify parity, privacy and access](018-verify.md)

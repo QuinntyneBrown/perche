@@ -38,6 +38,9 @@ async function device(page, outputs, status = 'available') {
           async prompt(text) {
             window.inputs.push(text);
             const output = outputs.shift();
+            if (output === 'wait') return new Promise(resolve => {
+              window.release = () => resolve(JSON.stringify(outputs.shift()));
+            });
             if (output === 'error') throw Error('Generation');
             return JSON.stringify(output);
           },
@@ -53,7 +56,7 @@ async function device(page, outputs, status = 'available') {
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const draft = page => page.getByRole('textbox', { name: 'Your draft' });
 const start = page => button(page, 'Start the interview');
-const next = page => button(page, 'Continue');
+const next = page => button(page, 'Send answers');
 async function layout(page, name) {
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -74,15 +77,20 @@ test('keyboard interview waits, adapts, reviews and confirms without requests', 
   page.on('request', request => requests.push(request.url()));
   await draft(page).fill('Should I build a booking tool?');
   await draft(page).press('Control+Enter');
-  await expect(page.getByRole('heading', { name: 'Round 1' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: '2 questions you can answer now' })).toBeFocused();
   const answers = page.getByRole('textbox');
   await expect(answers).toHaveCount(2);
-  await expect(page.getByText('First price')).toBeHidden();
+  await expect(page.locator('.prompt')).not.toContainText(['What price will you test?']);
   await layout(page, 'round');
   await accessible(page);
-  await button(page, 'Accept recommendation').first().press('Enter');
-  await expect(answers.first()).toHaveValue('Yes');
-  await answers.nth(1).fill('Three deposits');
+  await answers.first().fill('My audience');
+  await button(page, 'Yes, question 1').press('Enter');
+  await expect(answers).toHaveCount(1);
+  await button(page, 'Change, question 1').press('Enter');
+  await expect(answers.first()).toHaveValue('My audience');
+  await button(page, 'Yes, question 1').click();
+  await answers.first().fill('Three deposits');
+  await expect(page.getByText('2 of 2 answered')).toBeVisible();
   expect(await page.evaluate(() => window.inputs.length)).toBe(1);
   await next(page).click();
   await expect(page.getByText('What would café owners pay for a pilot?')).toBeVisible();
@@ -123,10 +131,10 @@ test('partial answers, revision and reset preserve the correct decisions', async
   await page.getByRole('textbox').fill('Bookshops');
   await button(page, 'Update answer').click();
   await expect(page.getByRole('textbox')).toHaveCount(1);
-  await expect(page.getByText('First price')).toBeVisible();
+  await expect(page.getByRole('heading', { name: /café owners pay/ })).toBeVisible();
   await button(page, 'Start over').click();
   await page.keyboard.press('Escape');
-  await expect(page.getByText('First price')).toBeVisible();
+  await expect(page.getByRole('heading', { name: /café owners pay/ })).toBeVisible();
   await button(page, 'Start over').click();
   await button(page, 'Clear answers').click();
   await expect(draft(page)).toHaveValue(/smaller company/);
@@ -149,7 +157,7 @@ test('setup is opt-in, progress is visible and cancellation preserves the draft'
   expect(await page.evaluate(() => window.inputs)).toEqual([]);
   await start(page).click();
   expect(await page.evaluate(() => JSON.parse(window.inputs[0]).idea)).toBe('Edited during setup');
-  await expect(page.getByText('Round 1')).toBeVisible();
+  await expect(page.getByText('2 questions you can answer now')).toBeVisible();
 });
 
 test('missing model gives clear guidance and preserves the draft at 320px', async ({ page }) => {
@@ -179,11 +187,11 @@ test('setup and generation errors retain text, safely render replies and allow r
   await fields.first().fill('Shops');
   await fields.last().fill('Yes');
   await next(page).click();
-  await expect(page.getByRole('alert')).toContainText('try again');
+  await expect(page.getByRole('alert')).toContainText('replies');
   await expect(fields.first()).toHaveValue('Shops');
   await expect(fields.last()).toHaveValue('Yes');
-  await next(page).click();
-  await expect(page.getByText('Round 2')).toBeVisible();
+  await button(page, 'Send again').click();
+  await expect(page.getByText('1 question you can answer now')).toBeVisible();
 });
 
 test('help and dark mode work by keyboard', async ({ page }) => {
@@ -257,4 +265,61 @@ test('L2-002–004, L2-012: type through probe, copy, recheck and recover a down
   await button(page, 'Try the download again').click();
   await expect(start(page)).toBeVisible();
   await expect(draft(page)).toHaveValue('edited');
+});
+
+test('L2-007–009, L2-023: inspect and reopen a chain without losing an independent reply', async ({ page }) => {
+  const plan = { ...first, decisions: [...first.decisions,
+    decision('offer', 'Offer', 'Which offer?', 'Trial', ['cost']),
+    decision('more', 'Next', 'Next step?', 'Ask', ['offer']),
+    decision('old', 'Obsolete', 'Obsolete?', 'Skip', ['offer'])] };
+  const unchanged = { ...first, decisions: [] };
+  await device(page, [plan, { ...followUp, retire: ['old'] }, unchanged, unchanged, unchanged, unchanged, unchanged]);
+  await draft(page).fill('test');
+  await start(page).click();
+  for (const n of [1, 2, 3, 4]) {
+    await button(page, 'Yes, question ' + n).click();
+    if (n !== 1) await next(page).click();
+  }
+  await page.getByRole('textbox').fill('preserve me');
+  if (page.viewportSize().width < 1024) await page.getByText('4 of 5 settled').click();
+  await button(page, 'Inspect decisions').click();
+  await expect(page.getByText('No longer needed: Obsolete.')).toBeVisible();
+  await button(page, 'Reopen First audience · affects 2 other decisions').click();
+  await expect(page.getByText('1 of 5 settled')).toBeVisible();
+  await expect(button(page, 'Yes, question 1')).toBeVisible();
+  await expect(page.getByText(/Still open/)).toBeVisible();
+  for (const n of [1, 3, 4]) {
+    await button(page, 'Yes, question ' + n).click();
+    await next(page).click();
+  }
+  await expect(page.getByRole('textbox')).toHaveValue('preserve me');
+});
+
+test('L2-008, L2-009, L2-013: stop a late turn, reject and redirect a proposal', async ({ page }) => {
+  const retry = { ...first, decisions: [
+    decision('what', 'Success signal', 'How will schools show demand?', 'Get a signed order.')] };
+  const price = { ...first, decisions: [
+    decision('cost', 'First price', 'What can schools pay?', 'Test $30.', ['who', 'what'])] };
+  await device(page, ['wait', first, first, 'wait', followUp, retry, price]);
+  await draft(page).fill('pilot');
+  await start(page).click();
+  await button(page, 'Back to draft').click();
+  await page.evaluate(() => window.release());
+  await expect(draft(page)).toHaveValue('pilot');
+  await start(page).click();
+  const fields = page.getByRole('textbox');
+  await fields.first().fill('Schools');
+  await fields.last().fill('no');
+  await next(page).click();
+  await expect(fields.first()).toBeDisabled();
+  await button(page, 'Stop').click();
+  await page.evaluate(() => window.release());
+  await expect(fields.first()).toHaveValue('Schools');
+  await next(page).click();
+  await expect(page.getByText('Get a signed order.')).toBeVisible();
+  await expect(fields).toHaveCount(1);
+  await fields.fill('yes');
+  await next(page).click();
+  await expect(page.getByRole('heading', { name: /What can schools pay/ })).toBeVisible();
+  await expect(fields).toHaveCount(1);
 });

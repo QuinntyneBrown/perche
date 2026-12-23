@@ -1,13 +1,15 @@
-import { respond, revise, confirm } from './interview.js';
+import { frontier, revise, confirm } from './interview.js';
 import { interview } from './model.js';
-import { $, button, modal, showRound, showReview, showEditor } from './ui.js';
+import { $, button, modal, showReview, showEditor } from './ui.js';
 
+import { showRound } from './round.js';
 import { setupDraft } from './draft.js';
 
 const error = $('#error');
 const dialog = $('dialog');
 const draft = setupDraft(generate, stop);
-let state, active;
+let state, active, roundBusy;
+const pending = new Map();
 let dark = matchMedia('(prefers-color-scheme: dark)').matches;
 function theme() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -28,7 +30,8 @@ async function copy(text, control) {
 function reset() {
   dialog.close();
   const blank = state.confirmed;
-  state = undefined;
+  state = roundBusy = undefined;
+  pending.clear();
   $('#current').replaceChildren();
   $('#original p').textContent = '';
   $('#exchange').hidden = $('#reset').hidden = true;
@@ -44,6 +47,9 @@ function render() {
   $('#guide').hidden = $('#support').hidden = $('#home').hidden = true;
   $('#exchange').hidden = false;
   $('#reset').hidden = state.confirmed;
+  $('#exchange').className = state.summary ? 'wrap' : '';
+  $('#stage').hidden = $('#original').hidden = !state.summary;
+  roundBusy = undefined;
   $('#original').open = false;
   $('#original p').textContent = state.idea;
   error.hidden = true;
@@ -60,12 +66,10 @@ function render() {
       render();
     }, reset, copy);
   } else {
-    showRound(state, answers => {
-      if (!Object.values(answers).some(value => value.trim())) {
-        return warn('Answer at least one question to continue.');
-      }
-      generate(respond(state, answers));
-    });
+    roundBusy = showRound(state, pending, next => {
+      state = next;
+      render();
+    }, generate, stop);
   }
 }
 
@@ -75,7 +79,9 @@ function warn(message) {
   error.scrollIntoView({ block: 'nearest' });
 }
 
-function busy(value) {
+function busy(value, failed) {
+  $('#reset').disabled = value;
+  if (roundBusy) return roundBusy(value, failed);
   for (const input of document.querySelectorAll('#current button, #current textarea, #reset')) {
     input.disabled = value;
   }
@@ -92,7 +98,7 @@ function stop() {
   active = undefined;
   if (state) busy(false);
   else draft.show('available');
-  $('main div:not([hidden]) textarea:not([readonly])')?.focus();
+  $(state ? '#current textarea:enabled, #current button:enabled' : '#draft')?.focus();
 }
 $('#cancel').onclick = stop;
 
@@ -107,13 +113,16 @@ async function generate(turn) {
     if (active !== request) return;
     active = undefined;
     if (!state) return draft.show('failed');
-    busy(false);
+    busy(false, true);
+    if (roundBusy) return;
     warn('The model couldn’t complete this round. Your text is here. Please try again.');
     return;
   }
   if (active !== request) return;
   active = undefined;
   if (state) busy(false);
+  // A reopened prerequisite may have temporarily hidden an unsent reply.
+  if (roundBusy) for (const item of frontier(state)) pending.delete(item.id);
   state = next;
   render();
 }

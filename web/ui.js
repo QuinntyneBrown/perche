@@ -1,5 +1,3 @@
-import { frontier } from './interview.js';
-
 export const $ = selector => document.querySelector(selector);
 
 export function element(tag, className, text) {
@@ -41,7 +39,7 @@ export function showStage(title, ...nodes) {
   window.scrollTo(0, 0);
 }
 
-function field(id, label, placeholder) {
+export function field(id, label, placeholder) {
   const input = element('textarea');
   input.id = id;
   input.rows = 2;
@@ -62,45 +60,20 @@ function submit(label, symbol) {
   return control;
 }
 
-function question(item, index) {
-  const card = element('section', 'paper question');
-  const title = element('h2', '', item.title);
-  title.prepend(element('span', 'number', String(index + 1)));
-  const suggestion = element('div', 'suggestion');
-  const { input, caption } = field('answer-' + index, 'Your answer', 'Type “yes” or give your own answer…');
-  const body = element('p', 'prompt', item.question);
-  body.id = 'question-' + index;
-  input.setAttribute('aria-describedby', body.id + ' recommendation-' + index);
-  const recommended = element('p', '', item.recommendation);
-  recommended.id = 'recommendation-' + index;
-  const accept = button('Accept recommendation', 'accept', () => {
-    input.value = 'Yes';
-    input.focus();
-  });
-  accept.prepend(icon('check'));
-  suggestion.append(element('strong', '', 'Recommendation'), recommended, accept);
-  card.append(title, body, suggestion, caption, input);
-  return { card, input };
+export function group(tag, className, ...children) {
+  const node = element(tag, className);
+  node.append(...children);
+  return node;
 }
 
-export function showRound(state, send) {
-  const form = element('form');
-  const intro = element('p', 'lead', 'Answer what you can. Leave a question blank to revisit it later.');
-  const fields = frontier(state).map((item, index) => {
-    const { card, input } = question(item, index);
-    form.append(card);
-    return [item.id, input];
-  });
-  const actions = element('div', 'actions');
-  const count = state.decisions.filter(d => d.answer).length;
-  actions.append(element('span', 'muted', count ? count + (count === 1 ? ' decision settled' : ' decisions settled') : ''),
-    submit('Continue', 'arrow'));
-  form.append(actions);
-  form.onsubmit = event => {
-    event.preventDefault();
-    send(Object.fromEntries(fields.map(([key, input]) => [key, input.value])));
-  };
-  showStage('Round ' + state.round, intro, form);
+export function dock(...controls) {
+  return group('div', 'dock', group('div', 'wrap', group('div', 'reading row between', ...controls)));
+}
+
+export function focusStage(title) {
+  title.tabIndex = -1;
+  title.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
 }
 
 export function showReview(state, edit, confirm, restart, copy) {
