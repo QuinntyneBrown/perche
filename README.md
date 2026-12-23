@@ -1,12 +1,27 @@
 # perche
 
-Stress-test an idea, plan or decision in a private interview. Describe what you’re considering, answer a round of questions, and review the decisions you’ve reached.
+Stress-test an idea, plan, or decision in a private interview. Describe what you’re considering, answer a round of questions, and review the decisions you’ve reached.
 
-[Project brief](docs/project-brief.md) · [Intended site](https://perche.dev) · [Interview rules](.agents/skills/grilling/SKILL.md)
+Suppose you want to launch a paid newsletter. Before asking what price to test, perche might ask which readers you can reach. If you change your audience during review, perche reopens the decisions that depended on it.
+
+## What works today
+
+Interviews run in English using your browser’s on-device [Prompt API](https://developer.chrome.com/docs/ai/prompt-api). The app sends no prompts or answers to a server. It needs no account, API key, or cloud model. The interviewer can suggest ways to test an assumption, but it can’t look up facts for you.
+
+**Reloading or closing the tab clears the interview.** Copy anything you want to keep. If setup or generation fails, you can edit your text and try again in the same tab.
+
+The [engineering requirements](docs/specs/L2.md) set targets for response time and screen widths beyond the automated suite. Live model quality and screen reader behavior also need separate checks.
+
+The [project brief](docs/project-brief.md) lists `https://perche.dev` as the intended site. Deployment and DNS are outside the project scope.
+
+## Prerequisites
+
+- **Development** — Use Git and Node.js **22.12 or newer** with npm. The [app](package.json) supports Node.js 22+, but the [locked version of `@axe-core/playwright`](package-lock.json) requires 22.12+ for accessibility tests.
+- **Live interviews** — Use a browser that exposes `LanguageModel`, such as desktop Chrome on a [compatible device](https://developer.chrome.com/docs/ai/get-started). The first model download can be several gigabytes. Use an unmetered connection.
 
 ## Run locally
 
-Use Node.js 22.12 or newer. The app has no build step or runtime packages.
+Run these commands from your projects directory.
 
 ```sh
 git clone https://github.com/QuinntyneBrown/perche.git
@@ -14,25 +29,31 @@ cd perche
 npm start
 ```
 
-Open [the local app](http://127.0.0.1:4173/) in a compatible desktop browser. The server only serves static files from [web](web/).
+Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). The [development server](server.js) serves static files from [web/](web/) with no build step or runtime dependencies. You can start it before installing the test tools.
 
-perche checks for the [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) on the device. If setup is needed, enter a draft, choose **Set up AI**, then **Download and start**. The browser manages the model download. See [Chrome’s device and storage requirements](https://developer.chrome.com/docs/ai/get-started) if the model is unavailable. The interface adapts to phone screens, but the browser still needs to support local inference. You can copy a draft to continue on a compatible device.
+### Try an interview
 
-## Try an interview
+Choose **Launch a product** to fill in the newsletter example, or write your own idea. Check the status beside the draft.
 
-> I’m thinking about launching a paid newsletter for independent designers. How can I tell if it’s worth the time?
+| Status | Next step |
+| --- | --- |
+| AI ready | Choose **Start interview**. |
+| Setup needed | Choose **Set up AI**, then **Download and start**. The browser manages the download. You can cancel and keep your draft. |
+| Downloading AI | Choose **Set up AI**, then **View progress** to follow an existing download. |
+| AI unavailable | Choose **Check support** for guidance. You can still compose an idea on a phone and use **Copy draft** to take it to a compatible device. |
+| AI check failed | Choose **Check support**, then **Check again** to retry. |
 
-A first question might ask which designers you can reach. If you agree with its suggested audience, type **yes** or select **Accept recommendation**. Otherwise write your own answer. Leave a question blank to revisit it after answering others. Choose **Continue** or press **Ctrl+Enter** or **⌘+Enter**.
+1. Answer at least one numbered question. Type **yes** or choose **Accept recommendation** to use a suggestion. You can also write your own answer or leave a question blank to revisit it.
+2. Choose **Continue** or press **Ctrl+Enter** or **⌘+Enter**. Each round shows the open questions whose prerequisites are settled.
+3. Review the summary and decisions. To correct an answer, choose **Edit**, then **Update answer**. When you’re satisfied, choose **Confirm summary**, then **Copy summary** to keep the idea, summary, and answers.
 
-The next round might ask how to test demand with that audience. When every decision has an answer, review the summary. Editing an answer reopens decisions that rely on it. Confirm when the summary reflects your choices, then copy it if you want to keep it.
+## Local development
 
-## How it works
+Keep `npm start` running while you edit files in `web/`. Reload the page to see changes. Restart the server after editing `server.js`. To use another port, set the `PORT` environment variable before starting the server. Leave port 4174 free for Playwright.
 
-- [The model adapter](web/model.js) adapts [grill-me](.agents/skills/grill-me/SKILL.md) and [grilling](.agents/skills/grilling/SKILL.md) for an English text interview. It uses a new on-device session for each round and requests a structured update. It cannot research external facts. Check important assumptions before acting.
-- [The decision graph](web/interview.js) validates dependencies, keeps accepted answers, and presents every open question whose prerequisites are settled. The model proposes follow-ups. Only the user can confirm the final summary.
-- [The interface](web/app.js) keeps the interview in tab memory. Reloading clears it. Setup errors, interrupted generation and rejected updates leave the current inputs editable. There is no cloud model, telemetry or remote font service. The page blocks network connections through its content security policy.
+## Testing
 
-## Verify changes
+From the repository root, install the test tools and Chromium’s headless shell, then run both suites.
 
 ```sh
 npm ci
@@ -40,15 +61,30 @@ npx playwright install chromium --only-shell
 npm run check
 ```
 
-Run `npm test` for decision and model unit tests, or `npm run test:browser` for the Playwright suite. The latter starts a separate local server on port 4174. It checks desktop and phone layouts, keyboard controls, accessibility with axe, privacy, cancellation, recovery and the interview flow.
+- `npm test` runs the [decision](tests/interview.test.js) and [model](tests/model.test.js) unit tests. They cover question order, partial replies, revisions, confirmation, and invalid model output.
+- `npm run test:browser` starts its own app server on port 4174. The [Playwright tests](tests/app.spec.js) check desktop and emulated phone layouts, keyboard controls, accessibility with axe, network requests, cancellation, and recovery. [Viewer tests](tests/issues.spec.js) cover issue progress and dependency links.
 
-The suite checks native model availability without initiating a download. Deterministic browser tests supply a simulated `LanguageModel` for setup and generation. To assess the quality of live questions, run the example on an eligible device, give a different audience than the one suggested, and check that subsequent questions reflect the change. Review the final summary against your answers.
+Playwright checks native model availability without starting a download. It simulates `LanguageModel` for downloads and interview responses.
 
-## Credits
+**Manual check for live generation** — Try the newsletter example on a supported device. Specify an audience of your own, such as first-time freelancers. Check that follow-ups reflect that choice, assumptions stay distinct from evidence, and the summary matches your answers and waits for confirmation. Record the outcome without sharing the conversation.
 
-Based on [bozza](https://github.com/QuinntyneBrown/bozza) with skills from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529). See the [MIT license](LICENSE). Bundled Latin fonts [DM Sans](web/fonts/dm-sans-LICENSE.txt) and [Newsreader](web/fonts/newsreader-LICENSE.txt) are distributed under the SIL Open Font License.
+## Documentation and code
 
-## Issues Viewer
+- Start with the [project brief](docs/project-brief.md). The [product requirements](docs/specs/L1.md) map user goals to [engineering acceptance criteria](docs/specs/L2.md).
+- The [technical design](docs/detailed-designs/README.md) describes the intended behavior, including work still to implement or verify. Use the [verification matrix](docs/detailed-designs/verification.md) to find the test cases for each requirement.
+- [web/model.js](web/model.js) adapts [grill-me](.agents/skills/grill-me/SKILL.md) and [grilling](.agents/skills/grilling/SKILL.md) into instructions for a fresh local session each round.
+- [web/interview.js](web/interview.js) validates the model’s proposed changes, tracks answers, and decides which questions can be asked next.
+- [web/app.js](web/app.js) handles setup, cancellation, and the interview flow. [web/ui.js](web/ui.js) renders questions, answer edits, and review.
 
-Run `npm run issues` from the repository root and open http://127.0.0.1:4321.
-See the [issue index](docs/issues/README.md) for numbering, dependencies and completion.
+## Contributing
+
+Track work in numbered Markdown files under `docs/issues/`. [Repository instructions](AGENTS.md) ask contributors to avoid GitHub Issues. Run `npm run issues` from the repository root and open the [Issues Viewer](http://127.0.0.1:4321/). It refreshes as you save.
+
+1. Start a focused branch from the latest `main`. Use a fork if you don’t have write access.
+2. Find the work in the [issue index](docs/issues/README.md). For new work, copy [TEMPLATE.md](docs/issues/TEMPLATE.md) to the next unused `NNN-short-slug.md`. Match the heading to the number and link any dependencies.
+3. For behavior changes, write a failing acceptance test first and reference the relevant L2 IDs. Update the implementation and documentation. Use fictional examples in tests and screenshots.
+4. Run `npm run check`. Check off completed tasks and set the issue status to `Completed` when finished. Open a pull request against `main` linking the issue file. Describe the change, how to try it, and which automated and live checks you ran.
+
+## Credits and license
+
+perche uses the [MIT license](LICENSE). It started from the [bozza](https://github.com/QuinntyneBrown/bozza) template with skills from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529). The bundled [DM Sans](web/fonts/dm-sans-LICENSE.txt) and [Newsreader](web/fonts/newsreader-LICENSE.txt) fonts use the SIL Open Font License.
