@@ -159,10 +159,6 @@ button {background:none;border:0;padding:0;font:inherit;text-align:left}
 .product button:disabled {cursor:default;opacity:.6}
 .product #theme {text-decoration:none}
 .product .own {white-space:pre-wrap}
-.product .icon {display:none}
-.product .paper {margin-block:var(--space-8)}
-.product .primary {background:var(--ink);color:var(--surface);padding:var(--space-3)}
-.product .actions {display:flex;gap:var(--space-4);flex-wrap:wrap}
 .product .rail {max-height:calc(100dvh - var(--reserve));overflow:auto}
 .product .map span {flex-shrink:0}
 .product .dock {z-index:1}

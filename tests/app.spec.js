@@ -104,16 +104,16 @@ test('keyboard interview waits, adapts, reviews and confirms without requests', 
   await expect(page.getByText('Three deposits')).toBeVisible();
   await layout(page, 'review');
   await accessible(page);
-  await button(page, 'Confirm summary').click();
-  await expect(page.getByRole('heading', { name: 'Summary confirmed' })).toBeVisible();
+  await button(page, 'Yes, confirm this').click();
+  await expect(page.getByRole('heading', { name: 'That’s settled.' })).toBeVisible();
   expect(await page.evaluate(() => window.inputs.length)).toBe(3);
   expect(requests).toEqual([]);
-  await button(page, 'New interview').click();
+  await button(page, 'Start a new draft').click();
   await expect(draft(page)).toHaveValue('');
 });
 
 test('partial answers, revision and reset preserve the correct decisions', async ({ page }) => {
-  await device(page, [first, { ...followUp, decisions: [] }, followUp, final, followUp]);
+  await device(page, [first, { ...followUp, decisions: [] }, followUp, final, final]);
   await button(page, 'Decision Taking a smaller salary to lead a team').click();
   await expect(draft(page)).toBeFocused();
   await start(page).click();
@@ -127,9 +127,11 @@ test('partial answers, revision and reset preserve the correct decisions', async
     await page.getByRole('textbox').fill('Yes');
     await next(page).click();
   }
-  await button(page, 'Edit First audience').click();
+  await button(page, 'Change First audience').click();
   await page.getByRole('textbox').fill('Bookshops');
   await button(page, 'Update answer').click();
+  await expect(page.getByRole('status')).toContainText('First price');
+  await button(page, 'Ask me again').click();
   await expect(page.getByRole('textbox')).toHaveCount(1);
   await expect(page.getByRole('heading', { name: /café owners pay/ })).toBeVisible();
   await button(page, 'Start over').click();
@@ -322,4 +324,55 @@ test('L2-008, L2-009, L2-013: stop a late turn, reject and redirect a proposal',
   await next(page).click();
   await expect(page.getByRole('heading', { name: /What can schools pay/ })).toBeVisible();
   await expect(fields).toHaveCount(1);
+});
+
+test('L2-005, L2-010–012, L2-024–025: correct, retry, keep, copy and withdraw consent', async ({ page }) => {
+  const assumptions = [{ claim: 'Designers will pay.', test: 'Ask five readers for preorders.' }];
+  const review = { ...final, summary: 'Preorders test demand but delay launch.', assumptions };
+  const extra = { ...first, decisions: [decision('new', 'Channels', 'Where?', 'Local')] };
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: {
+    async writeText(value) { if (window.savedSummary) throw Error(); window.savedSummary = value; }
+  } }));
+  await device(page, [first, followUp, review, 'error', review, extra, final]);
+  await draft(page).fill('Paid newsletter');
+  await start(page).click();
+  for (const n of [1, 2, 3]) {
+    await button(page, 'Yes, question ' + n).click();
+    if (n !== 1) await next(page).click();
+  }
+  await expect(page.getByText(assumptions[0].test)).toBeVisible();
+  const change = button(page, 'Change First audience');
+  await change.click();
+  const field = page.getByRole('textbox', { name: 'First audience' });
+  await expect(field).toBeFocused();
+  await field.press('Escape');
+  await expect(change).toBeFocused();
+  await change.click();
+  await field.fill('not sure');
+  await field.press('Control+Enter');
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await field.fill('  Designers  ');
+  await field.press('Meta+Enter');
+  await expect(page.getByRole('alert')).toContainText('edit');
+  await expect(field).toHaveValue('  Designers  ');
+  await button(page, 'Try again').click();
+  await expect(change).toBeFocused();
+  await button(page, 'Keep those answers').click();
+  await expect(page.getByText('In your words')).toBeVisible();
+  await button(page, 'Yes, confirm this').click();
+  await button(page, 'Copy summary').click();
+  expect(await page.evaluate(() => window.savedSummary)).toMatch(/Draft.*Paid newsletter.*Decided.*First audience.*Designers.*Not checked yet.*preorders/s);
+  await button(page, 'Copy summary').click();
+  await expect(page.getByRole('alert')).toContainText('manually');
+  await button(page, 'Make a correction').click();
+  await change.click();
+  await field.fill('Builders');
+  await button(page, 'Update answer').click();
+  await expect(button(page, 'Yes, confirm this')).toHaveCount(0);
+  await button(page, 'Answer now').click();
+  await button(page, 'Yes, question 4').click();
+  await next(page).click();
+  await expect(page.getByText('What nobody has checked')).toHaveCount(0);
+  await button(page, 'Yes, confirm this').click();
+  await expect(page.getByRole('heading', { name: 'That’s settled.' })).toBeFocused();
 });
