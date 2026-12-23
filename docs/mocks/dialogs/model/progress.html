@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-device AI · progress — perche</title>
+<meta name="mock:kind" content="dialog">
+<meta name="mock:screen" content="model">
+<meta name="mock:state" content="progress">
+<meta name="mock:requirements" content="L2-002 L2-003 L2-004 L2-012 L2-017 L2-018 L2-019">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+<script defer src="../../assets/mock.js"></script>
+</head>
+<body class="product" data-state="progress">
+<div inert>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="mast"><div class="wrap row between"><strong>perche</strong><nav class="row" aria-label="Interview tools"><a class="" href="../../dialogs/help/default.html" >How it works</a><a class="" href="../../dialogs/model/progress.html" >On-device AI</a></nav></div></header>
+<main id="main" class="wrap">
+<div class="intro"><h1>What do you want to stress-test?</h1>
+<p class="lead">Describe an idea, a plan or a decision in your own words. perche asks about what you haven’t settled yet, a few questions at a time.</p></div>
+<div class="composition">
+<section>
+<div class="row between field"><label for="draft">Your draft</label><a class="" href="../../notifications/draft-notice/success.html" >Copy draft</a></div>
+<textarea id="draft" rows="4" maxlength="4000"  >An app that lets neighbours lend each other tools, so nobody buys a drill they use twice a year. People list what they own and borrowers pay a small fee.</textarea>
+</section>
+<section class="setup stack"><div role="status"><h2>Downloading the model</h2></div>
+<p class="muted">25% downloaded</p><progress value="25" max="100" aria-label="Model download"></progress><p>Keep writing while Chrome downloads the model.</p><div class="row"><a class="choice" href="../../pages/draft/cancelled.html" >Stop download</a></div></section>
+<section><h2 class="small">Or try an example</h2><div class="lines"><a class="example" href="../../pages/draft/default.html" ><span class="muted">Idea</span>Neighbours lending each other tools</a><a class="example" href="../../dialogs/replace/default.html" ><span class="muted">Plan</span>Moving a team to six-week cycles</a><a class="example" href="../../pages/draft/decision.html" ><span class="muted">Decision</span>Taking a smaller salary to lead a team</a></div></section>
+</div></main><footer class="wrap">Prototype. Setup is simulated and the questions are written in advance.</footer>
+</div>
+<dialog class="sheet stack" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+<div class="row between"><h2 id="dialog-title">Finish setting up AI</h2><a class="close-dialog" href="../../pages/draft/downloading.html" >Close</a></div>
+<p role="status">Chrome has already started the download.</p><div class="row"><a class="choice" href="../../pages/draft/downloading.html" >Back</a><a class="action" href="../../pages/draft/finishing.html" >View progress</a></div><aside class="mock-note">Escape returns to the invoking control.</aside><nav class="mock-bar" aria-label="Mock states"><a class="mock-bar__home" href="../../index.html">Gallery</a>
+<strong>On-device AI</strong><ul class="mock-bar__states"><li><a class="" href="../../dialogs/model/default.html" >default</a></li><li><a class="" href="../../dialogs/model/ready.html" >ready</a></li><li><a class="" href="../../dialogs/model/unsupported.html" >unsupported</a></li><li><a class="" href="../../dialogs/model/progress.html" aria-current="page">progress</a></li><li><a class="" href="../../dialogs/model/busy.html" >busy</a></li></ul><button type="button" data-theme-toggle>Theme</button></nav></dialog>
+</body>
+</html>

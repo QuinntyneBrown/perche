@@ -1,0 +1,249 @@
+{
+  "project": "perche",
+  "screens": [
+    {
+      "id": "draft",
+      "title": "Draft",
+      "kind": "page",
+      "requirements": [
+        "L2-001",
+        "L2-002",
+        "L2-003",
+        "L2-004",
+        "L2-012",
+        "L2-013",
+        "L2-014",
+        "L2-015",
+        "L2-022",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "plan",
+        "decision",
+        "invalid",
+        "limit",
+        "loading",
+        "setup",
+        "downloading",
+        "finishing",
+        "interrupted",
+        "unsupported",
+        "error",
+        "starting",
+        "failed",
+        "cancelled"
+      ],
+      "not_applicable": {},
+      "route": "/"
+    },
+    {
+      "id": "interview",
+      "title": "Interview",
+      "kind": "page",
+      "requirements": [
+        "L2-005",
+        "L2-006",
+        "L2-007",
+        "L2-008",
+        "L2-009",
+        "L2-010",
+        "L2-012",
+        "L2-013",
+        "L2-016",
+        "L2-020",
+        "L2-023",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default",
+        "first",
+        "map",
+        "accepted",
+        "custom",
+        "invalid",
+        "partial",
+        "follow-up",
+        "free",
+        "reopened",
+        "last",
+        "loading",
+        "error",
+        "stopped"
+      ],
+      "not_applicable": {
+        "empty": "No open questions leads to Review."
+      },
+      "route": "/"
+    },
+    {
+      "id": "review",
+      "title": "Review",
+      "kind": "page",
+      "requirements": [
+        "L2-010",
+        "L2-011",
+        "L2-015",
+        "L2-016",
+        "L2-024",
+        "L2-025",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default",
+        "edit",
+        "invalid",
+        "loading",
+        "error",
+        "changed",
+        "kept",
+        "new-question",
+        "retired",
+        "simple",
+        "confirmed"
+      ],
+      "not_applicable": {
+        "empty": "Review requires settled decisions."
+      },
+      "route": "/"
+    },
+    {
+      "id": "help",
+      "title": "How it works",
+      "kind": "dialog",
+      "requirements": [
+        "L2-014",
+        "L2-015",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default"
+      ],
+      "not_applicable": {
+        "busy": "The choice takes effect immediately. Any ongoing work appears on the page.",
+        "invalid": "No text input or validation."
+      },
+      "opens_from": "draft"
+    },
+    {
+      "id": "model",
+      "title": "On-device AI",
+      "kind": "dialog",
+      "requirements": [
+        "L2-002",
+        "L2-003",
+        "L2-004",
+        "L2-012",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default",
+        "ready",
+        "unsupported",
+        "progress",
+        "busy"
+      ],
+      "not_applicable": {
+        "invalid": "No text input or validation."
+      },
+      "opens_from": "draft"
+    },
+    {
+      "id": "replace",
+      "title": "Replace draft",
+      "kind": "dialog",
+      "requirements": [
+        "L2-001",
+        "L2-022",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default"
+      ],
+      "not_applicable": {
+        "busy": "The choice takes effect immediately. Any ongoing work appears on the page.",
+        "invalid": "No text input or validation."
+      },
+      "opens_from": "draft"
+    },
+    {
+      "id": "discard",
+      "title": "Start over",
+      "kind": "dialog",
+      "requirements": [
+        "L2-013",
+        "L2-015",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default",
+        "review"
+      ],
+      "not_applicable": {
+        "busy": "The choice takes effect immediately. Any ongoing work appears on the page.",
+        "invalid": "No text input or validation."
+      },
+      "opens_from": "interview"
+    },
+    {
+      "id": "draft-notice",
+      "title": "Draft feedback",
+      "kind": "notification",
+      "requirements": [
+        "L2-001",
+        "L2-002",
+        "L2-012",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "with-action",
+        "persistent"
+      ],
+      "not_applicable": {},
+      "opens_from": "draft"
+    },
+    {
+      "id": "summary-notice",
+      "title": "Summary feedback",
+      "kind": "notification",
+      "requirements": [
+        "L2-011",
+        "L2-015",
+        "L2-025",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "success",
+        "danger"
+      ],
+      "not_applicable": {
+        "info": "The confirmed heading explains local storage.",
+        "warning": "Copying either succeeds or requires manual selection."
+      },
+      "opens_from": "review"
+    }
+  ]
+}
