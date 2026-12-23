@@ -5,6 +5,7 @@
 - [003 — Write the root README](003-root-readme.md)
 - [004 — Rank interview journeys](004-rank-journeys.md)
 - [005 — Link the perche prototype](005-magic-patterns.md)
+- [007 — Align interview requirements with the prototype](007-align-specs.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 

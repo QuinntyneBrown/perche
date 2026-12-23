@@ -1,5 +1,7 @@
 # Requirement and verification matrix
 
+> This matrix describes the implementation at `21244f0`. For current acceptance criteria and numbering, use [L2](../specs/L2.md) and the [traceability table](../specs/L1.md#traceability).
+
 Each row links a [product requirement](../specs/L1.md) to its [engineering requirement](../specs/L2.md), primary design section and prerequisite design IDs. Numbers in the final column match the source acceptance criteria in order. Read down by parent for coverage or look up an engineering ID to find its owner. Dependencies describe implementation order, independent of the user's decision graph. Privacy and validation apply throughout.
 
 | Parent | Requirement | Design | Needs (L2 suffix) | Acceptance cases and expected results |
