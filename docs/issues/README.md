@@ -1,6 +1,7 @@
 # perche issue index
 
-No issues yet. Add a relative Markdown link here for each numbered file, in order.
+- [001 — Specify the interview](001-interview-requirements.md)
+
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 
 Run `npm run issues` from the repository root with Node 22 or newer.
