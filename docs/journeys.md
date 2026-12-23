@@ -8,9 +8,9 @@
 | Resolve gaps | Skip questions, reject suggestions or clarify vague answers without losing progress. | 1.5 | 60% |
 | Inspect interview progress | See which decisions are settled, blocked or retired and reopen a choice after checking its impact. | 2 | 10% |
 | Review the outcome | Compare the draft with decisions, answer sources, trade-offs and assumptions still to test. | 2 | 45% |
-| Correct a decision | Edit a reviewed answer and choose whether to keep or revisit dependent answers. | 1.5 | 50% |
-| Confirm and keep the result | Approve the review and copy the draft, decisions and unchecked assumptions before leaving. | 1 | 65% |
-| Recover a failed interview | Retry failed generation or invalid replies with earlier decisions and text intact. | 1 | 70% |
+| Correct a decision | Edit a reviewed answer, resolve new questions or choose whether to revisit dependent answers. | 1.5 | 50% |
+| Confirm and keep the result | Confirm and copy the draft, decisions and unchecked assumptions, selecting the text manually if copying fails. | 1 | 65% |
+| Recover a failed interview | Retry a failed round or review update without losing decisions or unsent edits. | 1 | 70% |
 | Draft an idea | Write and revise a proposal while the browser checks support. | 0.5 | 75% |
 | Check device support | Find out what the browser needs and recheck after changes. | 0.5 | 75% |
 | Set up local AI | Approve the download, edit the draft during setup and start the interview when ready. | 1.5 | 45% |
