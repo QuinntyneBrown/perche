@@ -3,6 +3,7 @@
 - [001 — Specify the interview](001-interview-requirements.md)
 - [002 — Design the local interview](002-interview-design.md)
 - [003 — Write the root README](003-root-readme.md)
+- [004 — Rank interview journeys](004-rank-journeys.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 
