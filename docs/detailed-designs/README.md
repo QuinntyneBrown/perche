@@ -4,7 +4,7 @@ perche runs one private English interview in a browser tab. The author drafts a 
 
 ## Feature designs
 
-Each feature describes the target behaviour in the [detailed requirements](../specs/L2.md) and links it to a [product requirement](../specs/L1.md). The tables quote the source wording. The [interface reference](../designs.md) shows the corresponding screens. The [web modules](../../web/) implement part of this design.
+Each feature describes the target behaviour in the [detailed requirements](../specs/L2.md) and links it to a [product requirement](../specs/L1.md). The tables quote the source wording. The [interface reference](../designs.md) shows the corresponding screens. The [web modules](../../web/) implement this design. The [presentation layer](../../web/round.js) converts interview state into data for the [screen templates](../../web/ui.js).
 
 | Subsystem | Feature | Requirements |
 | --- | --- | --- |

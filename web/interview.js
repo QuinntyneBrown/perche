@@ -21,7 +21,7 @@ export function frontier(state) {
 function reply(item, input) {
   const value = text(input);
   if (/^yes[.!]*$/i.test(value)) return { ...item, answer: item.recommendation, source: 'Recommended' };
-  if (/^(no|maybe|unsure|not sure|i don['’]?t know|skip|pass|idk)[.!?]*$/i.test(value)) {
+  if (/^(no|maybe|unsure|not sure( yet)?|(i )?(don['’]?t|do not) know( yet)?|skip|pass|idk|tbd|no idea|perhaps|dunno|(it )?depends|\?+)[.!?]*$/i.test(value)) {
     return { ...item, note: value, rejected: /^no[.!?]*$/i.test(value) };
   }
   return { ...item, reply: value };
@@ -39,7 +39,7 @@ export function respond(state, answers) {
   return { ...state, decisions };
 }
 
-export function dependents(state, id, includeOpen = false) {
+export function dependents(state, id) {
   const affected = new Set([id]);
   for (let size = 0; size !== affected.size;) {
     size = affected.size;
@@ -47,7 +47,7 @@ export function dependents(state, id, includeOpen = false) {
       if (d.dependsOn.some(key => affected.has(key))) affected.add(d.id);
     }
   }
-  return state.decisions.filter(d => d.id !== id && affected.has(d.id) && (includeOpen || d.answer));
+  return state.decisions.filter(d => d.id !== id && affected.has(d.id) && d.answer);
 }
 
 export function reopen(state, id, includeSelf = true) {
@@ -69,7 +69,7 @@ export function revise(state, id, input, keep = false) {
   const base = keep ? state : reopen(state, id, false);
   const decisions = base.decisions.map(d => d.id === id
     ? { ...d, answer: text(input), source: 'In your words' } : d);
-  return { ...base, decisions, summary: '' };
+  return { ...base, decisions, summary: '', correction: keep ? id : undefined };
 }
 
 export function confirm(state) {
@@ -111,12 +111,26 @@ export function applyPlan(turn, plan) {
   const clarify = keys(plan.clarify);
   const retire = keys(plan.retire);
   requireValid(clarify.every(id => turn.decisions.some(d => d.id === id && d.reply)));
-  requireValid(retire.every(id => turn.decisions.some(d => d.id === id && !d.asked && !d.answer)));
+  // Only an author's correction can make a previously settled branch obsolete.
+  // Its descendants must be asked again against valid, updated prerequisites.
+  const related = turn.correction ? dependents(turn, turn.correction) : [];
+  const revisit = new Set();
+  for (const id of retire) {
+    const item = turn.decisions.find(d => d.id === id);
+    requireValid(item && ((!item.asked && !item.answer) || related.includes(item)));
+    if (item.answer) {
+      for (const d of dependents(turn, id)) revisit.add(d.id);
+    }
+  }
 
   const retired = [...turn.retired, ...turn.decisions.filter(d => retire.includes(d.id))];
   const graph = new Map();
   for (const { reply, ...item } of turn.decisions) {
     if (retire.includes(item.id)) continue;
+    if (revisit.has(item.id)) {
+      delete item.answer;
+      delete item.source;
+    }
     if (reply) {
       if (clarify.includes(item.id)) item.note = reply;
       else {
@@ -157,10 +171,11 @@ export function applyPlan(turn, plan) {
   }
   validateGraph(graph);
 
-  const state = { ...turn, retired, assumptions: [], decisions: [...graph.values()], summary: '' };
+  const { correction, ...base } = turn;
+  const state = { ...base, retired, assumptions: [], decisions: [...graph.values()], summary: '' };
   const ready = frontier(state);
   if (ready.length) {
-    let number = Math.max(0, ...state.decisions.map(d => d.number || 0));
+    let number = Math.max(0, ...state.decisions.concat(retired).map(d => d.number || 0));
     for (const d of ready) {
       d.returning = Boolean(d.asked);
       d.number ??= ++number;
@@ -179,5 +194,5 @@ export function applyPlan(turn, plan) {
 }
 
 export function context(turn) {
-  return JSON.stringify({ idea: turn.idea, decisions: turn.decisions, retired: turn.retired.map(d => d.id) });
+  return JSON.stringify({ idea: turn.idea, correction: turn.correction, decisions: turn.decisions, retired: turn.retired.map(d => d.id) });
 }

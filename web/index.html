@@ -9,60 +9,14 @@
   <title>perche — Stress-test your thinking</title>
   <link rel="icon" href="mark.svg">
   <link rel="canonical" href="https://perche.dev/">
+  <link rel="preload" href="mark.svg" as="image" crossorigin="anonymous">
+  <link rel="stylesheet" href="perche.css">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
-<body class="product">
+<body class="pc">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="mast">
-    <div class="wrap row between">
-      <button id="theme"><strong>perche</strong></button>
-      <nav class="row" aria-label="Interview tools">
-        <button id="guide">How it works</button>
-        <button id="support">On-device AI</button>
-        <button id="reset" hidden>Start over</button>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <div id="home" class="wrap">
-      <div class="intro">
-        <h1>What do you want to stress-test?</h1>
-        <p class="lead">Describe an idea, a plan or a decision in your own words. perche asks about what you haven’t settled yet, a few questions at a time.</p>
-      </div>
-      <div class="composition">
-        <section>
-          <p role="alert" id="draft-alert" hidden>Your draft needs attention.</p>
-          <div class="row between field"><label for="draft">Your draft</label><button id="copy" hidden>Copy draft</button></div>
-          <textarea id="draft" rows="4" maxlength="4000" autocomplete="off" spellcheck="false" aria-describedby="draft-error" aria-keyshortcuts="Control+Enter Meta+Enter"></textarea>
-          <p id="draft-error" class="invalid" hidden></p>
-          <div id="notice"></div>
-        </section>
-        <section class="setup stack" aria-live="polite">
-          <div><h2 id="status">Checking this browser</h2></div>
-          <p class="muted" id="hint"></p>
-          <div class="skeleton" hidden></div>
-          <progress max="100" aria-label="Model download" hidden></progress>
-          <p id="writing" hidden>Keep writing while Chrome downloads the model.</p>
-          <div class="row" id="setup-actions"></div>
-        </section>
-        <section>
-          <h2 class="small">Or try an example</h2>
-          <div class="lines">
-            <button class="example"><span class="muted">Idea</span>Neighbours lending each other tools</button>
-            <button class="example"><span class="muted">Plan</span>Moving a team to six-week cycles</button>
-            <button class="example"><span class="muted">Decision</span>Taking a smaller salary to lead a team</button>
-          </div>
-        </section>
-      </div>
-    </div>
-    <div id="current" hidden></div>
-  </main>
-  <dialog class="sheet stack" aria-labelledby="dialog-title">
-    <div class="row between"><h2 id="dialog-title"></h2><button id="close">Close</button></div>
-    <div id="details"></div>
-    <div id="choices" class="row"></div>
-  </dialog>
+  <div id="surface" class="app"></div>
 </body>
 </html>

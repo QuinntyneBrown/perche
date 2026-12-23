@@ -33,18 +33,18 @@ Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). The [development server](
 
 ### Try an interview
 
-Write an idea or choose one of the three examples under **Or try an example**. To restore your previous text, choose **Put my draft back** before editing the example. Select the perche wordmark to switch themes.
+Write an idea or choose one of the four examples under **Or try an example**. To restore your previous text, choose **Put my draft back** before editing the example. Use the theme button or press T outside a text field to switch themes.
 
 | Status | Next step |
 | --- | --- |
 | Ready when you are | Choose **Start the interview**. |
 | Set up the model to begin | Choose **Download the model**. Continue writing while Chrome downloads it. Start the interview when ready. |
-| Downloading the model | Follow progress, join an existing download with **View progress**, or choose **Stop download**. |
+| Downloading the model | Keep editing while setup finishes. You can stop a download started here. |
 | This browser can’t run the interview | Check **Device requirements**. Use **Copy draft** to continue on another computer. |
-| Couldn’t check this browser | Choose **Check again** to retry. |
+| The check failed | Choose **Check again** to retry. |
 
 1. Choose **Yes** to accept a recommendation. **Change** restores your unsent text. You can also type “yes”, write a custom answer or leave a question blank to revisit it.
-2. Choose **Send answers** after answering at least one question. Open the settled tally and select a topic to inspect dependencies. **Reopen** revisits a decision and the answers that depend on it.
+2. Choose **Send answers** after answering at least one question. Inspect dependencies in the decision map. On phones, tap **Decision map** to expand it. **Reopen** revisits a decision and the answers that depend on it.
 3. Review your draft, answers and unchecked claims. Choose **Change** to edit a decision. Keep the affected answers or ask to revisit them. Answer any new questions before confirming.
 4. Choose **Yes, confirm this** and **Copy summary**. **Make a correction** withdraws approval. You’ll need to confirm again after editing.
 
@@ -67,6 +67,8 @@ npm run check
 - `npm test` runs the [decision](tests/interview.test.js) and [model](tests/model.test.js) unit tests. They cover question order, partial replies, revisions, confirmation, and invalid model output.
 - `npm run test:browser` starts its own app server on port 4174. The [Playwright tests](tests/app.spec.js) check desktop and emulated phone layouts, keyboard controls, accessibility with axe, network requests, cancellation, and recovery. [Viewer tests](tests/issues.spec.js) cover issue progress and dependency links.
 
+The [visual tests](tests/parity.spec.js) render the [gallery](docs/mocks/) examples with the app’s own templates and styles. They compare full-page screenshots for 73 product states in light and dark mode on phone and desktop.
+
 Playwright checks native model availability without starting a download. It simulates `LanguageModel` for downloads and interview responses.
 
 **Manual check for live generation** — Write a paid newsletter proposal on a supported device. Specify an audience of your own, such as first-time freelancers. Check that follow-ups reflect that choice, assumptions stay distinct from evidence, and the summary matches your answers and waits for confirmation. Record the outcome without sharing the conversation.
@@ -74,10 +76,10 @@ Playwright checks native model availability without starting a download. It simu
 ## Documentation and code
 
 - Start with the [project brief](docs/project-brief.md). The [product requirements](docs/specs/L1.md) map user goals to [engineering acceptance criteria](docs/specs/L2.md).
-- The [technical design](docs/detailed-designs/README.md) describes the intended behavior, including work still to implement or verify. The [feature index](docs/detailed-designs/README.md#feature-designs) maps each design to its [acceptance criteria](docs/specs/L2.md).
+- The [technical design](docs/detailed-designs/README.md) describes the intended behavior, including how to verify it. The [feature index](docs/detailed-designs/README.md#feature-designs) maps each design to its [acceptance criteria](docs/specs/L2.md).
 - [web/model.js](web/model.js) adapts [grill-me](.agents/skills/grill-me/SKILL.md) and [grilling](.agents/skills/grilling/SKILL.md) into instructions for a fresh local session each round.
 - [web/interview.js](web/interview.js) validates the model’s proposed changes, tracks answers, and decides which questions can be asked next.
-- [web/app.js](web/app.js) handles setup, cancellation, and the interview flow. [web/ui.js](web/ui.js) supplies common controls for [draft](web/draft.js), [round](web/round.js) and [review](web/review.js).
+- [web/app.js](web/app.js) handles setup, cancellation, and the interview flow. [web/round.js](web/round.js) prepares the decision map and review data. [web/ui.js](web/ui.js) renders all three screens.
 
 ## Contributing
 
@@ -90,4 +92,4 @@ Track work in numbered Markdown files under `docs/issues/`. [Repository instruct
 
 ## Credits and license
 
-perche uses the [MIT license](LICENSE). It started from the [bozza](https://github.com/QuinntyneBrown/bozza) template with skills from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529). The bundled [Schibsted Grotesk](web/fonts/schibsted-LICENSE.txt), [DM Sans](web/fonts/dm-sans-LICENSE.txt) and [Newsreader](web/fonts/newsreader-LICENSE.txt) fonts use the SIL Open Font License.
+perche uses the [MIT license](LICENSE). It started from the [bozza](https://github.com/QuinntyneBrown/bozza) template with skills from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529). The bundled [DM Sans](web/fonts/dm-sans-LICENSE.txt) and [Newsreader](web/fonts/newsreader-LICENSE.txt) fonts use the SIL Open Font License.

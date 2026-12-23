@@ -78,18 +78,18 @@ test('keyboard interview waits, adapts, reviews and confirms without requests', 
   page.on('request', request => requests.push(request.url()));
   await draft(page).fill('Should I build a booking tool?');
   await draft(page).press('Control+Enter');
-  await expect(page.getByRole('heading', { name: '2 questions you can answer now' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: '2 questions for you' })).toBeFocused();
   const answers = page.getByRole('textbox');
   await expect(answers).toHaveCount(2);
-  await expect(page.locator('.prompt')).not.toContainText(['What price will you test?']);
+  await expect(page.locator('.question')).not.toContainText(['What price will you test?']);
   await layout(page, 'round');
   await accessible(page);
   await answers.first().fill('My audience');
-  await button(page, 'Yes, question 1').press('Enter');
+  await button(page, 'Yes · First audience').press('Enter');
   await expect(answers).toHaveCount(1);
-  await button(page, 'Change, question 1').press('Enter');
+  await button(page, 'Change · First audience').press('Enter');
   await expect(answers.first()).toHaveValue('My audience');
-  await button(page, 'Yes, question 1').click();
+  await button(page, 'Yes · First audience').click();
   await answers.first().fill('Three deposits');
   await expect(page.getByText('2 of 2 answered')).toBeVisible();
   expect(await page.evaluate(() => window.inputs.length)).toBe(1);
@@ -130,8 +130,8 @@ test('partial answers, revision and reset preserve the correct decisions', async
   }
   await button(page, 'Change First audience').click();
   await page.getByRole('textbox').fill('Bookshops');
-  await button(page, 'Update answer').click();
-  await expect(page.getByRole('status')).toContainText('First price');
+  await button(page, 'Save answer').click();
+  await expect(page.locator('.notice')).toContainText('First price');
   await button(page, 'Ask me again').click();
   await expect(page.getByRole('textbox')).toHaveCount(1);
   await expect(page.getByRole('heading', { name: /café owners pay/ })).toBeVisible();
@@ -146,13 +146,13 @@ test('partial answers, revision and reset preserve the correct decisions', async
 test('setup is opt-in, progress is visible and cancellation preserves the draft', async ({ page }) => {
   await device(page, [first], 'downloadable');
   await draft(page).fill('My plan');
-  await button(page, 'On-device AI').click();
+  await button(page, 'Model details').click();
   expect(await page.evaluate(() => window.starts)).toBe(0);
   await button(page.getByRole('dialog'), 'Download the model').click();
   await expect(page.getByText(/36%/)).toBeVisible();
   await button(page, 'Stop download').click();
   await expect(draft(page)).toHaveValue('My plan');
-  await button(page, 'On-device AI').click();
+  await button(page, 'Model details').click();
   await button(page.getByRole('dialog'), 'Download the model').click();
   await draft(page).fill('Edited during setup');
   await page.evaluate(() => window.finishDownload());
@@ -160,7 +160,7 @@ test('setup is opt-in, progress is visible and cancellation preserves the draft'
   expect(await page.evaluate(() => window.inputs)).toEqual([]);
   await start(page).click();
   expect(await page.evaluate(() => JSON.parse(window.inputs[0]).idea)).toBe('Edited during setup');
-  await expect(page.getByText('2 questions you can answer now')).toBeVisible();
+  await expect(page.getByText('2 questions for you')).toBeVisible();
 });
 
 test('missing model gives clear guidance and preserves the draft at 320px', async ({ page }) => {
@@ -169,7 +169,7 @@ test('missing model gives clear guidance and preserves the draft at 320px', asyn
   await expect(page.getByText('This browser can’t run the interview')).toBeVisible();
   await draft(page).fill('A'.repeat(1000));
   await layout(page, 'narrow');
-  await button(page, 'Device requirements').click();
+  await button(page, 'Model details').click();
   await expect(page.getByRole('dialog')).toContainText('desktop Chrome');
   await layout(page, 'support');
   await accessible(page);
@@ -182,8 +182,8 @@ test('setup and generation errors retain text, safely render replies and allow r
   const text = '<img src=x onerror=alert(1)>';
   await draft(page).fill(text);
   await start(page).click();
-  await expect(page.getByRole('alert')).toContainText('start');
-  await expect(draft(page)).toHaveValue(text);
+  await expect(page.getByRole('alert')).toContainText('Retry');
+  await expect(page.locator('.raw')).toHaveText(text);
   await button(page, 'Try again').click();
   await expect(page.locator('img[src=x]')).toHaveCount(0);
   const fields = page.getByRole('textbox');
@@ -194,12 +194,12 @@ test('setup and generation errors retain text, safely render replies and allow r
   await expect(fields.first()).toHaveValue('Shops');
   await expect(fields.last()).toHaveValue('Yes');
   await button(page, 'Send again').click();
-  await expect(page.getByText('1 question you can answer now')).toBeVisible();
+  await expect(page.getByText('1 question for you')).toBeVisible();
 });
 
 test('help and dark mode work by keyboard', async ({ page }) => {
   await device(page, []);
-  await button(page, 'perche · Use dark theme').press('Enter');
+  await button(page, 'Use dark theme').press('Enter');
   // Measure the selected theme after the button colors finish transitioning.
   await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished)));
   await layout(page, 'dark');
@@ -212,11 +212,11 @@ test('help and dark mode work by keyboard', async ({ page }) => {
 
 test('the real browser reports a capability state without starting a download', async ({ page }) => {
   await page.goto('/');
-  const status = page.locator('#status');
-  await expect(status).not.toHaveText('Checking this browser');
+  const status = page.locator('#model');
+  await expect(status).not.toHaveText('Checking this browser…');
   const native = await page.evaluate(() => typeof globalThis.LanguageModel?.availability === 'function');
   if (!native) await expect(status).toHaveText('This browser can’t run the interview');
-  else await expect(status).toHaveText(/Ready when you are|Set up the model|Downloading the model|can’t run|Couldn’t check/);
+  else await expect(status).toHaveText(/Ready when you are|Set up the model|Downloading the model|can’t run|The check failed|Model unavailable/);
   console.log('Native Prompt API exposed:', native, 'Status:', await status.innerText());
   await layout(page, 'native');
 });
@@ -258,8 +258,8 @@ test('L2-002–004, L2-012: type through probe, copy, recheck and recover a down
   await page.evaluate(() => window.checked('unknown'));
   await button(page, 'Copy draft').click();
   expect(await page.evaluate(() => window.copied)).toBe(proposal);
-  await button(page, 'Copy draft').click();
-  await button(page, 'Select draft').click();
+  await button(page, 'Copied').click();
+  await expect(page.getByRole('alert')).toContainText('Select the text');
   expect(await draft(page).evaluate(el => el.selectionEnd - el.selectionStart)).toBe(proposal.length);
   await button(page, 'Check again').click();
   await button(page, 'Download the model').click();
@@ -280,19 +280,18 @@ test('L2-007–009, L2-023: inspect and reopen a chain without losing an indepen
   await draft(page).fill('test');
   await start(page).click();
   for (const n of [1, 2, 3, 4]) {
-    await button(page, 'Yes, question ' + n).click();
+    await page.locator('.question').filter({ has: page.locator('.num', { hasText: String(n) }) }).getByRole('button', { name: /^Yes/ }).click();
     if (n !== 1) await next(page).click();
   }
   await page.getByRole('textbox').fill('preserve me');
-  if (page.viewportSize().width < 1024) await page.getByText('4 of 5 settled').click();
-  await button(page, 'Inspect decisions').click();
-  await expect(page.getByText('No longer needed: Obsolete.')).toBeVisible();
-  await button(page, 'Reopen First audience · affects 3 other decisions').click();
-  await expect(page.getByText('1 of 5 settled')).toBeVisible();
-  await expect(button(page, 'Yes, question 1')).toBeVisible();
+  if (page.viewportSize().width < 1024) await button(page, 'Decision map · 4 of 5 settled').click();
+  await expect(page.locator('#map section').filter({ hasText: 'Obsolete' }).getByText('No longer needed')).toBeVisible();
+  await button(page, 'Reopen First audience, plus 2 dependent decisions').click();
+  await expect(page.locator('.tally :visible').first().filter({ hasText: '1 of 5 settled' })).toBeVisible();
+  await expect(button(page, 'Yes · First audience')).toBeVisible();
   await expect(page.getByText(/Still open/)).toBeVisible();
   for (const n of [1, 3, 4]) {
-    await button(page, 'Yes, question ' + n).click();
+    await page.locator('.question').filter({ has: page.locator('.num', { hasText: String(n) }) }).getByRole('button', { name: /^Yes/ }).click();
     await next(page).click();
   }
   await expect(page.getByRole('textbox')).toHaveValue('preserve me');
@@ -338,7 +337,7 @@ test('L2-005, L2-010–012, L2-024–025: correct, retry, keep, copy and withdra
   await draft(page).fill('Paid newsletter');
   await start(page).click();
   for (const n of [1, 2, 3]) {
-    await button(page, 'Yes, question ' + n).click();
+    await page.locator('.question').filter({ has: page.locator('.num', { hasText: String(n) }) }).getByRole('button', { name: /^Yes/ }).click();
     if (n !== 1) await next(page).click();
   }
   await expect(page.getByText(assumptions[0].test)).toBeVisible();
@@ -354,25 +353,27 @@ test('L2-005, L2-010–012, L2-024–025: correct, retry, keep, copy and withdra
   await expect(field).toHaveAttribute('aria-invalid', 'true');
   await field.fill('  Designers  ');
   await field.press('Meta+Enter');
-  await expect(page.getByRole('alert')).toContainText('edit');
+  await expect(page.getByRole('alert')).toContainText('Try saving again');
   await expect(field).toHaveValue('  Designers  ');
-  await button(page, 'Try again').click();
-  await expect(button(page, 'Ask me again')).toBeFocused();
+  await button(page, 'Save answer').click();
+  await expect(change).toBeFocused();
+  await expect(button(page, 'Ask me again')).toBeVisible();
   await button(page, 'Keep those answers').click();
   await expect(change).toBeFocused();
   await expect(page.getByText('In your words')).toBeVisible();
   await button(page, 'Yes, confirm this').click();
   await button(page, 'Copy summary').click();
   expect(await page.evaluate(() => window.savedSummary)).toMatch(/Draft.*Paid newsletter.*Decided.*First audience.*Designers.*Not checked yet.*preorders/s);
-  await button(page, 'Copy summary').click();
-  await expect(page.getByRole('alert')).toContainText('manually');
+  await button(page, 'Copied').click();
+  await expect(page.getByRole('alert')).toContainText('Select the text');
+  await expect(page.getByLabel('Summary to copy')).toHaveValue(/Not checked yet/);
   await button(page, 'Make a correction').click();
   await change.click();
   await field.fill('Builders');
-  await button(page, 'Update answer').click();
+  await button(page, 'Save answer').click();
   await expect(button(page, 'Yes, confirm this')).toHaveCount(0);
   await button(page, 'Answer now').click();
-  await button(page, 'Yes, question 4').click();
+  await button(page, 'Yes · Channels').click();
   await next(page).click();
   await expect(page.getByText('What nobody has checked')).toHaveCount(0);
   await button(page, 'Yes, confirm this').click();
@@ -398,10 +399,10 @@ test('L2-014–019: keyboard, accessibility tree, wrapping, privacy and reload',
       await page.setViewportSize({ width, height: 812 });
       await layout(page, stage + width);
       if (stage === 'round') {
-        await expect(page.locator('[data-map]')).toHaveJSProperty('open', width >= 1024);
+        await expect(page.locator('#map')).toBeVisible({ visible: width >= 1024 });
       }
       if (stage === 'round' || stage === 'review') {
-        const bar = page.locator('.dock .action');
+        const bar = page.locator('.dock .primary');
         await expect(bar).toBeInViewport({ ratio: 1 });
       }
     }
@@ -410,15 +411,17 @@ test('L2-014–019: keyboard, accessibility tree, wrapping, privacy and reload',
   await matrix('draft');
   await draft(page).press('Control+Enter');
   await expect(page.locator('img[src=x]')).toHaveCount(0);
-  const field = page.getByRole('textbox', { name: 'Or answer 1 in your own words' });
+  const field = page.getByRole('textbox', { name: 'Your answer · 1. A' });
   await expect(field).toHaveAccessibleDescription(/<img src=x.*Test/);
   await field.fill(reply);
   await matrix('round');
-  const map = page.locator('[data-map]');
-  await expect(map).toMatchAriaSnapshot('- group:\n  - button "0 of 1 settled" [expanded]\n  - list');
-  await map.locator('summary').press('Space');
-  await expect(map.locator('ul')).toBeHidden();
-  await expect(map.locator("summary")).toHaveAttribute("aria-expanded", "false");
+  await page.setViewportSize({ width: 375, height: 812 });
+  const map = button(page, 'Decision map · 0 of 1 settled');
+  await map.press('Space');
+  await expect(map).toMatchAriaSnapshot('- button "Decision map · 0 of 1 settled" [expanded]');
+  await map.press('Space');
+  await expect(page.locator('#map')).toBeHidden();
+  await expect(map).toHaveAttribute('aria-expanded', 'false');
   await field.press('Control+Enter');
   await matrix('review');
   await button(page, 'Yes, confirm this').press('Enter');
@@ -438,24 +441,64 @@ test('L2-014–019: keyboard, accessibility tree, wrapping, privacy and reload',
 test('L2-020: busy feedback is immediate and repeated submissions have one owner', async ({ page }) => {
   await device(page, [first, 'wait', followUp]);
   await draft(page).fill('A plan');
-  const times = await page.evaluate(() => {
+  const times = await page.evaluate(async () => {
     const times = [];
     for (let i = 0; i < 20; i++) {
       const before = performance.now();
-      document.querySelector('#setup-actions button').click();
-      if (document.querySelector('#status').innerText === 'Reading your draft') times.push(performance.now() - before);
-      document.querySelector('#setup-actions button').click();
+      document.querySelector('[data-action="start"]').click();
+      if (document.querySelector('h1').innerText.includes('Reading your draft')) times.push(performance.now() - before);
+      document.querySelector('[data-action="clear"]').click();
+      await new Promise(resolve => setTimeout(resolve, 0));
     }
     return times;
   });
   expect(times.filter(t => t < 200).length).toBeGreaterThanOrEqual(19);
   expect(await page.evaluate(() => [window.starts, window.destroyed])).toEqual([20, 20]);
   await start(page).click();
-  await button(page, 'Yes, question 1').click();
-  await button(page, 'Yes, question 2').click();
+  await button(page, 'Yes · First audience').click();
+  await button(page, 'Yes · Success signal').click();
   await next(page).evaluate(send => { for (let i = 0; i < 10; i++) send.click(); });
   expect(await page.evaluate(() => window.inputs.length)).toBe(2);
   await page.evaluate(() => window.release());
-  await expect(page.locator('#answer-3')).toBeVisible();
+  await expect(page.locator('#reply-cost')).toBeVisible();
   expect(await page.evaluate(() => [window.starts, window.destroyed])).toEqual([22, 22]);
+});
+
+test('L2-009–011, L2-025: correcting a paid pilot to free retires its price and rechecks the stopping rule', async ({ page }) => {
+  const payer = decision('payer', 'Who pays', 'Charge borrowers?', 'Borrowers pay.');
+  const price = decision('price', 'Loan price', 'Which price?', '10%', ['payer']);
+  const stop = decision('stop-rule', 'When to stop', 'When?', 'After ten loans', ['price']);
+  const costs = decision('costs', 'Running costs', 'How will you fund it?', 'A grant', ['payer']);
+  const empty = { ...first, decisions: [] };
+  const changed = { ...empty, retire: ['price'], decisions: [costs, { ...stop, dependsOn: ['costs'] }] };
+  await device(page, [{ ...first, decisions: [payer, price, stop] }, empty, empty,
+    { ...final, summary: 'Paid loans' }, changed, empty, { ...final, summary: 'Free with a grant' }]);
+  await draft(page).fill('Tool lending');
+  await start(page).click();
+  async function accept(topic) {
+    await button(page, 'Yes · ' + topic).click();
+    await next(page).click();
+  }
+  for (const topic of ['Who pays', 'Loan price', 'When to stop']) await accept(topic);
+  await button(page, 'Change Who pays').click();
+  await page.locator('#revision').fill('Free for everyone');
+  await button(page, 'Save answer').click();
+  await expect(button(page, 'Yes, confirm this')).toHaveCount(0);
+  await button(page, 'Answer now').click();
+  await accept('Running costs');
+  await accept('When to stop');
+  await expect(page.locator('aside')).toContainText('Loan price');
+  await expect(page.locator('.decision').filter({ hasText: 'Loan price' })).toHaveCount(0);
+  await button(page, 'Yes, confirm this').click();
+  await expect(page.getByText('Free with a grant')).toBeVisible();
+});
+
+test('L2-003: notice an existing download finishing without starting a session', async ({ page }) => {
+  await device(page, [], 'downloading');
+  await expect(page.locator('#model')).toHaveText('Downloading the model');
+  await draft(page).fill('Keep this draft');
+  await page.evaluate(() => { window.LanguageModel.availability = async () => 'available'; });
+  await expect(start(page)).toBeVisible({ timeout: 3500 });
+  await expect(draft(page)).toHaveValue('Keep this draft');
+  expect(await page.evaluate(() => window.starts)).toBe(0);
 });

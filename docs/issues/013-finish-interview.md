@@ -1,6 +1,6 @@
 # 013 — Complete the local interview
 
-**Status:** Open · **Type:** Epic · **Journey:** n/a · **Effort:** 17 days
+**Status:** Completed · **Type:** Epic · **Journey:** n/a · **Effort:** 17 days
 
 ## Goal
 
@@ -17,4 +17,4 @@ None.
 - [x] [016 — Answer and inspect decisions](016-answer-round.md)
 - [x] [017 — Correct, confirm and copy the review](017-review.md)
 - [x] [018 — Verify interview behavior, privacy and access](018-verify.md)
-- [ ] [020 — Match the updated Perche gallery](020-gallery-parity.md)
+- [x] [020 — Match the updated Perche gallery](020-gallery-parity.md)

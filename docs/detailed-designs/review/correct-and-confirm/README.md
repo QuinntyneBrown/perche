@@ -8,7 +8,7 @@ An author can correct a settled answer before approving the interview. A depende
 
 The design places `showEditor()` inside the selected review row. It labels the field with the topic and focuses the current answer. Escape and Cancel discard only pending text. Save rejects blank, uncertain or overlong input before trimming to a definite answer in the author’s words. The limit is 2,000 UTF-16 units.
 
-The current `revise()` clears dependent answers immediately. The design stages them while `generate()` recalculates the review. A successful edit restores focus to Change. Newly required questions replace approval with an open count and Answer now. That action resumes the frontier.
+During review, `revise()` stages dependent answers while `generate()` recalculates the review. A correction can retire a dependent decision that no longer applies, such as the price of a loan that is now free. A successful edit restores focus to Change. Newly required questions replace approval with an open count and Answer now. That action resumes the frontier.
 
 With no new questions, the author can keep affected answers or reopen the entire dependent branch in prerequisite order. Independent answers survive. The design blocks `confirm()` during edits and unresolved choices. Explicit confirmation locks the rows and warns about loss on reload or close. No timer or model response grants approval.
 
