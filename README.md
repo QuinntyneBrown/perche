@@ -1,87 +1,49 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img alt="Bozza" src="docs/assets/logo-light.svg" width="290">
-  </picture>
-</p>
+# perche
 
-<p align="center">
-  <strong>A starting point for projects built with coding agents.</strong>
-</p>
+Stress-test an idea, plan or decision in a private interview. Describe what you’re considering, answer a round of questions, and review the decisions you’ve reached.
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href=".agents/skills/"><img alt="Agent skills" src="https://img.shields.io/badge/agent-skills-187759"></a>
-  <a href="AGENTS.md"><img alt="Shared instructions" src="https://img.shields.io/badge/instructions-AGENTS.md-37496b"></a>
-</p>
+[Project brief](docs/project-brief.md) · [Intended site](https://perche.dev) · [Interview rules](.agents/skills/grilling/SKILL.md)
 
-<!-- Replace the logo pair, alt text, tagline and badges above with your project branding. -->
+## Run locally
 
-## Overview
-
-Bozza gives a new project a shared instruction file and the coding skills from
-[Tutti](https://github.com/QuinntyneBrown/tutti). Replace this paragraph with
-your project name, who it helps and what they can accomplish with it.
-
-## Table of contents
-
-- [Features](#features)
-- [Getting started](#getting-started)
-- [Usage](#usage)
-- [Repository layout](#repository-layout)
-- [Documentation](#documentation)
-- [Contributing](#contributing)
-- [Security](#security)
-- [License](#license)
-
-## Features
-
-- **[Primary feature]** — Describe the main task a user can complete.
-- **[Second feature]** — Explain what makes that task easier.
-
-## Getting started
-
-### Prerequisites
-
-[List the tools, versions and accounts needed to run the project.]
-
-### Install and test
+Use Node.js 22.12 or newer. The app has no build step or runtime packages.
 
 ```sh
-git clone <repository-url>
-cd <project-directory>
-# Add the installation and test commands here.
+git clone https://github.com/QuinntyneBrown/perche.git
+cd perche
+npm start
 ```
 
-## Usage
+Open [the local app](http://127.0.0.1:4173/) in a compatible desktop browser. The server only serves static files from [web](web/).
 
-[Show one complete example, including the result a new user should expect.]
+perche checks for the [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) on the device. If setup is needed, enter a draft, choose **Set up AI**, then **Download and start**. The browser manages the model download. See [Chrome’s device and storage requirements](https://developer.chrome.com/docs/ai/get-started) if the model is unavailable. The interface adapts to phone screens, but the browser still needs to support local inference. You can copy a draft to continue on a compatible device.
 
-## Repository layout
+## Try an interview
 
-| Path | Purpose |
-| --- | --- |
-| [AGENTS.md](AGENTS.md) | Add project instructions here. |
-| [CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md) | Import the shared instructions. |
-| [.agents/skills/](.agents/skills/) | Agent skills and supporting files |
-| [.claude/skills/](.claude/skills/) | Claude Code skills and supporting files |
-| [docs/assets/](docs/assets/) | Light and dark README logos |
+> I’m thinking about launching a paid newsletter for independent designers. How can I tell if it’s worth the time?
 
-## Documentation
+A first question might ask which designers you can reach. If you agree with its suggested audience, type **yes** or select **Accept recommendation**. Otherwise write your own answer. Leave a question blank to revisit it after answering others. Choose **Continue** or press **Ctrl+Enter** or **⌘+Enter**.
 
-[Link to the project guides, requirements and design decisions.]
+The next round might ask how to test demand with that audience. When every decision has an answer, review the summary. Editing an answer reopens decisions that rely on it. Confirm when the summary reflects your choices, then copy it if you want to keep it.
 
-## Contributing
+## How it works
 
-[Describe how to propose a change and which checks to run before submitting it.]
+- [The model adapter](web/model.js) adapts [grill-me](.agents/skills/grill-me/SKILL.md) and [grilling](.agents/skills/grilling/SKILL.md) for an English text interview. It uses a new on-device session for each round and requests a structured update. It cannot research external facts. Check important assumptions before acting.
+- [The decision graph](web/interview.js) validates dependencies, keeps accepted answers, and presents every open question whose prerequisites are settled. The model proposes follow-ups. Only the user can confirm the final summary.
+- [The interface](web/app.js) keeps the interview in tab memory. Reloading clears it. Setup errors, interrupted generation and rejected updates leave the current inputs editable. There is no cloud model, telemetry or remote font service. The page blocks network connections through its content security policy.
 
-## Security
+## Verify changes
 
-[Provide a private channel for reporting vulnerabilities.]
+```sh
+npm ci
+npx playwright install chromium --only-shell
+npm run check
+```
 
-## License
+Run `npm test` for decision and model unit tests, or `npm run test:browser` for the Playwright suite. The latter starts a separate local server on port 4174. It checks desktop and phone layouts, keyboard controls, accessibility with axe, privacy, cancellation, recovery and the interview flow.
 
-The included skills come from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529)
-under the [MIT License](LICENSE).
+The suite checks native model availability without initiating a download. Deterministic browser tests supply a simulated `LanguageModel` for setup and generation. To assess the quality of live questions, run the example on an eligible device, give a different audience than the one suggested, and check that subsequent questions reflect the change. Review the final summary against your answers.
 
-[Specify the license for your project.]
+## Credits
+
+Based on [bozza](https://github.com/QuinntyneBrown/bozza) with skills from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529). See the [MIT license](LICENSE). Bundled Latin fonts [DM Sans](web/fonts/dm-sans-LICENSE.txt) and [Newsreader](web/fonts/newsreader-LICENSE.txt) are distributed under the SIL Open Font License.
