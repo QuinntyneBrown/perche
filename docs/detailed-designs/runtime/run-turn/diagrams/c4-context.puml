@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Run one turn at a time
+Person(user, "Author")
+System_Ext(env, "the browser Prompt API")
+System(app, "perche", "Private proposal interview")
+Rel(user, app, "Run one turn at a time")
+Rel(app, env, "Creates and releases sessions")
+@enduml

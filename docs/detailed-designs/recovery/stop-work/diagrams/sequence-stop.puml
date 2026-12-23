@@ -1,0 +1,39 @@
+@startuml
+title Stop — Stop or clear work
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "model.js" as c
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser abort service" as e
+end box
+user -> a : Stop or return to draft
+a -> b : Cancel current work L2-013
+b -> e : Abort signal
+b -> b : Release active request
+b --> a : Restore editable fields
+opt Late completion
+c -> e : Check signal
+e --> c : Aborted
+c --> b : Cancelled
+b -> b : Ignore stale result L2-013
+end
+@enduml

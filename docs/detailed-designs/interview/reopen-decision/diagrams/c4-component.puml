@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Reopen a decision
+Person(user, "Author")
+System_Ext(env, "the browser DOM")
+Container_Boundary(tab, "perche · browser tab") {
+ Component(a, "ui.js", "JavaScript", "displays progress")
+ Component(b, "app.js", "JavaScript", "commits a reopened branch")
+ Component(c, "interview.js", "JavaScript", "finds dependent answers")
+}
+Rel(user, a, "Reopen a decision")
+Rel(a, c, "Read active and retired topics")
+Rel(a, env, "Render draft and map")
+Rel(a, b, "Reopen selected branch")
+Rel(b, c, "Clear affected answers")
+
+@enduml

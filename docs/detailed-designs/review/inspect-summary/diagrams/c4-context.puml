@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Inspect the summary
+Person(user, "Author")
+System_Ext(env, "the browser Prompt API")
+System(app, "perche", "Private proposal interview")
+Rel(user, app, "Inspect the summary")
+Rel(app, env, "Obtains a proposed summary")
+@enduml

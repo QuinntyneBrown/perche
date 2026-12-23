@@ -1,0 +1,17 @@
+@startuml
+title Structure — Prepare the local model
+skinparam classAttributeIconSize 0
+hide circle
+class "Setup" as x {
+  +support: string
+  +percent: number
+  +checkSupport()
+  +submitIdea()
+}
+class "LanguageModel" as y {
+  +expectedInputs: TextOptions[]
+  +availability()
+  +create()
+}
+x ..> y
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+title Layout — Navigate the interview
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "style.css" as c
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser rendering engine" as e
+end box
+user -> a : Open a long round
+a -> c : Apply stage styles
+c -> e : Evaluate viewport L2-017
+alt Below 1024 px
+e --> a : Stacked view and collapsed map
+else Wide
+e --> a : Side by side
+end
+user -> a : Scroll to last reply
+a -> a : Keep reply above action bar L2-017
+@enduml

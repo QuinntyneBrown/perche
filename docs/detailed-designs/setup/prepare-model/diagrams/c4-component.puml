@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Prepare the local model
+Person(user, "Author")
+System_Ext(env, "the browser Prompt API")
+Container_Boundary(tab, "perche · browser tab") {
+ Component(a, "index.html", "HTML", "shows setup beside Draft")
+ Component(b, "app.js", "JavaScript", "separates download from start")
+ Component(c, "model.js", "JavaScript", "adapts the English model")
+}
+Rel(user, a, "Prepare the local model")
+Rel(a, b, "Check support")
+Rel(b, c, "availability()")
+Rel(c, env, "Query English support")
+
+@enduml

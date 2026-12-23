@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Prepare a proposal
+Person(user, "Author")
+System_Ext(env, "the system clipboard")
+System(app, "perche", "Private proposal interview")
+Rel(user, app, "Prepare a proposal")
+Rel(app, env, "Writes explicitly selected text")
+@enduml

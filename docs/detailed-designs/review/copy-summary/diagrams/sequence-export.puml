@@ -1,0 +1,37 @@
+@startuml
+title Export — Copy a confirmed summary
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the system clipboard" as e
+end box
+user -> a : Copy summary
+a -> b : Format ordered sections L2-025
+b -> e : Write text
+alt Allowed
+e --> b : Success
+b --> a : Copied
+else Denied
+e --> b : Error
+b --> a : Offer manual selection L2-025
+end
+@enduml

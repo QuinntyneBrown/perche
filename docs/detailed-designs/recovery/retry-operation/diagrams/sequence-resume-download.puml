@@ -1,0 +1,37 @@
+@startuml
+title Resume download — Retry interrupted work
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "model.js" as c
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser Prompt API" as e
+end box
+user -> a : Download
+a -> b : Start setup
+b -> c : Monitor installation
+c -> e : Request session
+e --> c : 64% then failure
+c --> b : Setup error
+b --> a : Keep 64% and show guidance L2-012
+user -> a : Edit and retry
+a -> b : Restart setup without clearing draft L2-012
+@enduml

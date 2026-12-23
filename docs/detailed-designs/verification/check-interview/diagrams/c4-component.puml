@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Check interview behaviour
+Person(user, "Evaluator")
+System_Ext(env, "the browser Prompt API")
+Container_Boundary(tab, "perche · browser tab") {
+ Component(a, "perche page", "JavaScript", "exposes interview controls")
+ Component(b, "app.js", "JavaScript", "checks support")
+ Component(c, "model.js", "JavaScript", "reads native capability")
+}
+Rel(user, a, "Check interview behaviour")
+Rel(a, b, "Start test turn")
+Rel(b, c, "Use injected device")
+Rel(c, env, "Probe without setup")
+
+@enduml

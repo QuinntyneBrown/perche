@@ -1,0 +1,16 @@
+@startuml
+title Structure — Retry interrupted work
+skinparam classAttributeIconSize 0
+hide circle
+class "Controller" as x {
+  +state: State
+  +active: AbortController
+  +generate(turn: State)
+}
+class "Attempt" as y {
+  +candidate: State
+  +percent: number
+  +interview()
+}
+x ..> y
+@enduml

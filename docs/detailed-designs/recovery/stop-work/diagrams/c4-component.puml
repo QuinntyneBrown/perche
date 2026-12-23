@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Stop or clear work
+Person(user, "Author")
+System_Ext(env, "the browser abort service")
+Container_Boundary(tab, "perche · browser tab") {
+ Component(a, "ui.js", "JavaScript", "offers stage actions")
+ Component(b, "app.js", "JavaScript", "controls request ownership")
+ Component(c, "model.js", "JavaScript", "checks cancellation")
+}
+Rel(user, a, "Stop or clear work")
+Rel(a, b, "Cancel current work")
+Rel(b, env, "Abort signal")
+Rel(c, env, "Check signal")
+
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+title Structure — Answer a round
+skinparam classAttributeIconSize 0
+hide circle
+class "Round" as x {
+  +round: number
+  +frontier()
+  +respond(answers: Map)
+}
+class "Decision" as y {
+  +id: string
+  +dependsOn: string[]
+  +number: number
+  +answer: string [0..1]
+}
+x "1" *-- "*" y
+@enduml

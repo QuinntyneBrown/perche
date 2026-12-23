@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Answer a round
+Person(user, "Author")
+System_Ext(env, "the browser Prompt API")
+System(app, "perche", "Private proposal interview")
+Rel(user, app, "Answer a round")
+Rel(app, env, "Requests follow-up questions")
+@enduml

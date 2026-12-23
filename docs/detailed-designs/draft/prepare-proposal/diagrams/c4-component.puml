@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Prepare a proposal
+Person(user, "Author")
+System_Ext(env, "the system clipboard")
+Container_Boundary(tab, "perche · browser tab") {
+ Component(a, "index.html", "HTML", "holds the multiline draft")
+ Component(b, "app.js", "JavaScript", "coordinates examples and copy")
+ Component(c, "interview.js", "JavaScript", "validates submitted text")
+}
+Rel(user, a, "Prepare a proposal")
+Rel(a, b, "Submit latest value")
+Rel(b, c, "begin(idea)")
+Rel(b, env, "Write exact draft")
+
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+title Release — Run one turn at a time
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "app.js / busy()" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js / generate()" as b
+ participant "model.js" as c
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser Prompt API" as e
+end box
+user -> a : Start operation
+a -> b : Submit
+b -> c : Acquire session
+c -> e : create()
+e --> c : Session
+alt Still active
+c -> e : prompt()
+e --> c : Output or failure
+else Cancelled
+c -> c : Skip prompt
+end
+c -> e : destroy() in finally L2-020
+c --> b : Result or error
+b --> a : Unlock only if owner
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+title Follow up — Answer a round
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "interview.js" as c
+ participant "model.js" as d
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser Prompt API" as e
+end box
+user -> a : Send mixed replies
+a -> b : Collect answers
+b -> c : Classify yes, no and blanks L2-008
+c --> b : Answers and open notes
+b -> d : Generate follow-up
+d -> e : Request alternatives
+e --> d : Updated plan
+d -> c : Apply clarification IDs L2-008
+c --> d : Preserved numbers and open items
+d --> b : Next state
+b --> a : Still open items first
+@enduml

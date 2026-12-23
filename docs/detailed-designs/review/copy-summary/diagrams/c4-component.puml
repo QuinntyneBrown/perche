@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Copy a confirmed summary
+Person(user, "Author")
+System_Ext(env, "the system clipboard")
+Container_Boundary(tab, "perche · browser tab") {
+ Component(a, "ui.js", "JavaScript", "formats the approved result")
+ Component(b, "app.js", "JavaScript", "handles copy and withdrawal")
+}
+Rel(user, a, "Copy a confirmed summary")
+Rel(a, b, "Format ordered sections")
+Rel(b, env, "Write text")
+
+@enduml

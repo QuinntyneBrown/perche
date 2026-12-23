@@ -1,0 +1,17 @@
+@startuml
+title Structure — Challenge a proposal
+skinparam classAttributeIconSize 0
+hide circle
+class "Question card" as x {
+  +custom: string
+  +accepted: boolean
+  +change()
+}
+class "Decision" as y {
+  +id: string
+  +recommendation: string
+  +answer: string [0..1]
+  +reply(input: string)
+}
+x --> "1" y
+@enduml

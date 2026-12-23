@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Answer a round
+Person(user, "Author")
+System_Ext(env, "the browser Prompt API")
+System_Boundary(perche, "perche") {
+ Container(page, "Interview tab", "HTML, CSS, JavaScript", "Answer a round")
+ Container(host, "Static host", "HTTP", "Serves application files")
+}
+Rel(user, page, "Answer a round")
+Rel(page, host, "Loads assets")
+Rel(page, env, "Requests follow-up questions")
+@enduml

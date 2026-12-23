@@ -1,0 +1,16 @@
+@startuml
+title Structure — Copy a confirmed summary
+skinparam classAttributeIconSize 0
+hide circle
+class "Confirmed review" as x {
+  +confirmed: boolean
+  +withdraw()
+}
+class "Summary text" as y {
+  +draft: string
+  +decided: string[]
+  +unchecked: string[]
+  +format()
+}
+x ..> y
+@enduml

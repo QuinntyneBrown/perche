@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Reopen a decision
+Person(user, "Author")
+System_Ext(env, "the browser DOM")
+System(app, "perche", "Private proposal interview")
+Rel(user, app, "Reopen a decision")
+Rel(app, env, "Updates the decision map")
+@enduml

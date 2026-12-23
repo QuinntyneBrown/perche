@@ -71,7 +71,7 @@ Playwright checks native model availability without starting a download. It simu
 ## Documentation and code
 
 - Start with the [project brief](docs/project-brief.md). The [product requirements](docs/specs/L1.md) map user goals to [engineering acceptance criteria](docs/specs/L2.md).
-- The [technical design](docs/detailed-designs/README.md) describes the intended behavior, including work still to implement or verify. Use the [verification matrix](docs/detailed-designs/verification.md) to find the test cases for each requirement.
+- The [technical design](docs/detailed-designs/README.md) describes the intended behavior, including work still to implement or verify. The [feature index](docs/detailed-designs/README.md#feature-designs) maps each design to its [acceptance criteria](docs/specs/L2.md).
 - [web/model.js](web/model.js) adapts [grill-me](.agents/skills/grill-me/SKILL.md) and [grilling](.agents/skills/grilling/SKILL.md) into instructions for a fresh local session each round.
 - [web/interview.js](web/interview.js) validates the model’s proposed changes, tracks answers, and decides which questions can be asked next.
 - [web/app.js](web/app.js) handles setup, cancellation, and the interview flow. [web/ui.js](web/ui.js) renders questions, answer edits, and review.

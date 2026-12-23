@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Answer a round
+Person(user, "Author")
+System_Ext(env, "the browser Prompt API")
+Container_Boundary(tab, "perche · browser tab") {
+ Component(a, "ui.js", "JavaScript", "shows ready questions")
+ Component(b, "app.js", "JavaScript", "controls submission")
+ Component(c, "interview.js", "JavaScript", "computes eligibility")
+ Component(d, "model.js", "JavaScript", "requests an updated plan")
+}
+Rel(user, a, "Answer a round")
+Rel(a, c, "Compute frontier")
+Rel(a, b, "Submit by ID")
+Rel(b, c, "respond()")
+Rel(b, d, "Generate follow-up")
+Rel(d, env, "Request alternatives")
+Rel(d, c, "Apply clarification IDs")
+
+@enduml

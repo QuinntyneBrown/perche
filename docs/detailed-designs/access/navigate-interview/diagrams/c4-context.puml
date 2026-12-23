@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Navigate the interview
+Person(user, "Author")
+System_Ext(env, "the browser rendering engine")
+System(app, "perche", "Private proposal interview")
+Rel(user, app, "Navigate the interview")
+Rel(app, env, "Presents layout and accessible names")
+@enduml

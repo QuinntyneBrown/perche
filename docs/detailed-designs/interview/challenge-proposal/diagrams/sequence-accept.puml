@@ -1,0 +1,34 @@
+@startuml
+title Accept — Challenge a proposal
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "interview.js" as d
+end box
+user -> a : Select Yes L2-006
+a -> a : Preserve text and show answer
+opt Change
+user -> a : Restore custom reply L2-006
+end
+user -> a : Send answers
+a -> b : Send keyed replies
+b -> d : respond(state, answers) L2-006
+d --> b : Candidate answers
+@enduml

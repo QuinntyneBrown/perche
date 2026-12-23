@@ -1,0 +1,16 @@
+@startuml
+title Structure — Reopen a decision
+skinparam classAttributeIconSize 0
+hide circle
+class "Decision map" as x {
+  +settled: number
+  +total: number
+  +reopen(id: string)
+}
+class "Decision graph" as y {
+  +decisions: Decision[]
+  +affected(id: string)
+  +frontier()
+}
+x ..> y
+@enduml

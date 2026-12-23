@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Protect the exchange
+Person(user, "Author")
+System_Ext(env, "the browser Prompt API")
+Container_Boundary(tab, "perche · browser tab") {
+ Component(a, "ui.js", "JavaScript", "renders strings as text")
+ Component(b, "app.js", "JavaScript", "owns tab state")
+ Component(c, "model.js", "JavaScript", "parses structured responses")
+ Component(d, "interview.js", "JavaScript", "validates proposed changes")
+}
+Rel(user, a, "Protect the exchange")
+Rel(a, b, "Begin local turn")
+Rel(b, c, "Check capability")
+Rel(c, env, "Prompt on device")
+Rel(c, d, "Check IDs and graph")
+
+@enduml

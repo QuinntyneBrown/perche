@@ -1,0 +1,45 @@
+@startuml
+title Validate — Protect the exchange
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "model.js" as c
+ participant "interview.js" as d
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser Prompt API" as e
+end box
+user -> a : Send reply
+a -> b : Submit text
+b -> c : Request update
+loop At most two attempts
+c -> e : Prompt with schema
+e --> c : Untrusted data
+c -> d : Check IDs and graph L2-016
+d --> c : Valid state or rejection
+end
+alt Valid
+c --> b : State without model approval
+b --> a : Render text nodes L2-016
+else Still invalid
+c --> b : Failure
+b --> a : Preserve form
+end
+@enduml

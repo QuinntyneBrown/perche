@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Protect the exchange
+Person(user, "Author")
+System_Ext(env, "the browser Prompt API")
+System(app, "perche", "Private proposal interview")
+Rel(user, app, "Protect the exchange")
+Rel(app, env, "Processes the exchange locally")
+@enduml

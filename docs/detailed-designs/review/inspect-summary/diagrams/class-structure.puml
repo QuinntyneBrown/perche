@@ -1,0 +1,15 @@
+@startuml
+title Structure — Inspect the summary
+skinparam classAttributeIconSize 0
+hide circle
+class "Review" as x {
+  +summary: string
+  +confirmed: boolean
+  +showReview()
+}
+class "Assumption" as y {
+  +claim: string
+  +test: string
+}
+x "1" *-- "*" y
+@enduml

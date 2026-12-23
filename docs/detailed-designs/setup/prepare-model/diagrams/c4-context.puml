@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Prepare the local model
+Person(user, "Author")
+System_Ext(env, "the browser Prompt API")
+System(app, "perche", "Private proposal interview")
+Rel(user, app, "Prepare the local model")
+Rel(app, env, "Checks readiness and requests installation")
+@enduml

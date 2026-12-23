@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Stop or clear work
+Person(user, "Author")
+System_Ext(env, "the browser abort service")
+System(app, "perche", "Private proposal interview")
+Rel(user, app, "Stop or clear work")
+Rel(app, env, "Signals cancellation")
+@enduml

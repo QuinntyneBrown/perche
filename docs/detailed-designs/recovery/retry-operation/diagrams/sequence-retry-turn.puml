@@ -1,0 +1,40 @@
+@startuml
+title Retry turn — Retry interrupted work
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "model.js" as c
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser Prompt API" as e
+end box
+user -> a : Start or send
+a -> b : Submit current fields
+b -> c : interview(turn)
+c -> e : Request local update
+e --> c : Rejection or second invalid output
+c --> b : Failure
+b --> a : Preserve inputs and offer recovery L2-012
+user -> a : Retry or send again
+a -> b : Read latest values
+b -> c : New attempt
+c --> b : Valid result
+b --> a : Replace stage once L2-012
+@enduml

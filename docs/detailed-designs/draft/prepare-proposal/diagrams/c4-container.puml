@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Prepare a proposal
+Person(user, "Author")
+System_Ext(env, "the system clipboard")
+System_Boundary(perche, "perche") {
+ Container(page, "Interview tab", "HTML, CSS, JavaScript", "Prepare a proposal")
+ Container(host, "Static host", "HTTP", "Serves application files")
+}
+Rel(user, page, "Prepare a proposal")
+Rel(page, host, "Loads assets")
+Rel(page, env, "Writes explicitly selected text")
+@enduml

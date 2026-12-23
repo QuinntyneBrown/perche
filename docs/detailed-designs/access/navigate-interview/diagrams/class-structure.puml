@@ -1,0 +1,16 @@
+@startuml
+title Structure — Navigate the interview
+skinparam classAttributeIconSize 0
+hide circle
+class "Stage" as x {
+  +heading: string
+  +showStage()
+  +modal()
+}
+class "Field" as y {
+  +id: string
+  +label: string
+  +focus()
+}
+x "1" *-- "*" y
+@enduml

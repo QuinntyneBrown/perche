@@ -1,0 +1,15 @@
+@startuml
+title Structure — Protect the exchange
+skinparam classAttributeIconSize 0
+hide circle
+class "Candidate" as x {
+  +decisions: Decision[]
+  +summary: string
+  +applyPlan()
+}
+class "Decision graph" as y {
+  +byId: Map
+  +validateGraph()
+}
+x ..> y
+@enduml

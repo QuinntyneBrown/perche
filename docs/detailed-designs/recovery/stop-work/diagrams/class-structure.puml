@@ -1,0 +1,15 @@
+@startuml
+title Structure — Stop or clear work
+skinparam classAttributeIconSize 0
+hide circle
+class "Controller" as x {
+  +state: State
+  +active: AbortController [0..1]
+  +reset()
+}
+class "AbortController" as y {
+  +signal: AbortSignal
+  +abort()
+}
+x --> "0..1" y
+@enduml

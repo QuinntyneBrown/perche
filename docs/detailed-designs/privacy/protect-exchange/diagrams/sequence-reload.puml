@@ -1,0 +1,28 @@
+@startuml
+title Reload — Protect the exchange
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+end box
+user -> a : Reload or open another tab
+a -> b : Initialize page L2-015
+b -> b : Create empty in-memory state
+b --> a : Empty draft L2-015
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Copy a confirmed summary
+Person(user, "Author")
+System_Ext(env, "the system clipboard")
+System(app, "perche", "Private proposal interview")
+Rel(user, app, "Copy a confirmed summary")
+Rel(app, env, "Writes the approved result")
+@enduml

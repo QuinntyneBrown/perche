@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Navigate the interview
+Person(user, "Author")
+System_Ext(env, "the browser rendering engine")
+Container_Boundary(tab, "perche · browser tab") {
+ Component(a, "ui.js", "JavaScript", "builds stage controls")
+ Component(b, "app.js", "JavaScript", "routes keyboard actions")
+ Component(c, "style.css", "CSS", "defines responsive layout")
+}
+Rel(user, a, "Navigate the interview")
+Rel(a, c, "Apply stage styles")
+Rel(c, env, "Evaluate viewport")
+Rel(a, env, "Confine modal focus")
+Rel(a, b, "Submit active form")
+
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+title Simulate — Check interview behaviour
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Evaluator" as user
+box "Frontend — perche page" #E0F2FE
+ participant "perche page" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "model.js" as c
+end box
+user -> a : Exercise scripted model in Playwright L2-021
+a -> b : Start test turn
+b -> c : Use injected device
+c --> b : Scripted response
+b --> a : Render result
+a --> user : Check order and requests L2-021
+@enduml

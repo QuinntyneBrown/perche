@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Stop or clear work
+Person(user, "Author")
+System_Ext(env, "the browser abort service")
+System_Boundary(perche, "perche") {
+ Container(page, "Interview tab", "HTML, CSS, JavaScript", "Stop or clear work")
+ Container(host, "Static host", "HTTP", "Serves application files")
+}
+Rel(user, page, "Stop or clear work")
+Rel(page, host, "Loads assets")
+Rel(page, env, "Signals cancellation")
+@enduml

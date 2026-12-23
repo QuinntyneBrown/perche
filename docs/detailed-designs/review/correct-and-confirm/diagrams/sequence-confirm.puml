@@ -1,0 +1,30 @@
+@startuml
+title Confirm — Correct and confirm decisions
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "interview.js" as c
+end box
+user -> a : Confirm latest review
+a -> b : Request approval L2-011
+b -> c : confirm(state)
+c --> b : Confirmed state
+b --> a : Lock rows and show copy warning L2-011
+@enduml

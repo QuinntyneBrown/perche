@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Copy a confirmed summary
+Person(user, "Author")
+System_Ext(env, "the system clipboard")
+System_Boundary(perche, "perche") {
+ Container(page, "Interview tab", "HTML, CSS, JavaScript", "Copy a confirmed summary")
+ Container(host, "Static host", "HTTP", "Serves application files")
+}
+Rel(user, page, "Copy a confirmed summary")
+Rel(page, host, "Loads assets")
+Rel(page, env, "Writes the approved result")
+@enduml

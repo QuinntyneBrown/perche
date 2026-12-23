@@ -1,0 +1,15 @@
+@startuml
+title Structure — Run one turn at a time
+skinparam classAttributeIconSize 0
+hide circle
+class "Turn" as x {
+  +active: AbortController
+  +generate()
+}
+class "Session" as y {
+  +signal: AbortSignal
+  +prompt()
+  +destroy()
+}
+x --> "0..1" y
+@enduml

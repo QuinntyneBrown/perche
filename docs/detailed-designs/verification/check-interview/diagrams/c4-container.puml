@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Check interview behaviour
+Person(user, "Evaluator")
+System_Ext(env, "the browser Prompt API")
+System_Boundary(perche, "perche") {
+ Container(page, "Interview tab", "HTML, CSS, JavaScript", "Check interview behaviour")
+ Container(host, "Static host", "HTTP", "Serves application files")
+}
+Rel(user, page, "Check interview behaviour")
+Rel(page, host, "Loads assets")
+Rel(page, env, "Checks native availability separately")
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Navigate the interview
+Person(user, "Author")
+System_Ext(env, "the browser rendering engine")
+System_Boundary(perche, "perche") {
+ Container(page, "Interview tab", "HTML, CSS, JavaScript", "Navigate the interview")
+ Container(host, "Static host", "HTTP", "Serves application files")
+}
+Rel(user, page, "Navigate the interview")
+Rel(page, host, "Loads assets")
+Rel(page, env, "Presents layout and accessible names")
+@enduml

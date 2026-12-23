@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Correct and confirm decisions
+Person(user, "Author")
+System_Ext(env, "the browser Prompt API")
+Container_Boundary(tab, "perche · browser tab") {
+ Component(a, "ui.js", "JavaScript", "hosts the row editor")
+ Component(b, "app.js", "JavaScript", "coordinates review actions")
+ Component(c, "interview.js", "JavaScript", "validates revisions and approval")
+ Component(d, "model.js", "JavaScript", "refreshes the proposal")
+}
+Rel(user, a, "Correct and confirm decisions")
+Rel(a, b, "Submit correction")
+Rel(b, c, "Validate definite answer")
+Rel(b, d, "Recalculate review")
+Rel(d, env, "Request current plan")
+
+@enduml

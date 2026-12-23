@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Reopen a decision
+Person(user, "Author")
+System_Ext(env, "the browser DOM")
+System_Boundary(perche, "perche") {
+ Container(page, "Interview tab", "HTML, CSS, JavaScript", "Reopen a decision")
+ Container(host, "Static host", "HTTP", "Serves application files")
+}
+Rel(user, page, "Reopen a decision")
+Rel(page, host, "Loads assets")
+Rel(page, env, "Updates the decision map")
+@enduml

@@ -1,5 +1,7 @@
 # Decision protocol
 
+> Historical baseline. The [feature designs](README.md#feature-designs) define current behaviour, including the choice to retain dependent answers after a correction.
+
 [Runtime](README.md) · [Verification](verification.md)
 
 The [grill-me](../../.agents/skills/grill-me/SKILL.md) entry delegates to [grilling](../../.agents/skills/grilling/SKILL.md). Adapt the tree to a directed acyclic graph because a choice can have several prerequisites. Use only the exchange for facts. The browser has no research tools. Treat unsupported claims as hypotheses and recommend a concrete way to test them. For example, challenge assumed newsletter demand by proposing a preorder test with the stated audience. Ask about the trade-off between early evidence and time spent producing a sample. Do not invent sales or ask again who the audience is.

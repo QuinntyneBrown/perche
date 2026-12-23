@@ -1,0 +1,33 @@
+@startuml
+title Replace — Prepare a proposal
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "index.html" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+end box
+user -> a : Choose example
+a -> b : Replace field L2-022
+b --> a : Example and restore option if saved
+alt Restore
+a -> b : Read snapshot
+b --> a : Exact original
+else Edit
+a -> b : Drop snapshot L2-022
+end
+@enduml

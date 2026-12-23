@@ -1,0 +1,37 @@
+@startuml
+title Resolve — Correct and confirm decisions
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "interview.js" as c
+end box
+user -> a : Inspect revised review
+alt New open question
+a --> user : Show count and Answer now L2-011
+user -> a : Answer now
+a -> b : Resume frontier
+else Affected answers
+user -> a : Keep or ask again
+a -> b : Resolve affected set L2-011
+b -> c : Retain or reopen dependents
+c --> b : Review or frontier
+end
+b --> a : Render current stage
+@enduml

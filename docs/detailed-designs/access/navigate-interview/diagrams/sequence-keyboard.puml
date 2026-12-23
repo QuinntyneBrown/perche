@@ -1,0 +1,35 @@
+@startuml
+title Keyboard — Navigate the interview
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser rendering engine" as e
+end box
+user -> a : Open help
+a -> e : Confine modal focus
+user -> a : Escape
+a -> a : Focus invoker L2-018
+user -> a : Modified Enter
+a -> b : Submit active form L2-018
+b --> a : Valid next stage
+a -> e : Scroll and focus heading
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+title Gate — Inspect the summary
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "model.js" as c
+ participant "interview.js" as d
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser Prompt API" as e
+end box
+user -> a : Submit answers
+a -> b : Send candidate
+b -> c : Request turn
+c -> e : Prompt with current choices
+e --> c : Plan and summary
+c -> d : Check all active answers L2-010
+alt Open choices
+d --> c : Frontier without summary
+c --> b : Round
+b --> a : Show questions
+else Complete
+d --> c : Valid summary and tests
+c --> b : Review
+b --> a : Display sources and counts L2-010
+end
+@enduml

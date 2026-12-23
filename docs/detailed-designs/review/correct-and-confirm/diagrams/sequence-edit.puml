@@ -1,0 +1,48 @@
+@startuml
+title Edit — Correct and confirm decisions
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "interview.js" as c
+ participant "model.js" as d
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser Prompt API" as e
+end box
+user -> a : Change topic
+a -> a : Focus prefilled answer L2-024
+alt Escape or Cancel
+a --> user : Return to Change
+else Save
+a -> b : Submit correction
+b -> c : Validate definite answer L2-024
+alt Invalid
+c --> b : Input error
+b --> a : Identify problem
+else Valid
+c --> b : Revised candidate
+b -> d : Recalculate review
+d -> e : Request current plan
+e --> d : Plan
+d --> b : Validated result
+b --> a : Refresh row and focus Change
+end
+end
+@enduml

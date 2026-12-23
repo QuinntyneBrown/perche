@@ -1,0 +1,17 @@
+@startuml
+title Structure — Prepare a proposal
+skinparam classAttributeIconSize 0
+hide circle
+class "Composer" as x {
+  +value: string
+  +original: string [0..1]
+  +restore()
+  +copy()
+}
+class "Interview state" as y {
+  +idea: string
+  +round: number
+  +begin(idea: string)
+}
+x ..>  y
+@enduml

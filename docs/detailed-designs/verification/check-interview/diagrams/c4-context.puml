@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Check interview behaviour
+Person(user, "Evaluator")
+System_Ext(env, "the browser Prompt API")
+System(app, "perche", "Private proposal interview")
+Rel(user, app, "Check interview behaviour")
+Rel(app, env, "Checks native availability separately")
+@enduml

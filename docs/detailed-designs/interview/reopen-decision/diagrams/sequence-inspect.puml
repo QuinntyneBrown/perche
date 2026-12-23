@@ -1,0 +1,32 @@
+@startuml
+title Inspect — Reopen a decision
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "interview.js" as c
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser DOM" as e
+end box
+user -> a : Expand tally
+a -> c : Read active and retired topics L2-023
+c --> a : Status and missing prerequisites
+a -> e : Render draft and map L2-023
+e --> a : Expanded view
+@enduml

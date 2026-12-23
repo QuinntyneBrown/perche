@@ -1,0 +1,17 @@
+@startuml
+title Structure — Correct and confirm decisions
+skinparam classAttributeIconSize 0
+hide circle
+class "Review" as x {
+  +confirmed: boolean
+  +affected: string[]
+  +confirm()
+}
+class "Editor" as y {
+  +topic: string
+  +pending: string
+  +save()
+  +cancel()
+}
+x "1" o-- "0..1" y
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+title Copy — Prepare a proposal
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "index.html" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the system clipboard" as e
+end box
+user -> a : Copy nonblank draft
+a -> b : Copy raw text
+b -> e : Write exact draft L2-002
+alt Granted
+e --> b : Success
+b --> a : Copied
+else Denied
+e --> b : Failure
+b --> a : Manual selection guidance
+end
+@enduml

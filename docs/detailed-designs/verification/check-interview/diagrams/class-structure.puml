@@ -1,0 +1,15 @@
+@startuml
+title Structure — Check interview behaviour
+skinparam classAttributeIconSize 0
+hide circle
+class "Check run" as x {
+  +mode: string
+  +viewport: string
+  +run()
+}
+class "Finding" as y {
+  +criterion: string
+  +outcome: string
+}
+x "1" *-- "*" y
+@enduml

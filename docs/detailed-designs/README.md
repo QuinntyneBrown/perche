@@ -1,5 +1,39 @@
 # perche technical design
 
+perche runs one private English interview in a browser tab. The author drafts a proposal, prepares the local model and starts the interview. The page checks the model’s proposed questions against settled decisions. Only the author can approve the review.
+
+## Feature designs
+
+Each feature describes the target behaviour in the [detailed requirements](../specs/L2.md) and links it to a [product requirement](../specs/L1.md). The tables quote the source wording. The [interface reference](../designs.md) shows the corresponding screens. The [web modules](../../web/) implement part of this design.
+
+| Subsystem | Feature | Requirements |
+| --- | --- | --- |
+| Draft | [Prepare a proposal](draft/prepare-proposal/) | L2-001, L2-002, L2-022 |
+| Setup | [Prepare the local model](setup/prepare-model/) | L2-003, L2-004 |
+| Interview | [Challenge a proposal](interview/challenge-proposal/) | L2-005, L2-006 |
+| Interview | [Answer a round](interview/answer-round/) | L2-007, L2-008, L2-009 |
+| Interview | [Reopen a decision](interview/reopen-decision/) | L2-023 |
+| Review | [Inspect the summary](review/inspect-summary/) | L2-010 |
+| Review | [Correct and confirm decisions](review/correct-and-confirm/) | L2-011, L2-024 |
+| Review | [Copy a confirmed summary](review/copy-summary/) | L2-025 |
+| Recovery | [Retry interrupted work](recovery/retry-operation/) | L2-012 |
+| Recovery | [Stop or clear work](recovery/stop-work/) | L2-013 |
+| Privacy | [Protect the exchange](privacy/protect-exchange/) | L2-014, L2-015, L2-016 |
+| Access | [Navigate the interview](access/navigate-interview/) | L2-017, L2-018, L2-019 |
+| Runtime | [Run one turn at a time](runtime/run-turn/) | L2-020 |
+| Verification | [Check interview behaviour](verification/check-interview/) | L2-021 |
+
+## Reading the diagrams
+
+The C4 views move from the author and browser services to the deployed page and its modules. Class diagrams describe data and responsibilities, including proposed extensions to JavaScript objects. Sequence diagrams use Frontend for controls and Backend for local logic and browser services. The static host serves files. It receives no interview data.
+
+## Earlier design
+
+The following notes, [decision protocol](decisions.md) and [verification matrix](verification.md) record earlier baselines. The feature designs above supersede them. In particular, download completion waits for an explicit start, a review correction offers a choice about dependent answers, and clearing answers retains the draft.
+
+<details>
+<summary>Earlier runtime and interaction notes</summary>
+
 The browser owns one English interview per tab. Each turn is a transaction over a decision graph. A session proposes a change, the page validates it, and only the person can confirm the result. This keeps an interrupted turn disposable and lets the next session start from known decisions.
 
 Read [the decision protocol](decisions.md) for the data contract and [the verification matrix](verification.md) for requirement dependencies and acceptance cases. These designs target the [brief](../project-brief.md) and [L2](../specs/L2.md). The code baseline is `3ce45e7`. Target behavior below includes work still to verify or implement.
@@ -100,3 +134,5 @@ Keep a mounted status region for support, progress and generation. Announce erro
 Treat model and user strings as untrusted text nodes or field values. Generate control identifiers locally, use maps for decision lookup and never interpolate text into HTML, URLs, styles or executable attributes. Maintain the page policy with self-only default sources and no connections, form destinations, objects or base overrides. The policy supplements safe rendering because same-origin asset URLs could still leak text.
 
 Keep values out of navigation, logs, storage, caches, analytics and cross-tab messaging. Disable form restoration for sensitive fields and check reload behavior in real browsers. Copy only on an explicit gesture. The clipboard and browser-managed model files outlive the tab by design. Do not promise erasure of user copies or protection from privileged extensions. Surface fixed error messages instead of raw model output or exception details.
+
+</details>

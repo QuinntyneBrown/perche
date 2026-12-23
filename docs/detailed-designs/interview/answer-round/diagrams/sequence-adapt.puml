@@ -1,0 +1,38 @@
+@startuml
+title Adapt — Answer a round
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "interview.js" as c
+ participant "model.js" as d
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the browser Prompt API" as e
+end box
+user -> a : Specify schools
+a -> b : Submit new audience
+b -> d : Pass latest candidate
+d -> e : Adapt remaining topics L2-009
+e --> d : Retire consumer branch
+d -> c : Validate retirement and dependencies L2-009
+c --> d : Updated frontier
+d --> b : Accepted state
+b --> a : Show school questions
+@enduml
