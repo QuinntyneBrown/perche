@@ -1,6 +1,7 @@
 # perche issue index
 
 - [001 — Specify the interview](001-interview-requirements.md)
+- [002 — Design the local interview](002-interview-design.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 
