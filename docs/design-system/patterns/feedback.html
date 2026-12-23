@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback and loading · Patterns · Perche</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+<script defer src="../assets/ds.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+<nav class="ds-nav" aria-label="Design system"><div class="ds-nav__brand"><a href="../index.html">perche</a><button class="ds-theme-toggle">Theme</button></div>
+<details open><summary>Foundations · 12</summary><ul>
+<li><a href="../foundations/color.html">Colour</a></li>
+<li><a href="../foundations/typography.html">Typography</a></li>
+<li><a href="../foundations/spacing.html">Spacing</a></li>
+<li><a href="../foundations/layout.html">Layout</a></li>
+<li><a href="../foundations/elevation.html">Elevation</a></li>
+<li><a href="../foundations/shape.html">Shape</a></li>
+<li><a href="../foundations/motion.html">Motion</a></li>
+<li><a href="../foundations/iconography.html">Iconography</a></li>
+<li><a href="../foundations/theming.html">Theming</a></li>
+<li><a href="../foundations/responsive.html">Responsive</a></li>
+<li><a href="../foundations/accessibility.html">Accessibility</a></li>
+<li><a href="../foundations/content.html">Content and tone</a></li>
+</ul></details><details open><summary>Components · 44</summary><ul>
+<li><a href="../components/button.html">Button</a></li>
+<li><a href="../components/button-group.html">Button group</a></li>
+<li><a href="../components/link.html">Link</a></li>
+<li><a href="../components/menu.html">Menu</a></li>
+<li><a href="../components/text-field.html">Text field</a></li>
+<li><a href="../components/textarea.html">Textarea</a></li>
+<li><a href="../components/select.html">Select</a></li>
+<li><a href="../components/checkbox.html">Checkbox</a></li>
+<li><a href="../components/radio-group.html">Radio group</a></li>
+<li><a href="../components/switch.html">Switch</a></li>
+<li><a href="../components/form-field.html">Form field</a></li>
+<li><a href="../components/form-layout.html">Form layout</a></li>
+<li><a href="../components/top-bar.html">Top bar</a></li>
+<li><a href="../components/sidebar.html">Sidebar</a></li>
+<li><a href="../components/tabs.html">Tabs</a></li>
+<li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+<li><a href="../components/pagination.html">Pagination</a></li>
+<li><a href="../components/skip-link.html">Skip link</a></li>
+<li><a href="../components/card.html">Card</a></li>
+<li><a href="../components/accordion.html">Accordion</a></li>
+<li><a href="../components/dialog.html">Dialog</a></li>
+<li><a href="../components/tooltip.html">Tooltip</a></li>
+<li><a href="../components/divider.html">Divider</a></li>
+<li><a href="../components/container.html">Container</a></li>
+<li><a href="../components/table.html">Table</a></li>
+<li><a href="../components/list.html">List</a></li>
+<li><a href="../components/description-list.html">Description list</a></li>
+<li><a href="../components/avatar.html">Avatar</a></li>
+<li><a href="../components/badge.html">Badge</a></li>
+<li><a href="../components/chip.html">Chip</a></li>
+<li><a href="../components/toast.html">Toast</a></li>
+<li><a href="../components/alert.html">Alert</a></li>
+<li><a href="../components/inline-message.html">Inline message</a></li>
+<li><a href="../components/progress-bar.html">Progress bar</a></li>
+<li><a href="../components/spinner.html">Spinner</a></li>
+<li><a href="../components/skeleton.html">Skeleton</a></li>
+<li><a href="../components/empty-state.html">Empty state</a></li>
+<li><a href="../components/error-page.html">Error page</a></li>
+<li><a href="../components/decision-map.html">Decision map</a></li>
+<li><a href="../components/question.html">Question</a></li>
+<li><a href="../components/recommendation.html">Recommendation</a></li>
+<li><a href="../components/action-dock.html">Action dock</a></li>
+<li><a href="../components/review-summary.html">Review summary</a></li>
+<li><a href="../components/identity.html">Identity</a></li>
+</ul></details><details open><summary>Patterns · 8</summary><ul>
+<li><a href="../patterns/forms.html">Forms</a></li>
+<li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+<li><a href="../patterns/empty-states.html">Empty and error states</a></li>
+<li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+<li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+<li><a href="../patterns/data-tables.html">Data tables and lists</a></li>
+<li><a href="../patterns/notifications.html">Notifications</a></li>
+<li><a href="../patterns/content.html">Content and tone</a></li>
+</ul></details></nav>
+<main class="ds-main" id="main">
+<header class="ds-header"><p class="ds-kicker">Patterns</p><h1>Feedback and loading</h1><p class="ds-lead">Explain how much work remains during model setup.</p>
+<ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#when">When</a></li><li><a href="#structure">Structure</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content and tone</a></li><li><a href="#do-dont">Do and don’t</a></li><li><a href="#sources">Sources</a></li></ul></header>
+<section id="overview" class="ds-section"><h2><a href="#overview">Overview</a></h2>
+<figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit spinner inline md" data-state="default"><span role="status" class="row"><span class="wheel"></span><span class="">Preparing questions…</span></span></div><div class="pc kit progress-bar determinate md" data-state="default"><label>Model download <progress max="100" value="42"></progress></label></div><div class="pc kit button primary md" data-state="default"><button type="button" class="primary" data-state="default" >Start interview</button></div></div></figure></section>
+<section id="when" class="ds-section"><h2><a href="#when">When</a></h2>
+<p>Explain how much work remains during model setup.</p></section>
+<section id="structure" class="ds-section"><h2><a href="#structure">Structure</a></h2>
+<ol><li><a href="../components/spinner.html">Spinner</a> · Say which operation is still running.</li><li><a href="../components/progress-bar.html">Progress bar</a> · Show a percentage only when progress is measurable.</li><li><a href="../components/button.html">Button</a> · Give the next step a single primary action.</li></ol></section>
+<section id="states" class="ds-section"><h2><a href="#states">States</a></h2>
+<p>Use a skeleton for known layout, a spinner for unknown duration and a bar for measured progress. Offer Stop while pending. Announce completion once. Offer Undo for optimistic edits.</p></section>
+<section id="responsive" class="ds-section"><h2><a href="#responsive">Responsive</a></h2>
+<p>Wrap text before controls. Keep the label with its value. Below 576 px use 16 px margins. At 801 px use eight tracks and at 1024 px use twelve. Cap the shell at 1112 px.</p></section>
+<section id="accessibility" class="ds-section"><h2><a href="#accessibility">Accessibility</a></h2>
+<p>role=&quot;status&quot; with visually hidden text (&quot;Preparing questions&quot;). role=&quot;progressbar&quot; with aria-valuenow/min/max or aria-busy. &lt;button&gt;; icon-only needs aria-label; loading keeps width and sets aria-busy.</p></section>
+<section id="content" class="ds-section"><h2><a href="#content">Content and tone</a></h2>
+<p>Show measured progress. Give the next step a single primary action.</p></section>
+<section id="do-dont" class="ds-section"><h2><a href="#do-dont">Do and don’t</a></h2>
+<div class="ds-dodont"><figure class="ds-do"><figcaption>Show measured progress.</figcaption></figure><figure class="ds-dont"><figcaption>Invent a percentage.</figcaption></figure><figure class="ds-do"><figcaption>Say which operation is still running.</figcaption></figure><figure class="ds-dont"><figcaption>Leave the writer with a silent spinning icon.</figcaption></figure></div></section>
+<section id="sources" class="ds-section"><h2><a href="#sources">Sources</a></h2>
+<p><a href="../../mocks/pages/interview/loading.html">pages/interview/loading</a> · <a href="../README.md">Spacing and radius exceptions</a>. The gallery retains production geometry.</p></section>
+</main></div></body></html>

@@ -21,6 +21,7 @@
 - [019 — Bring the HTML gallery up to date](019-design-mocks.md)
 - [020 — Match the updated Perche gallery](020-gallery-parity.md)
 - [021 — Film every Perche journey](021-journey-films.md)
+- [022 — Extract the Perche design system](022-design-system.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 

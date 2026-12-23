@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form field · Components · Perche</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+<script defer src="../assets/ds.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+<nav class="ds-nav" aria-label="Design system"><div class="ds-nav__brand"><a href="../index.html">perche</a><button class="ds-theme-toggle">Theme</button></div>
+<details open><summary>Foundations · 12</summary><ul>
+<li><a href="../foundations/color.html">Colour</a></li>
+<li><a href="../foundations/typography.html">Typography</a></li>
+<li><a href="../foundations/spacing.html">Spacing</a></li>
+<li><a href="../foundations/layout.html">Layout</a></li>
+<li><a href="../foundations/elevation.html">Elevation</a></li>
+<li><a href="../foundations/shape.html">Shape</a></li>
+<li><a href="../foundations/motion.html">Motion</a></li>
+<li><a href="../foundations/iconography.html">Iconography</a></li>
+<li><a href="../foundations/theming.html">Theming</a></li>
+<li><a href="../foundations/responsive.html">Responsive</a></li>
+<li><a href="../foundations/accessibility.html">Accessibility</a></li>
+<li><a href="../foundations/content.html">Content and tone</a></li>
+</ul></details><details open><summary>Components · 44</summary><ul>
+<li><a href="../components/button.html">Button</a></li>
+<li><a href="../components/button-group.html">Button group</a></li>
+<li><a href="../components/link.html">Link</a></li>
+<li><a href="../components/menu.html">Menu</a></li>
+<li><a href="../components/text-field.html">Text field</a></li>
+<li><a href="../components/textarea.html">Textarea</a></li>
+<li><a href="../components/select.html">Select</a></li>
+<li><a href="../components/checkbox.html">Checkbox</a></li>
+<li><a href="../components/radio-group.html">Radio group</a></li>
+<li><a href="../components/switch.html">Switch</a></li>
+<li><a href="../components/form-field.html">Form field</a></li>
+<li><a href="../components/form-layout.html">Form layout</a></li>
+<li><a href="../components/top-bar.html">Top bar</a></li>
+<li><a href="../components/sidebar.html">Sidebar</a></li>
+<li><a href="../components/tabs.html">Tabs</a></li>
+<li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+<li><a href="../components/pagination.html">Pagination</a></li>
+<li><a href="../components/skip-link.html">Skip link</a></li>
+<li><a href="../components/card.html">Card</a></li>
+<li><a href="../components/accordion.html">Accordion</a></li>
+<li><a href="../components/dialog.html">Dialog</a></li>
+<li><a href="../components/tooltip.html">Tooltip</a></li>
+<li><a href="../components/divider.html">Divider</a></li>
+<li><a href="../components/container.html">Container</a></li>
+<li><a href="../components/table.html">Table</a></li>
+<li><a href="../components/list.html">List</a></li>
+<li><a href="../components/description-list.html">Description list</a></li>
+<li><a href="../components/avatar.html">Avatar</a></li>
+<li><a href="../components/badge.html">Badge</a></li>
+<li><a href="../components/chip.html">Chip</a></li>
+<li><a href="../components/toast.html">Toast</a></li>
+<li><a href="../components/alert.html">Alert</a></li>
+<li><a href="../components/inline-message.html">Inline message</a></li>
+<li><a href="../components/progress-bar.html">Progress bar</a></li>
+<li><a href="../components/spinner.html">Spinner</a></li>
+<li><a href="../components/skeleton.html">Skeleton</a></li>
+<li><a href="../components/empty-state.html">Empty state</a></li>
+<li><a href="../components/error-page.html">Error page</a></li>
+<li><a href="../components/decision-map.html">Decision map</a></li>
+<li><a href="../components/question.html">Question</a></li>
+<li><a href="../components/recommendation.html">Recommendation</a></li>
+<li><a href="../components/action-dock.html">Action dock</a></li>
+<li><a href="../components/review-summary.html">Review summary</a></li>
+<li><a href="../components/identity.html">Identity</a></li>
+</ul></details><details open><summary>Patterns · 8</summary><ul>
+<li><a href="../patterns/forms.html">Forms</a></li>
+<li><a href="../patterns/feedback.html">Feedback and loading</a></li>
+<li><a href="../patterns/empty-states.html">Empty and error states</a></li>
+<li><a href="../patterns/navigation.html">Navigation and page structure</a></li>
+<li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li>
+<li><a href="../patterns/data-tables.html">Data tables and lists</a></li>
+<li><a href="../patterns/notifications.html">Notifications</a></li>
+<li><a href="../patterns/content.html">Content and tone</a></li>
+</ul></details></nav>
+<main class="ds-main" id="main">
+<header class="ds-header"><p class="ds-kicker">Components</p><h1>Form field</h1><p class="ds-lead">Connect the correction to its field.</p>
+<ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content and tone</a></li><li><a href="#do-dont">Do and don’t</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul></header>
+<section id="overview" class="ds-section"><h2><a href="#overview">Overview</a></h2>
+<figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field help md" data-state="default"><label for="part384">Decision</label><input id="part384" maxlength="80" aria-describedby="part384-hint" data-state="default" ><small id="part384-hint">Use a short phrase.</small></div></div><figcaption class="ds-example__caption">Interview reference</figcaption></figure></section>
+<section id="anatomy" class="ds-section"><h2><a href="#anatomy">Anatomy</a></h2>
+<ol><li>Visible label</li><li>Control</li><li>Associated message</li></ol><p>Stack the label, control and supporting text with an 8 px gap. Replace the hint with a corrective message when validation fails.</p></section>
+<section id="variants" class="ds-section"><h2><a href="#variants">Variants</a></h2>
+<div class="ds-cards"><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field help md" data-state="default"><label for="part409">Decision</label><input id="part409" maxlength="80" aria-describedby="part409-hint" data-state="default" ><small id="part409-hint">Use a short phrase.</small></div></div><figcaption class="ds-example__caption">Help</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field error md" data-state="default"><label for="part410">Decision</label><input aria-invalid="true" id="part410" maxlength="80" aria-describedby="part410-hint" data-state="default" ><small id="part410-hint">Enter a decision.</small></div></div><figcaption class="ds-example__caption">Error</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field counter md" data-state="default"><label for="part411">Decision</label><input id="part411" maxlength="80" aria-describedby="part411-hint" data-state="default" ><small id="part411-hint">0 / 80</small></div></div><figcaption class="ds-example__caption">Counter</figcaption></figure></div></section>
+<section id="sizes" class="ds-section" data-na="One intrinsic size"><h2><a href="#sizes">Sizes</a></h2>
+<p class="ds-na">Intrinsic size follows content and available space.</p></section>
+<section id="states" class="ds-section"><h2><a href="#states">States</a></h2>
+<details open><summary>Help</summary><div class="ds-cards"><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field help md" data-state="default"><label for="part385">Decision</label><input id="part385" maxlength="80" aria-describedby="part385-hint" data-state="default" ><small id="part385-hint">Use a short phrase.</small></div></div><figcaption class="ds-example__caption">Default</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field help md" data-state="hover"><label for="part386">Decision</label><input id="part386" maxlength="80" aria-describedby="part386-hint" data-state="hover" ><small id="part386-hint">Use a short phrase.</small></div></div><figcaption class="ds-example__caption">Hover</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field help md" data-state="focus"><label for="part387">Decision</label><input id="part387" maxlength="80" aria-describedby="part387-hint" data-state="focus" ><small id="part387-hint">Use a short phrase.</small></div></div><figcaption class="ds-example__caption">Focus</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field help md" data-state="active"><label for="part388">Decision</label><input id="part388" maxlength="80" aria-describedby="part388-hint" data-state="active" ><small id="part388-hint">Use a short phrase.</small></div></div><figcaption class="ds-example__caption">Active</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field help md" data-state="disabled"><label for="part389">Decision</label><input id="part389" maxlength="80" aria-describedby="part389-hint" data-state="disabled" disabled><small id="part389-hint">Use a short phrase.</small></div></div><figcaption class="ds-example__caption">Disabled</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field help md" data-state="invalid"><label for="part390">Decision</label><input id="part390" maxlength="80" aria-describedby="part390-hint" data-state="invalid" aria-invalid="true"><small id="part390-hint">Enter a decision.</small></div></div><figcaption class="ds-example__caption">Invalid</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field help md" data-state="readonly"><label for="part391">Decision</label><input id="part391" maxlength="80" aria-describedby="part391-hint" data-state="readonly" readonly><small id="part391-hint">Use a short phrase.</small></div></div><figcaption class="ds-example__caption">Readonly</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field help md" data-state="required"><label for="part392">Decision (required)</label><input id="part392" maxlength="80" aria-describedby="part392-hint" data-state="required" required><small id="part392-hint">Use a short phrase.</small></div></div><figcaption class="ds-example__caption">Required</figcaption></figure></div></details>
+<details><summary>Error</summary><div class="ds-cards"><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field error md" data-state="default"><label for="part393">Decision</label><input aria-invalid="true" id="part393" maxlength="80" aria-describedby="part393-hint" data-state="default" ><small id="part393-hint">Enter a decision.</small></div></div><figcaption class="ds-example__caption">Default</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field error md" data-state="hover"><label for="part394">Decision</label><input aria-invalid="true" id="part394" maxlength="80" aria-describedby="part394-hint" data-state="hover" ><small id="part394-hint">Enter a decision.</small></div></div><figcaption class="ds-example__caption">Hover</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field error md" data-state="focus"><label for="part395">Decision</label><input aria-invalid="true" id="part395" maxlength="80" aria-describedby="part395-hint" data-state="focus" ><small id="part395-hint">Enter a decision.</small></div></div><figcaption class="ds-example__caption">Focus</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field error md" data-state="active"><label for="part396">Decision</label><input aria-invalid="true" id="part396" maxlength="80" aria-describedby="part396-hint" data-state="active" ><small id="part396-hint">Enter a decision.</small></div></div><figcaption class="ds-example__caption">Active</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field error md" data-state="disabled"><label for="part397">Decision</label><input aria-invalid="true" id="part397" maxlength="80" aria-describedby="part397-hint" data-state="disabled" disabled><small id="part397-hint">Enter a decision.</small></div></div><figcaption class="ds-example__caption">Disabled</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field error md" data-state="invalid"><label for="part398">Decision</label><input id="part398" maxlength="80" aria-describedby="part398-hint" data-state="invalid" aria-invalid="true"><small id="part398-hint">Enter a decision.</small></div></div><figcaption class="ds-example__caption">Invalid</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field error md" data-state="readonly"><label for="part399">Decision</label><input aria-invalid="true" id="part399" maxlength="80" aria-describedby="part399-hint" data-state="readonly" readonly><small id="part399-hint">Enter a decision.</small></div></div><figcaption class="ds-example__caption">Readonly</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field error md" data-state="required"><label for="part400">Decision (required)</label><input aria-invalid="true" id="part400" maxlength="80" aria-describedby="part400-hint" data-state="required" required><small id="part400-hint">Enter a decision.</small></div></div><figcaption class="ds-example__caption">Required</figcaption></figure></div></details>
+<details><summary>Counter</summary><div class="ds-cards"><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field counter md" data-state="default"><label for="part401">Decision</label><input id="part401" maxlength="80" aria-describedby="part401-hint" data-state="default" ><small id="part401-hint">0 / 80</small></div></div><figcaption class="ds-example__caption">Default</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field counter md" data-state="hover"><label for="part402">Decision</label><input id="part402" maxlength="80" aria-describedby="part402-hint" data-state="hover" ><small id="part402-hint">0 / 80</small></div></div><figcaption class="ds-example__caption">Hover</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field counter md" data-state="focus"><label for="part403">Decision</label><input id="part403" maxlength="80" aria-describedby="part403-hint" data-state="focus" ><small id="part403-hint">0 / 80</small></div></div><figcaption class="ds-example__caption">Focus</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field counter md" data-state="active"><label for="part404">Decision</label><input id="part404" maxlength="80" aria-describedby="part404-hint" data-state="active" ><small id="part404-hint">0 / 80</small></div></div><figcaption class="ds-example__caption">Active</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field counter md" data-state="disabled"><label for="part405">Decision</label><input id="part405" maxlength="80" aria-describedby="part405-hint" data-state="disabled" disabled><small id="part405-hint">0 / 80</small></div></div><figcaption class="ds-example__caption">Disabled</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field counter md" data-state="invalid"><label for="part406">Decision</label><input id="part406" maxlength="80" aria-describedby="part406-hint" data-state="invalid" aria-invalid="true"><small id="part406-hint">Enter a decision.</small></div></div><figcaption class="ds-example__caption">Invalid</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field counter md" data-state="readonly"><label for="part407">Decision</label><input id="part407" maxlength="80" aria-describedby="part407-hint" data-state="readonly" readonly><small id="part407-hint">0 / 80</small></div></div><figcaption class="ds-example__caption">Readonly</figcaption></figure><figure class="ds-example"><div class="ds-example__canvas"><div class="pc kit form-field counter md" data-state="required"><label for="part408">Decision (required)</label><input id="part408" maxlength="80" aria-describedby="part408-hint" data-state="required" required><small id="part408-hint">0 / 80</small></div></div><figcaption class="ds-example__caption">Required</figcaption></figure></div></details>
+</section>
+<section id="responsive" class="ds-section"><h2><a href="#responsive">Responsive</a></h2>
+<p>Stack labels above full-width inputs. Pair short related fields only above 800 px. Below 576 px use 16 px margins. At 801 px use eight tracks and at 1024 px use twelve. Cap the shell at 1112 px.</p></section>
+<section id="theming" class="ds-section"><h2><a href="#theming">Theming</a></h2>
+<div class="ds-themes"><div data-theme="light"><div class="pc kit form-field help md" data-state="default"><label for="part412">Decision</label><input id="part412" maxlength="80" aria-describedby="part412-hint" data-state="default" ><small id="part412-hint">Use a short phrase.</small></div></div><div data-theme="dark"><div class="pc kit form-field help md" data-state="default"><label for="part413">Decision</label><input id="part413" maxlength="80" aria-describedby="part413-hint" data-state="default" ><small id="part413-hint">Use a short phrase.</small></div></div></div></section>
+<section id="accessibility" class="ds-section"><h2><a href="#accessibility">Accessibility</a></h2>
+<p>The layout primitive every input uses; documents spacing between parts.</p><p>Tab and Shift+Tab follow document order. Enter activates links. Enter or Space activates buttons. Keep a visible 3 px focus ring clear of sticky actions. Use visible labels or name icon actions. Allow 24 px targets and 44 px primary touch actions. Suppress transitions for reduced motion.</p><div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Foreground / surface</th><th scope="col">Minimum</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>
+<tr><td>--ink / --paper</td><td>4.5</td><td><span data-theme="light" data-min="4.5" data-contrast="--ink|--paper"></span></td><td><span data-theme="dark" data-min="4.5" data-contrast="--ink|--paper"></span></td></tr>
+<tr><td>--quiet / --paper</td><td>4.5</td><td><span data-theme="light" data-min="4.5" data-contrast="--quiet|--paper"></span></td><td><span data-theme="dark" data-min="4.5" data-contrast="--quiet|--paper"></span></td></tr>
+<tr><td>--leaf / --paper</td><td>4.5</td><td><span data-theme="light" data-min="4.5" data-contrast="--leaf|--paper"></span></td><td><span data-theme="dark" data-min="4.5" data-contrast="--leaf|--paper"></span></td></tr>
+<tr><td>--danger / --paper</td><td>4.5</td><td><span data-theme="light" data-min="4.5" data-contrast="--danger|--paper"></span></td><td><span data-theme="dark" data-min="4.5" data-contrast="--danger|--paper"></span></td></tr>
+<tr><td>--focus / --paper</td><td>3</td><td><span data-theme="light" data-min="3" data-contrast="--focus|--paper"></span></td><td><span data-theme="dark" data-min="3" data-contrast="--focus|--paper"></span></td></tr>
+<tr><td>--ink / --wash</td><td>4.5</td><td><span data-theme="light" data-min="4.5" data-contrast="--ink|--wash"></span></td><td><span data-theme="dark" data-min="4.5" data-contrast="--ink|--wash"></span></td></tr>
+<tr><td>--quiet / --wash</td><td>4.5</td><td><span data-theme="light" data-min="4.5" data-contrast="--quiet|--wash"></span></td><td><span data-theme="dark" data-min="4.5" data-contrast="--quiet|--wash"></span></td></tr>
+<tr><td>--leaf / --wash</td><td>4.5</td><td><span data-theme="light" data-min="4.5" data-contrast="--leaf|--wash"></span></td><td><span data-theme="dark" data-min="4.5" data-contrast="--leaf|--wash"></span></td></tr>
+<tr><td>--danger / --wash</td><td>4.5</td><td><span data-theme="light" data-min="4.5" data-contrast="--danger|--wash"></span></td><td><span data-theme="dark" data-min="4.5" data-contrast="--danger|--wash"></span></td></tr>
+<tr><td>--focus / --wash</td><td>3</td><td><span data-theme="light" data-min="3" data-contrast="--focus|--wash"></span></td><td><span data-theme="dark" data-min="3" data-contrast="--focus|--wash"></span></td></tr>
+<tr><td>--paper / --danger</td><td>4.5</td><td><span data-theme="light" data-min="4.5" data-contrast="--paper|--danger"></span></td><td><span data-theme="dark" data-min="4.5" data-contrast="--paper|--danger"></span></td></tr>
+</tbody></table></div></section>
+<section id="content" class="ds-section"><h2><a href="#content">Content and tone</a></h2>
+<p>Connect the correction to its field. Use sentence case. Use the question as context and name the field. For an empty answer say “Enter an answer or skip this question.”</p></section>
+<section id="do-dont" class="ds-section"><h2><a href="#do-dont">Do and don’t</a></h2>
+<div class="ds-dodont"><figure class="ds-do"><figcaption>Connect the correction to its field.</figcaption></figure><figure class="ds-dont"><figcaption>Rely on a disappearing placeholder.</figcaption></figure><figure class="ds-do"><figcaption>Keep answers editable after a validation failure.</figcaption></figure><figure class="ds-dont"><figcaption>Remove sibling answers when one field needs correction.</figcaption></figure></div></section>
+<section id="tokens" class="ds-section"><h2><a href="#tokens">Tokens</a></h2>
+<div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>
+<tr><td><code>--ink</code></td><td><span data-theme="light" data-token="--ink"></span></td><td><span data-theme="dark" data-token="--ink"></span></td></tr>
+<tr><td><code>--paper</code></td><td><span data-theme="light" data-token="--paper"></span></td><td><span data-theme="dark" data-token="--paper"></span></td></tr>
+<tr><td><code>--leaf</code></td><td><span data-theme="light" data-token="--leaf"></span></td><td><span data-theme="dark" data-token="--leaf"></span></td></tr>
+<tr><td><code>--wash</code></td><td><span data-theme="light" data-token="--wash"></span></td><td><span data-theme="dark" data-token="--wash"></span></td></tr>
+<tr><td><code>--focus</code></td><td><span data-theme="light" data-token="--focus"></span></td><td><span data-theme="dark" data-token="--focus"></span></td></tr>
+<tr><td><code>--control</code></td><td><span data-theme="light" data-token="--control"></span></td><td><span data-theme="dark" data-token="--control"></span></td></tr>
+<tr><td><code>--field-border</code></td><td><span data-theme="light" data-token="--field-border"></span></td><td><span data-theme="dark" data-token="--field-border"></span></td></tr>
+<tr><td><code>--danger</code></td><td><span data-theme="light" data-token="--danger"></span></td><td><span data-theme="dark" data-token="--danger"></span></td></tr>
+<tr><td><code>--quiet</code></td><td><span data-theme="light" data-token="--quiet"></span></td><td><span data-theme="dark" data-token="--quiet"></span></td></tr>
+<tr><td><code>--radius-lg</code></td><td><span data-theme="light" data-token="--radius-lg"></span></td><td><span data-theme="dark" data-token="--radius-lg"></span></td></tr>
+</tbody></table></div></section>
+<section id="code" class="ds-section"><h2><a href="#code">Code</a></h2>
+<p>Load tokens.css before components.css. Connect application events separately. For interactive examples see <a href="../assets/ds.js">the reference script</a>.</p><pre><code>&lt;div class=&quot;pc kit form-field help md&quot; data-state=&quot;default&quot;&gt;&lt;label for=&quot;part384&quot;&gt;Decision&lt;/label&gt;&lt;input id=&quot;part384&quot; maxlength=&quot;80&quot; aria-describedby=&quot;part384-hint&quot; data-state=&quot;default&quot; &gt;&lt;small id=&quot;part384-hint&quot;&gt;Use a short phrase.&lt;/small&gt;&lt;/div&gt;</code></pre><button class="ds-copy">Copy markup</button></section>
+<section id="sources" class="ds-section"><h2><a href="#sources">Sources</a></h2>
+<p><a href="../../mocks/pages/interview/invalid.html">pages/interview/invalid</a> · <a href="../README.md">Spacing and radius exceptions</a>. The gallery retains production geometry.</p></section>
+</main></div></body></html>
