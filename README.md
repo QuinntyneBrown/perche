@@ -47,3 +47,8 @@ The suite checks native model availability without initiating a download. Determ
 ## Credits
 
 Based on [bozza](https://github.com/QuinntyneBrown/bozza) with skills from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529). See the [MIT license](LICENSE). Bundled Latin fonts [DM Sans](web/fonts/dm-sans-LICENSE.txt) and [Newsreader](web/fonts/newsreader-LICENSE.txt) are distributed under the SIL Open Font License.
+
+## Issues Viewer
+
+Run `npm run issues` from the repository root and open http://127.0.0.1:4321.
+See the [issue index](docs/issues/README.md) for numbering, dependencies and completion.

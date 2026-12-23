@@ -8,6 +8,7 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "start": "node server.js",
+    "issues": "node tools/issues-viewer/server.mjs",
     "test:browser": "playwright test",
     "check": "npm test && npm run test:browser"
   },

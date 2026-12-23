@@ -181,6 +181,8 @@ test('setup and generation errors retain text, safely render replies and allow r
 test('help and dark mode work by keyboard', async ({ page }) => {
   await device(page, []);
   await button(page, 'Use dark theme').press('Enter');
+  // Measure the selected theme after the button colors finish transitioning.
+  await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished)));
   await layout(page, 'dark');
   await accessible(page);
   await button(page, 'How it works').press('Enter');

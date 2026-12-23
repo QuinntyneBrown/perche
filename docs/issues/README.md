@@ -1,0 +1,15 @@
+# perche issue index
+
+No issues yet. Add a relative Markdown link here for each numbered file, in order.
+The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
+
+Run `npm run issues` from the repository root with Node 22 or newer.
+Set PORT to change the port. Stop with Ctrl+C. Alternatively, open
+`tools/issues-viewer/index.html` in a browser and select the repository folder.
+
+## Adding work
+
+1. Copy [TEMPLATE.md](TEMPLATE.md) to NNN-short-slug.md. Start at 001, increment without gaps across epics and slices, and never reuse a number. Match the heading to the number.
+2. Keep the metadata on one line. Use Epic to group work or Slice for an individual issue. Enter a journey code or n/a and estimate effort in days.
+3. Link child slices from their epic. Under Dependencies, list prerequisites as relative links such as `[001 — Setup](001-setup.md)`. Follow a link to check its status. Dependencies are informational.
+4. Check tasks with `- [x]`. Partial progress displays as In progress under Open. Change Status to Completed when finished. Done and Closed also count. Slice completion and effort use status, while checklist totals count individual tasks. All three exclude epics.
