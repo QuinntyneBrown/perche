@@ -25,6 +25,7 @@
 - [023 — Recover from invalid local interview responses](023-model-repair.md)
 - [024 — Accent the logo and wordmark](024-brand.md)
 - [025 — Publish the repository guide](025-repository-docs.md)
+- [026 — Publish Perche to Azure on every push to main](026-publish-to-azure.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 
