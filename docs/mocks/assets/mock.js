@@ -1,159 +1,400 @@
-/* mock.js — tiny runtime for HTML mocks. No framework, no build step.
-   - theme: ?theme=light|dark, localStorage, the mock bar toggle, or the `t` key
-   - chrome: ?chrome=0 hides the mock bar and notes (used for screenshots)
-   - data-state links: elements with [data-set-state] swap data-state on a target
-   Everything degrades gracefully when JavaScript is off. */
-(function () {
-  var root = document.documentElement;
-  var params = new URLSearchParams(location.search);
+// Runs from file:// without a server. An opened file is a frozen starting
+// point. Only a deliberate user action starts a timer or writes the clipboard.
+(() => {
+  const root = document.body;
+  const $ = (selector) => document.querySelector(selector);
+  const params = new URLSearchParams(location.search);
+  const I = globalThis.percheInterview,
+    UI = globalThis.percheViews;
+  const app = $('#surface');
+  const initial = params.get('theme');
+  if (params.get('chrome') === '0' || window !== window.top) root.dataset.chrome = 'off';
 
-  function readStored(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-  function store(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } }
-
-  function currentTheme() {
-    if (root.dataset.theme === 'dark' || root.dataset.theme === 'light') return root.dataset.theme;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  function applyTheme(theme, persist) {
-    root.dataset.theme = theme;
-    if (persist) store('mock-theme', theme);
-    document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
-      button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      button.textContent = theme === 'dark' ? '☀ Light' : '☾ Dark';
-      button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  function theme(mode) {
+    // Transition hover feedback, but apply foregrounds and backgrounds together
+    // when the palette reverses. Interpolating them would erase the contrast.
+    root.classList.add('switching');
+    root.dataset.mode = mode;
+    document.documentElement.dataset.theme = mode;
+    const label = mode === 'dark' ? 'Use light theme' : 'Use dark theme';
+    document.querySelectorAll('[data-action="theme"]').forEach((btn) => {
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    });
+    document.querySelectorAll('[data-swatch]').forEach(
+      (el) =>
+        (el.textContent = getComputedStyle(root)
+          .getPropertyValue('--' + el.dataset.swatch)
+          .trim())
+    );
+    void root.offsetHeight;
+    root.classList.remove('switching');
+    document.querySelectorAll('iframe').forEach((frame) => frame.contentWindow.postMessage(mode, '*'));
+    document.querySelectorAll('a[href*=".html"]').forEach((el) => {
+      const url = new URL(el.href);
+      url.searchParams.set('theme', mode);
+      if (root.dataset.chrome === 'off') url.searchParams.set('chrome', '0');
+      el.href = url.href;
     });
   }
-
-  var requested = params.get('theme');
-  if (requested === 'light' || requested === 'dark') applyTheme(requested, false);
-  else if (readStored('mock-theme')) applyTheme(readStored('mock-theme'), false);
-  else applyTheme(currentTheme(), false);
-
-  if (params.get('chrome') === '0') root.dataset.chrome = 'off';
-
-  document.addEventListener('click', function (event) {
-    var toggle = event.target.closest('[data-theme-toggle]');
-    if (toggle) { applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); return; }
-    var chrome = event.target.closest('[data-chrome-toggle]');
-    if (chrome) { root.dataset.chrome = root.dataset.chrome === 'off' ? 'on' : 'off'; return; }
-    var setter = event.target.closest('[data-set-state]');
-    if (setter) {
-      var target = document.querySelector(setter.getAttribute('data-target') || 'body');
-      if (target) target.dataset.state = setter.getAttribute('data-set-state');
-    }
+  // file:// frames have opaque origins. Only exchange one of two theme names.
+  document.querySelectorAll('iframe').forEach((frame) => {
+    frame.addEventListener('load', () => frame.contentWindow.postMessage(root.dataset.mode, '*'));
   });
-
-  document.addEventListener('keydown', function (event) {
-    if (event.target.matches('input, textarea, select, [contenteditable]')) return;
-    if (event.key === 't' && !event.metaKey && !event.ctrlKey && !event.altKey) applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
-    if (event.key === 'Escape') {
-      var open = document.querySelector('[data-dismiss-on-escape]');
-      if (open) open.hidden = true;
-    }
-  });
-
-  // Carry the current theme across sibling-state links so a review stays consistent.
-  document.querySelectorAll('a[href]:not([href^="#"])').forEach(function (link) {
-    link.addEventListener('click', function () {
-      try {
-        var url = new URL(link.href);
-        url.searchParams.set('theme', currentTheme());
-        if (root.dataset.chrome === 'off') url.searchParams.set('chrome', '0');
-        link.href = url.toString();
-      } catch (e) { /* relative file URLs in some viewers */ }
+  if (window !== window.top)
+    window.addEventListener('message', (e) => {
+      if (e.source === window.parent && ['light', 'dark'].includes(e.data)) theme(e.data);
     });
+  function toggle() {
+    theme(root.dataset.mode === 'dark' ? 'light' : 'dark');
+  }
+  theme(
+    ['light', 'dark'].includes(initial)
+      ? initial
+      : matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
+  );
+  document.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.repeat) return;
+    if (e.key === 't' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.matches('textarea,input,select'))
+      toggle();
+    if (!app || $('dialog')) return;
+    if (e.key === 'Escape' && v.edit) finishEdit();
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && e.target.matches('textarea:not([readonly])')) {
+      e.preventDefault();
+      if (v.edit) save();
+      else if (v.screen === 'draft' && v.status === 'ready') start();
+      else if (v.screen === 'interview') send();
+    }
   });
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest('button[data-action]');
+    if (!target) return;
+    if (target.dataset.action === 'theme') toggle();
+    else if (app) act(target);
+  });
+  if (!app) return;
+  let v = I.start(app.dataset.screen, app.dataset.state);
+  let timer, opener;
+  const action = (name) => '[data-action="' + name + '"]';
+  const focus = (selector) => $(selector)?.focus();
+  const affected = () => I.relatives(v.s, v.changed).map((d) => d.id);
+  const first = () => $('.question textarea');
+
+  function showModal(name, trigger) {
+    opener = trigger;
+    v.modal = name;
+    if (!$('dialog')) app.insertAdjacentHTML('beforeend', UI.dialog(v));
+    const sheet = $('dialog');
+    sheet.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      close();
+    });
+    sheet.showModal();
+  }
+  function close() {
+    const sheet = $('dialog');
+    if (!sheet) return;
+    sheet.close();
+    sheet.remove();
+    v.modal = '';
+    if (opener?.isConnected) opener.focus();
+    else focus(action('model'));
+  }
+  function draw(selector, top = false) {
+    const mapOpen = $('#map details')?.open;
+    app.innerHTML = UI.render(v);
+    if (!top && mapOpen && $('#map details')) $('#map details').open = true;
+    if (top) window.scrollTo(0, 0);
+    if (selector) focus(selector);
+    const themeBtn = $(action('theme'));
+    if (themeBtn && root.dataset.mode === 'dark') {
+      themeBtn.title = 'Use light theme';
+      themeBtn.setAttribute('aria-label', themeBtn.title);
+    }
+  }
+  function go(screen, state, s) {
+    clearTimeout(timer);
+    close();
+    v = I.start(screen, state);
+    document.title = screen[0].toUpperCase() + screen.slice(1) + ' · perche';
+    $('.mock-bar summary').textContent = 'Restart from ' + app.dataset.screen;
+    $('.mock-note').textContent = 'Scripted interview · Use fictional text';
+    if (s) v.s = s;
+    draw('main h1', true);
+  }
+  function fill(text, restore = false) {
+    const prior = v.draft;
+    close();
+    // Switching between untouched examples must keep the author's original text.
+    if (restore) v.old = '';
+    else if (prior.trim() && !globalThis.percheExamples.some((d) => d.draft === prior)) v.old = prior;
+    v.message = restore ? 'Draft restored.' : '';
+    v.draft = text;
+    v.error = v.copy = '';
+    $('#idea').value = text;
+    updateDraft();
+    focus('#idea');
+  }
+  function updateDraft() {
+    $('#idea').setAttribute('aria-invalid', !!v.error);
+    $('#count').textContent = UI.format(v.draft.length) + ' / 4,000';
+    $('#draft-message').innerHTML = UI.notice(v);
+    if (!!$('.copy') !== !!v.draft.trim() || $('.manual') || $('.copy .check'))
+      $('.copy-group').innerHTML = UI.copy(v);
+  }
+  function status(name) {
+    v.status = name;
+    $('#hint').textContent = UI.hint(v);
+    const active = document.activeElement;
+    const inside = active.closest('.setup');
+    $('.setup').innerHTML = UI.setup(v);
+    if (inside)
+      focus(
+        '.setup ' +
+          action(active.dataset.action === 'model' ? 'model' : name === 'ready' ? 'start' : 'cancel-download')
+      );
+    if (v.modal === 'model') {
+      const sheet = $('dialog');
+      sheet.querySelectorAll(':scope > :not(:first-child)').forEach((el) => el.remove());
+      sheet.insertAdjacentHTML('beforeend', UI.setup(v, true));
+      if (document.activeElement === document.body || document.activeElement === sheet)
+        sheet.querySelector('button').focus();
+    }
+  }
+  function setup(name) {
+    close();
+    clearTimeout(timer);
+    v.message = name === 'download' ? 'Download stopped. You can keep writing.' : '';
+    updateDraft();
+    v.progress = 0;
+    status(name);
+    if (name === 'downloading') {
+      focus(action('cancel-download'));
+      timer = setTimeout(tick, 160);
+    } else if (name === 'checking')
+      timer = setTimeout(() => {
+        status('ready');
+        focus('#idea');
+      }, 750);
+    else focus('#idea');
+  }
+  function tick() {
+    if (v.progress === 100) {
+      status('ready');
+      if (!v.modal) focus('#idea');
+      return;
+    }
+    v.progress += 4;
+    if (v.progress === 100) status('finishing');
+    document.querySelectorAll('progress').forEach((bar) => (bar.value = v.progress));
+    document
+      .querySelectorAll('#model,dialog h3')
+      .forEach((h) => (h.textContent = h.textContent.replace(/\d+%$/, v.progress + '%')));
+    timer = setTimeout(tick, 160);
+  }
+  function start() {
+    if (!v.draft.trim()) {
+      v.error = 'Describe your idea, plan or decision first.';
+      updateDraft();
+      focus('#idea');
+      return;
+    }
+    go('interview', 'starting', I.session(v.draft));
+    focus(action('clear'));
+    timer = setTimeout(() => {
+      I.begin(v.s);
+      go('interview', 'first', v.s);
+    }, 1350);
+  }
+  function count() {
+    $('.dock>div').innerHTML = UI.controls(v);
+    const input = first();
+    if (input) {
+      input.setAttribute('aria-invalid', !!v.error);
+      input.setAttribute(
+        'aria-describedby',
+        input.id + '-title ' + input.id + '-rec' + (v.error ? ' feedback' : '')
+      );
+    }
+  }
+  function send() {
+    if (v.state === 'thinking') return;
+    if (!I.questions(v.s).some((q) => I.filled(v.s.replies[q.id]))) {
+      v.state = 'default';
+      v.error = 'Answer at least one question first.';
+      count();
+      first()?.focus();
+      return;
+    }
+    v.state = 'thinking';
+    v.error = '';
+    draw(action('stop'));
+    timer = setTimeout(() => {
+      I.advance(v.s);
+      if (I.questions(v.s).length) go('interview', 'default', v.s);
+      else go('review', 'review', v.s);
+    }, 1350);
+  }
+  function revisit(ids) {
+    I.reopen(v.s, ids);
+    go('interview', 'default', v.s);
+  }
+  function finishEdit() {
+    const id = v.edit;
+    v.edit = v.error = '';
+    v.state = 'review';
+    draw(action('edit-' + id));
+  }
+  function save() {
+    const text = v.value.trim();
+    if (!text || I.vague(text) || text.length > 2000) {
+      v.error = text ? 'Choose a specific answer within 2,000 characters.' : 'Enter a revised answer.';
+      draw('#revision');
+      return;
+    }
+    if (v.s.answers[v.edit].text !== text) {
+      I.revise(v.s, v.edit, text);
+      const open = I.questions(v.s).length;
+      v.changed = open ? '' : v.edit;
+      v.message = open
+        ? 'This change opens a new question. Review the remaining answers after that round.'
+        : 'Answer updated.';
+    }
+    finishEdit();
+  }
+  async function copy() {
+    const current = v;
+    const value = v.screen === 'draft' ? v.draft : UI.summary(v.s).text;
+    let result = 'copied';
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      result = 'manual';
+    }
+    if (current !== v || !$('.copy-group') || (v.screen === 'draft' && v.draft !== value)) return;
+    v.copy = result;
+    $('.copy-group').innerHTML = UI.copy(v);
+    if (result === 'manual') ($('#idea') || $('.manual textarea')).select();
+    else focus(action('copy'));
+  }
+  app.addEventListener('input', (e) => {
+    const { id, value } = e.target;
+    if (id === 'idea') {
+      v.draft = value;
+      v.error = v.message = v.old = v.copy = '';
+      updateDraft();
+    } else if (id.startsWith('reply-')) {
+      v.s.replies[id.slice(6)] = { text: value };
+      e.target.previousElementSibling.querySelector('small').textContent = value.length + ' / 2,000';
+      v.error = '';
+      v.state = 'default';
+      count();
+    } else if (id === 'revision') {
+      v.value = value;
+      v.error = '';
+      e.target.setAttribute('aria-invalid', 'false');
+      $('#edit-note .error')?.remove();
+      $('#edit-note small span').textContent = value.length;
+    }
+  });
+  app.addEventListener('focusin', (e) => {
+    if (e.target.matches('.manual textarea')) e.target.select();
+  });
+  function act(target) {
+    const key = target.dataset.action;
+    const [verb, id] = key.split('-');
+    switch (key) {
+      case 'help':
+      case 'discard':
+      case 'model':
+        return showModal(key, target);
+      case 'close':
+        return close();
+      case 'copy':
+        return copy();
+      case 'replace':
+        return fill(I.find(v.replacement).draft);
+      case 'undo':
+        return fill(v.old, true);
+      case 'download':
+        return setup('downloading');
+      case 'cancel-download':
+        return setup('download');
+      case 'check':
+        return setup('checking');
+      case 'start':
+        return start();
+      case 'restart':
+        v.draft = v.s.draft;
+        return start();
+      case 'new':
+        return go('draft', 'empty');
+      case 'clear': {
+        const text = v.s.draft;
+        go('draft', 'empty');
+        return fill(text);
+      }
+      case 'map':
+        v.expanded = !v.expanded;
+        target.setAttribute('aria-expanded', v.expanded);
+        $('#map').classList.toggle('collapsed', !v.expanded);
+        return;
+      case 'stop':
+        clearTimeout(timer);
+        v.state = 'stopped';
+        return draw(action('send'));
+      case 'send':
+        return send();
+      case 'save':
+        return save();
+      case 'cancel':
+        return finishEdit();
+      case 'keep': {
+        const changed = v.changed;
+        v.message = 'Related answers kept.';
+        v.changed = '';
+        return draw(action('edit-' + changed));
+      }
+      case 'again':
+        return revisit(v.changed ? affected() : []);
+      case 'confirm':
+        v.done = true;
+        v.message = '';
+        return draw('h1', true);
+      case 'correct':
+        v.done = false;
+        v.copy = '';
+        v.message = 'Confirmation withdrawn.';
+        return draw('h1', true);
+    }
+    if (verb === 'example') {
+      v.replacement = id;
+      if (v.draft.trim() && !globalThis.percheExamples.some((d) => d.draft === v.draft))
+        showModal('replace', target);
+      else fill(I.find(id).draft);
+    } else if (verb === 'accept') {
+      const reply = (v.s.replies[id] ??= { text: '' });
+      reply.accepted = !reply.accepted;
+      v.error = '';
+      v.state = 'default';
+      const q = I.questions(v.s).find((q) => q.id === id);
+      target.closest('section').outerHTML = UI.question(v, q);
+      count();
+      focus(reply.accepted ? action(key) : '#reply-' + id);
+    } else if (verb === 'reopen') {
+      revisit([id, ...I.relatives(v.s, id).map((d) => d.id)]);
+    } else if (verb === 'edit') {
+      v.edit = id;
+      v.value = v.s.answers[id].text;
+      v.message = '';
+      draw('#revision');
+    }
+  }
+  if (v.modal) showModal(v.modal, $(action(v.modal === 'replace' ? 'example-idea' : v.modal)));
+  else if (v.edit) focus('#revision');
+  else if (v.state === 'focus' || (v.screen === 'draft' && v.error)) focus('main textarea');
+  else if (v.state === 'thinking' || v.state === 'starting')
+    $(action(v.state === 'thinking' ? 'stop' : 'clear')).focus({ preventScroll: true });
 })();
-
-// Native modal focus containment and Escape, including when opened from disk.
-const sheet = document.querySelector('dialog');
-if (sheet) {
-  sheet.showModal();
-  sheet.addEventListener('cancel', event => {
-    event.preventDefault();
-    sheet.querySelector('.close-dialog').click();
-  });
-}
-const map = document.querySelector('[data-map]');
-if (map && document.body.dataset.state !== 'map') map.open = matchMedia('(min-width: 64rem)').matches;
-const current = document.querySelector('.mock-bar [aria-current]');
-if (current) current.parentElement.parentElement.scrollLeft = current.parentElement.offsetLeft - current.parentElement.parentElement.offsetLeft;
-
-const selectDraft = document.querySelector('a[href="#draft"]');
-if (selectDraft) selectDraft.onclick = () => document.querySelector('#draft').select();
-
-const questions = Array.from(document.querySelectorAll('.prompt'));
-function updateCount() {
-  const answered = questions.filter(q =>
-    q.querySelector('.marked') || q.querySelector('textarea').value.trim()
-  ).length;
-  document.querySelector('#count').textContent = answered + ' of ' + questions.length + ' answered';
-}
-questions.forEach((question) => {
-  const button = question.querySelector('button');
-  if (!button) return;
-  const input = question.querySelector('textarea');
-  input.addEventListener('input', updateCount);
-  button.addEventListener('click', () => {
-    const answer = button.closest('.answer');
-    const accepted = answer.classList.toggle('marked');
-    answer.querySelector('p').textContent = accepted ? 'Your answer' : 'Recommended answer';
-    button.setAttribute('aria-pressed', String(accepted));
-    button.textContent = accepted ? 'Change' : 'Yes';
-    button.setAttribute('aria-label', button.textContent + ', question ' + question.querySelector('.number').textContent);
-    input.parentElement.hidden = accepted;
-    updateCount();
-  });
-});
-const send = document.querySelector('.dock #count + a');
-if (send && send.textContent === 'Send answers') {
-  send.addEventListener('click', event => {
-    if (!questions.some(q => q.querySelector('.marked') || q.querySelector('textarea').value.trim())) {
-      event.preventDefault();
-      const input = questions[0].querySelector('textarea');
-      input.setAttribute('aria-invalid', 'true');
-      document.querySelector('#count').textContent = 'Answer at least one question first.';
-      input.focus();
-    }
-  });
-}
-
-const revision = document.querySelector('#revision');
-if (revision && !revision.readOnly) {
-  revision.focus();
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') revision.parentElement.querySelector('a:not(.action)').click();
-  });
-}
-if (window !== window.top) document.documentElement.dataset.chrome = 'off';
-
-// Carry only the control position between static files, never entered text.
-const params = new URLSearchParams(location.search);
-const controls = [...document.querySelectorAll('.mast a, main a')];
-controls.forEach((control, index) => {
-  const destination = new URL(control.href);
-  if (!destination.pathname.includes('/dialogs/') && !destination.pathname.endsWith('/review/edit.html')) return;
-  destination.searchParams.set('origin', String(index));
-  control.href = destination.href;
-});
-if (params.has('origin')) {
-  const links = sheet ? sheet.querySelectorAll('.close-dialog,.choice') :
-    revision ? revision.parentElement.querySelectorAll('a:not(.action)') : [];
-  links.forEach(link => {
-    const destination = new URL(link.href);
-    destination.searchParams.set('focus', params.get('origin'));
-    link.href = destination.href;
-  });
-}
-if (params.has('focus')) controls[Number(params.get('focus'))]?.focus();
-
-const composer = document.querySelector('#draft');
-const start = document.querySelector('.setup .action');
-if (composer && start && start.textContent === 'Start the interview') {
-  composer.addEventListener('input', () => {
-    const destination = new URL(start.href);
-    destination.pathname = destination.pathname.replace(/pages\/[^/]+\/[^/]+$/, composer.value.trim() ?
-      'pages/interview/first.html' : 'pages/draft/invalid.html');
-    start.href = destination.href;
-  });
-}

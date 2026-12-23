@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design manual · perche</title>
+<meta name="mock:screen" content="manual">
+<meta name="mock:kind" content="page">
+<meta name="mock:state" content="default">
+<meta name="mock:requirements" content="L2-017 L2-018 L2-019">
+<meta name="description" content="Design manual in the perche offline walkthrough.">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+</head>
+<body class="pc" data-mode="light">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="mock-bar" aria-label="Mock navigation">
+ <a href="../../index.html"><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Gallery</a>
+ <details><summary>Design manual</summary><div class="paper siblings"><a href="../../pages/manual/default.html" aria-current="page">Default</a></div></details>
+ <span class="mock-note">Scripted interview · Use fictional text</span>
+</nav>
+<div id="surface" class="guide" data-screen="manual" data-state="default">
+<main id="main" class="system">
+    <header class="row apart"><span class="identity"><img class="light" alt="perche" src="../../../assets/logo-light.svg"><img class="dark" alt="perche" src="../../../assets/logo-dark.svg"></span><div class="row"><h1 class="eyebrow">Design manual · 01</h1><button type="button" data-action="theme" class="tool" aria-label="Use dark theme" title="Use dark theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20.98 13A9 9 0 1 1 11 3.02 7 7 0 0 0 20.98 13Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button></div></header>
+    <section class="flag"><div class="stamp" aria-hidden="true"></div>
+     <div class="eyebrow">01 / The signature</div><span class="identity signature" role="img" aria-label="perche"></span>
+     <p>A little friction for a better decision.</p>
+    </section>
+    <div class="samples"><div><span class="mark"><img class="light" alt="perche" src="../../../assets/mark-light.svg"><img class="dark" alt="perche" src="../../../assets/mark-dark.svg"></span><p>Mark <span>16 px minimum</span></p></div><div><span class="wordmark"><img class="light" alt="perche" src="../../../assets/wordmark-light.svg"><img class="dark" alt="perche" src="../../../assets/wordmark-dark.svg"></span><p>Wordmark <span>72 px minimum</span></p></div><div><span class="identity"><img class="light" alt="perche" src="../../../assets/logo-light.svg"><img class="dark" alt="perche" src="../../../assets/logo-dark.svg"></span><p>Lockup <span>104 px minimum</span></p></div></div>
+    <p class="quiet">Eight strokes meet at a single point. Keep half a mark of space around the artwork. Use the lowercase name as drawn. Reserve the mark alone for small spaces.</p>
+    <section><h2>02 / Colour</h2><div class="chips"><div><div style="background:var(--canvas)"></div><b>canvas</b><small data-swatch="canvas"></small></div><div><div style="background:var(--paper)"></div><b>paper</b><small data-swatch="paper"></small></div><div><div style="background:var(--ink)"></div><b>ink</b><small data-swatch="ink"></small></div><div><div style="background:var(--quiet)"></div><b>quiet</b><small data-swatch="quiet"></small></div><div><div style="background:var(--leaf)"></div><b>leaf</b><small data-swatch="leaf"></small></div><div><div style="background:var(--hover)"></div><b>hover</b><small data-swatch="hover"></small></div><div><div style="background:var(--wash)"></div><b>wash</b><small data-swatch="wash"></small></div><div><div style="background:var(--sun)"></div><b>sun</b><small data-swatch="sun"></small></div><div><div style="background:var(--danger)"></div><b>danger</b><small data-swatch="danger"></small></div><div><div style="background:var(--warn)"></div><b>warn</b><small data-swatch="warn"></small></div><div><div style="background:var(--edge)"></div><b>edge</b><small data-swatch="edge"></small></div><div><div style="background:var(--focus)"></div><b>focus</b><small data-swatch="focus"></small></div></div>
+    <p class="quiet">Use green for actions and decisions. Sun is a highlight for ink. Pair errors with a reason and a way forward. Blue outlines show keyboard focus.</p></section>
+    <section class="types"><h2>03 / Voice &amp; type</h2>
+     <p>What’s on your <em>mind?</em></p><small>Newsreader 500 · 40–64 / 1.06 · display</small>
+     <h3>Who would pay first?</h3><small>Newsreader 500 · 24–30 / 1.2 · question</small>
+     <p>Interest is a clue. A paid preorder would tell you more.</p><small>DM Sans 400 · 16 / 24 · body</small>
+     <div class="eyebrow">Recommendation</div><small>DM Sans 700 · 12 / 18 · label</small>
+    </section>
+    <section><h2>04 / Interaction</h2>
+     <div class="row" inert><button type="button" data-action="sample" class="primary">Start interview <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button><button type="button" data-action="sample" class="primary hover">Hover</button><button type="button" data-action="sample" class="primary focus">Focus</button><button type="button" data-action="sample" class="primary" disabled>Preparing…</button><button type="button" data-action="sample" class="secondary">Back</button><button type="button" data-action="sample" class="destructive">Discard</button></div>
+     <div class="row icons"><svg class="icon lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg><svg class="icon help" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9a3.1 3.1 0 1 1 5 2.5q-2 1-2 2M12 17h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20.98 13A9 9 0 1 1 11 3.02 7 7 0 0 0 20.98 13Z"/></svg><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 9h10q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2V11q0-2 1-2M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1"/></svg><svg class="icon undo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 14 4 9l5-5M4 9h10a5.5 5.5 0 1 1 0 11h-3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg><svg class="icon info" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 16v-4m0-4h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg><span>18 px · 2 px stroke · 44 px targets</span></div>
+     <div class="fields"><div><label class="label" for="sample">1 · First reader</label><textarea id="sample" placeholder="Type “yes” or your own answer"></textarea></div><div><label class="label" for="missing">2 · Time budget</label><textarea id="missing" aria-invalid="true" aria-describedby="reason" readonly></textarea><div id="reason" class="error">Enter a revised answer.</div></div></div>
+     <div class="row"><span class="quiet">Checking AI…</span><progress aria-label="Downloading model" value="42" max="100"></progress>42%<span class="row"><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg> Summary confirmed</span></div>
+    </section>
+    <section><h2>05 / Space &amp; motion</h2>
+     <div class="row ruler"><div><div style="--step:var(--size-4)"></div>4</div><div><div style="--step:var(--size-8)"></div>8</div><div><div style="--step:var(--size-12)"></div>12</div><div><div style="--step:var(--size-16)"></div>16</div><div><div style="--step:var(--size-24)"></div>24</div><div><div style="--step:var(--size-32)"></div>32</div><div><div style="--step:var(--size-40)"></div>40</div><div><div style="--step:var(--size-64)"></div>64</div></div>
+     <p>Keep a single reading column. Allow 16 px at the phone edge and up to 760 px for the exchange. Stack actions below 576 px. Use 20 px panels and 12 px fields.</p>
+     <p class="quiet">Use 150 ms for colour changes. Honour reduced motion. Announce progress in place and focus Cancel during a turn. A new round starts at its heading.</p>
+    </section>
+   </main>
+</div>
+<script src="../../assets/examples.js"></script>
+<script src="../../assets/interview.js"></script>
+<script src="../../assets/views.js"></script>
+<script src="../../assets/mock.js"></script>
+</body>
+</html>

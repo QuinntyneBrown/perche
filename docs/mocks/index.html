@@ -1,46 +1,128 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>perche mocks</title>
+<title>Interview gallery · perche</title>
+
 <link rel="stylesheet" href="assets/tokens.css">
-<style>
-  body { margin: 0; font: var(--text-body); color: var(--color-fg-default); background: var(--color-bg-canvas); }
-  header { padding: var(--space-6) var(--layout-margin); border-bottom: 1px solid var(--color-border-default); display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; }
-  header h1 { font: var(--text-h2); margin: 0; flex: 1; }
-  header nav a { margin-right: var(--space-4); color: var(--color-fg-link); }
-  main { padding: var(--space-6) var(--layout-margin); max-width: var(--layout-container-max); margin-inline: auto; }
-  h2 { font: var(--text-h3); margin: var(--space-8) 0 var(--space-4); }
-  .grid { display: grid; gap: var(--layout-gutter); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
-  .card { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-1); display: flex; flex-direction: column; }
-  .preview { aspect-ratio: 16 / 10; background: var(--color-bg-surface-sunken); overflow: hidden; position: relative; }
-  .preview iframe { width: 400%; height: 400%; transform: scale(0.25); transform-origin: top left; border: 0; pointer-events: none; }
-  .no-preview { display: grid; place-items: center; height: 100%; color: var(--color-fg-subtle); }
-  .body { padding: var(--space-4); }
-  .body h3 { margin: 0 0 var(--space-1); font: var(--text-h4); }
-  .meta { margin: 0 0 var(--space-3); color: var(--color-fg-muted); font: var(--text-body-sm); }
-  .meta code { font: var(--text-code); background: var(--color-bg-subtle); padding: 0 var(--space-1); border-radius: var(--radius-sm); }
-  .states { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .states li { font: var(--text-label); }
-  .states a { display: inline-block; padding: var(--space-1) var(--space-2); border-radius: var(--radius-full); background: var(--color-accent-subtle); color: var(--color-fg-accent); text-decoration: none; min-height: var(--target-min); }
-  .states a:hover { background: var(--color-accent-subtle-hover); }
-  .states a:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
-  .states .na, .states .missing { padding: var(--space-1) var(--space-2); border-radius: var(--radius-full); background: var(--color-bg-subtle); color: var(--color-fg-muted); }
-  .states .missing { background: var(--color-danger-bg); color: var(--color-danger-fg); }
-  .states span { font: var(--text-caption); }
-  button.theme { font: var(--text-label); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); background: var(--color-bg-surface); color: var(--color-fg-default); cursor: pointer; min-height: var(--target-min); }
-  button.theme:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
-</style>
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/mock.css">
 </head>
-<body>
-<header>
-  <h1>perche mocks</h1>
-  <nav aria-label="Sections"><a href="#pages">Pages</a><a href="#dialogs">Dialogs</a><a href="#notifications">Notifications</a><a href="README.md">Coverage</a></nav>
-  <button class="theme" type="button" onclick="var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';">Toggle theme</button>
-</header>
-<main id="main">
-<section><h2 id="pages">Pages</h2><div class="grid"><article class="card"><div class="preview"><iframe loading="lazy" tabindex="-1" aria-hidden="true" src="pages/draft/default.html"></iframe></div><div class="body"><h3>Draft</h3><p class="meta"><code>/</code> <code>L2-001</code> <code>L2-002</code> <code>L2-003</code> <code>L2-004</code> <code>L2-012</code> <code>L2-013</code> <code>L2-014</code> <code>L2-015</code> <code>L2-022</code> <code>L2-017</code> <code>L2-018</code> <code>L2-019</code></p><ul class="states"><li><a href="pages/draft/default.html">default</a></li><li><a href="pages/draft/empty.html">empty</a></li><li><a href="pages/draft/plan.html">plan</a></li><li><a href="pages/draft/decision.html">decision</a></li><li><a href="pages/draft/invalid.html">invalid</a></li><li><a href="pages/draft/limit.html">limit</a></li><li><a href="pages/draft/loading.html">loading</a></li><li><a href="pages/draft/setup.html">setup</a></li><li><a href="pages/draft/downloading.html">downloading</a></li><li><a href="pages/draft/finishing.html">finishing</a></li><li><a href="pages/draft/interrupted.html">interrupted</a></li><li><a href="pages/draft/unsupported.html">unsupported</a></li><li><a href="pages/draft/error.html">error</a></li><li><a href="pages/draft/starting.html">starting</a></li><li><a href="pages/draft/failed.html">failed</a></li><li><a href="pages/draft/cancelled.html">cancelled</a></li></ul></div></article><article class="card"><div class="preview"><iframe loading="lazy" tabindex="-1" aria-hidden="true" src="pages/interview/default.html"></iframe></div><div class="body"><h3>Interview</h3><p class="meta"><code>/</code> <code>L2-005</code> <code>L2-006</code> <code>L2-007</code> <code>L2-008</code> <code>L2-009</code> <code>L2-010</code> <code>L2-012</code> <code>L2-013</code> <code>L2-016</code> <code>L2-020</code> <code>L2-023</code> <code>L2-017</code> <code>L2-018</code> <code>L2-019</code></p><ul class="states"><li><a href="pages/interview/default.html">default</a></li><li><a href="pages/interview/first.html">first</a></li><li><a href="pages/interview/map.html">map</a></li><li><a href="pages/interview/accepted.html">accepted</a></li><li><a href="pages/interview/custom.html">custom</a></li><li><a href="pages/interview/invalid.html">invalid</a></li><li><a href="pages/interview/partial.html">partial</a></li><li><a href="pages/interview/follow-up.html">follow-up</a></li><li><a href="pages/interview/free.html">free</a></li><li><a href="pages/interview/reopened.html">reopened</a></li><li><a href="pages/interview/last.html">last</a></li><li><a href="pages/interview/loading.html">loading</a></li><li><a href="pages/interview/error.html">error</a></li><li><a href="pages/interview/stopped.html">stopped</a></li><li class="na" title="No open questions leads to Review.">empty <span>n/a</span></li></ul></div></article><article class="card"><div class="preview"><iframe loading="lazy" tabindex="-1" aria-hidden="true" src="pages/review/default.html"></iframe></div><div class="body"><h3>Review</h3><p class="meta"><code>/</code> <code>L2-010</code> <code>L2-011</code> <code>L2-015</code> <code>L2-016</code> <code>L2-024</code> <code>L2-025</code> <code>L2-017</code> <code>L2-018</code> <code>L2-019</code></p><ul class="states"><li><a href="pages/review/default.html">default</a></li><li><a href="pages/review/edit.html">edit</a></li><li><a href="pages/review/invalid.html">invalid</a></li><li><a href="pages/review/loading.html">loading</a></li><li><a href="pages/review/error.html">error</a></li><li><a href="pages/review/changed.html">changed</a></li><li><a href="pages/review/kept.html">kept</a></li><li><a href="pages/review/new-question.html">new-question</a></li><li><a href="pages/review/retired.html">retired</a></li><li><a href="pages/review/simple.html">simple</a></li><li><a href="pages/review/confirmed.html">confirmed</a></li><li class="na" title="Review requires settled decisions.">empty <span>n/a</span></li></ul></div></article></div></section><section><h2 id="dialogs">Dialogs</h2><div class="grid"><article class="card"><div class="preview"><iframe loading="lazy" tabindex="-1" aria-hidden="true" src="dialogs/help/default.html"></iframe></div><div class="body"><h3>How it works</h3><p class="meta"> <code>L2-014</code> <code>L2-015</code> <code>L2-017</code> <code>L2-018</code> <code>L2-019</code></p><ul class="states"><li><a href="dialogs/help/default.html">default</a></li><li class="na" title="The choice takes effect immediately. Any ongoing work appears on the page.">busy <span>n/a</span></li><li class="na" title="No text input or validation.">invalid <span>n/a</span></li></ul></div></article><article class="card"><div class="preview"><iframe loading="lazy" tabindex="-1" aria-hidden="true" src="dialogs/model/default.html"></iframe></div><div class="body"><h3>On-device AI</h3><p class="meta"> <code>L2-002</code> <code>L2-003</code> <code>L2-004</code> <code>L2-012</code> <code>L2-017</code> <code>L2-018</code> <code>L2-019</code></p><ul class="states"><li><a href="dialogs/model/default.html">default</a></li><li><a href="dialogs/model/ready.html">ready</a></li><li><a href="dialogs/model/unsupported.html">unsupported</a></li><li><a href="dialogs/model/progress.html">progress</a></li><li><a href="dialogs/model/busy.html">busy</a></li><li class="na" title="No text input or validation.">invalid <span>n/a</span></li></ul></div></article><article class="card"><div class="preview"><iframe loading="lazy" tabindex="-1" aria-hidden="true" src="dialogs/replace/default.html"></iframe></div><div class="body"><h3>Replace draft</h3><p class="meta"> <code>L2-001</code> <code>L2-022</code> <code>L2-017</code> <code>L2-018</code> <code>L2-019</code></p><ul class="states"><li><a href="dialogs/replace/default.html">default</a></li><li class="na" title="The choice takes effect immediately. Any ongoing work appears on the page.">busy <span>n/a</span></li><li class="na" title="No text input or validation.">invalid <span>n/a</span></li></ul></div></article><article class="card"><div class="preview"><iframe loading="lazy" tabindex="-1" aria-hidden="true" src="dialogs/discard/default.html"></iframe></div><div class="body"><h3>Start over</h3><p class="meta"> <code>L2-013</code> <code>L2-015</code> <code>L2-017</code> <code>L2-018</code> <code>L2-019</code></p><ul class="states"><li><a href="dialogs/discard/default.html">default</a></li><li><a href="dialogs/discard/review.html">review</a></li><li class="na" title="The choice takes effect immediately. Any ongoing work appears on the page.">busy <span>n/a</span></li><li class="na" title="No text input or validation.">invalid <span>n/a</span></li></ul></div></article></div></section><section><h2 id="notifications">Notifications</h2><div class="grid"><article class="card"><div class="preview"><iframe loading="lazy" tabindex="-1" aria-hidden="true" src="notifications/draft-notice/info.html"></iframe></div><div class="body"><h3>Draft feedback</h3><p class="meta"> <code>L2-001</code> <code>L2-002</code> <code>L2-012</code> <code>L2-017</code> <code>L2-018</code> <code>L2-019</code></p><ul class="states"><li><a href="notifications/draft-notice/info.html">info</a></li><li><a href="notifications/draft-notice/success.html">success</a></li><li><a href="notifications/draft-notice/warning.html">warning</a></li><li><a href="notifications/draft-notice/danger.html">danger</a></li><li><a href="notifications/draft-notice/with-action.html">with-action</a></li><li><a href="notifications/draft-notice/persistent.html">persistent</a></li></ul></div></article><article class="card"><div class="preview"><iframe loading="lazy" tabindex="-1" aria-hidden="true" src="notifications/summary-notice/success.html"></iframe></div><div class="body"><h3>Summary feedback</h3><p class="meta"> <code>L2-011</code> <code>L2-015</code> <code>L2-025</code> <code>L2-017</code> <code>L2-018</code> <code>L2-019</code></p><ul class="states"><li><a href="notifications/summary-notice/success.html">success</a></li><li><a href="notifications/summary-notice/danger.html">danger</a></li><li class="na" title="The confirmed heading explains local storage.">info <span>n/a</span></li><li class="na" title="Copying either succeeds or requires manual selection.">warning <span>n/a</span></li></ul></div></article></div></section>
-</main>
+<body class="pc" data-mode="light">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="gallery">
+ <header class="row apart"><span class="identity"><img class="light" alt="perche" src="../assets/logo-light.svg"><img class="dark" alt="perche" src="../assets/logo-dark.svg"></span><div class="row"><a href="pages/manual/default.html">Design manual</a><button type="button" data-action="theme" class="tool" aria-label="Use dark theme" title="Use dark theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20.98 13A9 9 0 1 1 11 3.02 7 7 0 0 0 20.98 13Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button></div></header>
+ <main id="main">
+  <div class="heading">
+   <div><h1>Interview <em>gallery</em></h1>
+   <p>Walk through a private interview or open any of the 64 design states. Setup and responses are simulated. Use fictional text.</p></div>
+   <a class="cta" href="pages/draft/setup.html">Try the interview <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="stages"><article class="paper stage" id="draft">
+     <a class="preview" href="pages/draft/setup.html" aria-label="Open Draft">
+      <iframe src="pages/draft/setup.html?chrome=0" title="Draft preview" aria-hidden="true" tabindex="-1" inert></iframe>
+     </a>
+     <div class="stage-body">
+     <div class="row apart"><h2>Draft</h2><span class="eyebrow">27 states</span></div>
+     <p>Write a proposal and set up local AI.</p>
+     <h3 class="eyebrow">Composer</h3><ul class="state-list"><li><a href="pages/draft/loading.html">Checking</a></li>
+<li><a href="pages/draft/empty.html">Empty</a></li>
+<li><a href="pages/draft/default.html">Filled</a></li>
+<li><a href="pages/draft/focus.html">Focus</a></li>
+<li><a href="pages/draft/invalid.html">Invalid</a></li>
+<li><a href="pages/draft/limit.html">Limit</a></li></ul>
+<h3 class="eyebrow">Help and examples</h3><ul class="state-list"><li><a href="dialogs/help/default.html">Help</a></li>
+<li><a href="dialogs/replace/default.html">Replace</a></li>
+<li><a href="notifications/draft-notice/info.html">Undo</a></li>
+<li><a href="notifications/draft-notice/restored.html">Restored</a></li></ul>
+<h3 class="eyebrow">Model details</h3><ul class="state-list"><li><a href="dialogs/model/busy.html">Checking details</a></li>
+<li><a href="dialogs/model/default.html">Consent</a></li>
+<li><a href="dialogs/model/progress.html">Progress details</a></li>
+<li><a href="dialogs/model/ready.html">Ready details</a></li>
+<li><a href="dialogs/model/unsupported.html">Support details</a></li></ul>
+<h3 class="eyebrow">Setup</h3><ul class="state-list"><li><a href="pages/draft/setup.html">Download</a></li>
+<li><a href="pages/draft/downloading.html">Downloading</a></li>
+<li><a href="pages/draft/finishing.html">Finishing</a></li>
+<li><a href="pages/draft/cancelled.html">Cancelled</a></li>
+<li><a href="pages/draft/interrupted.html">Failed</a></li>
+<li><a href="pages/draft/ready.html">Ready</a></li></ul>
+<h3 class="eyebrow">Support and copy</h3><ul class="state-list"><li><a href="pages/draft/unsupported.html">Unsupported</a></li>
+<li><a href="pages/draft/unavailable.html">Unavailable</a></li>
+<li><a href="pages/draft/insecure.html">Insecure</a></li>
+<li><a href="pages/draft/error.html">Check failed</a></li>
+<li><a href="notifications/draft-notice/success.html">Copied</a></li>
+<li><a href="notifications/draft-notice/danger.html">Manual</a></li></ul>
+     </div>
+    </article>
+<article class="paper stage" id="interview">
+     <a class="preview" href="pages/interview/default.html" aria-label="Open Interview">
+      <iframe src="pages/interview/default.html?chrome=0" title="Interview preview" aria-hidden="true" tabindex="-1" inert></iframe>
+     </a>
+     <div class="stage-body">
+     <div class="row apart"><h2>Interview</h2><span class="eyebrow">23 states</span></div>
+     <p>Test assumptions in dependency order.</p>
+     <h3 class="eyebrow">First turn</h3><ul class="state-list"><li><a href="pages/draft/starting.html">Starting</a></li>
+<li><a href="pages/draft/failed.html">Start error</a></li>
+<li><a href="pages/interview/first.html">First</a></li></ul>
+<h3 class="eyebrow">Current round</h3><ul class="state-list"><li><a href="pages/interview/default.html">Default</a></li>
+<li><a href="pages/interview/focus.html">Focus</a></li>
+<li><a href="pages/interview/accepted.html">Accepted</a></li>
+<li><a href="pages/interview/custom.html">Custom</a></li>
+<li><a href="pages/interview/limit.html">Limit</a></li>
+<li><a href="pages/interview/invalid.html">Invalid</a></li></ul>
+<h3 class="eyebrow">Map and branches</h3><ul class="state-list"><li><a href="pages/interview/map.html">Map</a></li>
+<li><a href="pages/interview/original.html">Original</a></li>
+<li><a href="pages/interview/partial.html">Partial</a></li>
+<li><a href="pages/interview/follow-up.html">Follow up</a></li>
+<li><a href="pages/interview/rejected.html">Rejected</a></li>
+<li><a href="pages/interview/free.html">Free</a></li>
+<li><a href="pages/interview/reopened.html">Reopened</a></li>
+<li><a href="pages/interview/last.html">Last</a></li></ul>
+<h3 class="eyebrow">Turn feedback</h3><ul class="state-list"><li><a href="pages/interview/loading.html">Thinking</a></li>
+<li><a href="pages/interview/stopped.html">Stopped</a></li>
+<li><a href="pages/interview/error.html">Failed</a></li>
+<li><a href="pages/interview/malformed.html">Malformed</a></li>
+<li><a href="pages/interview/quota.html">Quota</a></li></ul>
+<h3 class="eyebrow">Start over</h3><ul class="state-list"><li><a href="dialogs/discard/default.html">Discard</a></li></ul>
+     </div>
+    </article>
+<article class="paper stage" id="review">
+     <a class="preview" href="pages/review/default.html" aria-label="Open Review">
+      <iframe src="pages/review/default.html?chrome=0" title="Review preview" aria-hidden="true" tabindex="-1" inert></iframe>
+     </a>
+     <div class="stage-body">
+     <div class="row apart"><h2>Review</h2><span class="eyebrow">14 states</span></div>
+     <p>Correct, confirm and copy the result.</p>
+     <h3 class="eyebrow">Shared understanding</h3><ul class="state-list"><li><a href="pages/review/default.html">Review</a></li>
+<li><a href="pages/review/simple.html">Simple</a></li>
+<li><a href="pages/review/retired.html">Retired</a></li></ul>
+<h3 class="eyebrow">Correction</h3><ul class="state-list"><li><a href="pages/review/edit.html">Edit</a></li>
+<li><a href="pages/review/invalid.html">Invalid</a></li>
+<li><a href="pages/review/unclear.html">Unclear</a></li>
+<li><a href="pages/review/limit.html">Limit</a></li>
+<li><a href="pages/review/changed.html">Changed</a></li>
+<li><a href="pages/review/kept.html">Kept</a></li>
+<li><a href="pages/review/new-question.html">New question</a></li></ul>
+<h3 class="eyebrow">Confirmed summary</h3><ul class="state-list"><li><a href="pages/review/confirmed.html">Confirmed</a></li>
+<li><a href="notifications/summary-notice/success.html">Copied</a></li>
+<li><a href="notifications/summary-notice/danger.html">Manual</a></li></ul>
+<h3 class="eyebrow">Start over</h3><ul class="state-list"><li><a href="dialogs/discard/review.html">Discard</a></li></ul>
+     </div>
+    </article></div>
+  <section class="extra"><h2>More examples</h2>
+   <ul class="state-list"><li><a href="pages/draft/plan.html">Team plan</a></li>
+<li><a href="pages/draft/decision.html">Salary decision</a></li>
+<li><a href="pages/draft/launch.html">Newsletter</a></li>
+<li><a href="pages/draft/idea.html">Tool loans</a></li>
+<li><a href="pages/review/loading.html">Checking a correction</a></li>
+<li><a href="pages/review/error.html">Correction failed</a></li>
+<li><a href="notifications/draft-notice/warning.html">Paused download</a></li>
+<li><a href="notifications/draft-notice/with-action.html">Retry start</a></li>
+<li><a href="notifications/draft-notice/persistent.html">Tab reminder</a></li></ul>
+  </section>
+ </main>
+</div>
+<script src="assets/mock.js"></script>
 </body>
 </html>

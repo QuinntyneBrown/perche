@@ -14,10 +14,10 @@
         "L2-013",
         "L2-014",
         "L2-015",
-        "L2-022",
         "L2-017",
         "L2-018",
-        "L2-019"
+        "L2-019",
+        "L2-022"
       ],
       "states": [
         "default",
@@ -35,10 +35,25 @@
         "error",
         "starting",
         "failed",
-        "cancelled"
+        "cancelled",
+        "launch",
+        "idea",
+        "focus",
+        "ready",
+        "unavailable",
+        "insecure"
       ],
       "not_applicable": {},
-      "route": "/"
+      "route": "/",
+      "design": {
+        "default": "filled",
+        "loading": "checking",
+        "setup": "download",
+        "interrupted": "failed",
+        "error": "check failed",
+        "starting": "interview/starting",
+        "failed": "interview/start error"
+      }
     },
     {
       "id": "interview",
@@ -54,11 +69,11 @@
         "L2-012",
         "L2-013",
         "L2-016",
-        "L2-020",
-        "L2-023",
         "L2-017",
         "L2-018",
-        "L2-019"
+        "L2-019",
+        "L2-020",
+        "L2-023"
       ],
       "states": [
         "default",
@@ -74,12 +89,22 @@
         "last",
         "loading",
         "error",
-        "stopped"
+        "stopped",
+        "original",
+        "focus",
+        "limit",
+        "rejected",
+        "malformed",
+        "quota"
       ],
       "not_applicable": {
         "empty": "No open questions leads to Review."
       },
-      "route": "/"
+      "route": "/",
+      "design": {
+        "loading": "thinking",
+        "error": "failed"
+      }
     },
     {
       "id": "review",
@@ -90,11 +115,11 @@
         "L2-011",
         "L2-015",
         "L2-016",
-        "L2-024",
-        "L2-025",
         "L2-017",
         "L2-018",
-        "L2-019"
+        "L2-019",
+        "L2-024",
+        "L2-025"
       ],
       "states": [
         "default",
@@ -107,12 +132,18 @@
         "new-question",
         "retired",
         "simple",
-        "confirmed"
+        "confirmed",
+        "unclear",
+        "limit"
       ],
       "not_applicable": {
         "empty": "Review requires settled decisions."
       },
-      "route": "/"
+      "route": "/",
+      "design": {
+        "default": "review",
+        "new-question": "new question"
+      }
     },
     {
       "id": "help",
@@ -132,7 +163,10 @@
         "busy": "The choice takes effect immediately. Any ongoing work appears on the page.",
         "invalid": "No text input or validation."
       },
-      "opens_from": "draft"
+      "opens_from": "draft",
+      "design": {
+        "default": "help"
+      }
     },
     {
       "id": "model",
@@ -157,7 +191,14 @@
       "not_applicable": {
         "invalid": "No text input or validation."
       },
-      "opens_from": "draft"
+      "opens_from": "draft",
+      "design": {
+        "default": "consent",
+        "busy": "checking details",
+        "ready": "ready details",
+        "unsupported": "support details",
+        "progress": "progress details"
+      }
     },
     {
       "id": "replace",
@@ -165,10 +206,10 @@
       "kind": "dialog",
       "requirements": [
         "L2-001",
-        "L2-022",
         "L2-017",
         "L2-018",
-        "L2-019"
+        "L2-019",
+        "L2-022"
       ],
       "states": [
         "default"
@@ -177,7 +218,10 @@
         "busy": "The choice takes effect immediately. Any ongoing work appears on the page.",
         "invalid": "No text input or validation."
       },
-      "opens_from": "draft"
+      "opens_from": "draft",
+      "design": {
+        "default": "replace"
+      }
     },
     {
       "id": "discard",
@@ -198,7 +242,11 @@
         "busy": "The choice takes effect immediately. Any ongoing work appears on the page.",
         "invalid": "No text input or validation."
       },
-      "opens_from": "interview"
+      "opens_from": "interview",
+      "design": {
+        "default": "discard",
+        "review": "review/discard"
+      }
     },
     {
       "id": "draft-notice",
@@ -218,10 +266,16 @@
         "warning",
         "danger",
         "with-action",
-        "persistent"
+        "persistent",
+        "restored"
       ],
       "not_applicable": {},
-      "opens_from": "draft"
+      "opens_from": "draft",
+      "design": {
+        "info": "undo",
+        "success": "copied",
+        "danger": "manual"
+      }
     },
     {
       "id": "summary-notice",
@@ -230,10 +284,10 @@
       "requirements": [
         "L2-011",
         "L2-015",
-        "L2-025",
         "L2-017",
         "L2-018",
-        "L2-019"
+        "L2-019",
+        "L2-025"
       ],
       "states": [
         "success",
@@ -243,7 +297,30 @@
         "info": "The confirmed heading explains local storage.",
         "warning": "Copying either succeeds or requires manual selection."
       },
-      "opens_from": "review"
+      "opens_from": "review",
+      "design": {
+        "success": "copied",
+        "danger": "manual"
+      }
+    },
+    {
+      "id": "manual",
+      "title": "Identity and components",
+      "kind": "page",
+      "route": "Design manual",
+      "requirements": [
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default"
+      ],
+      "not_applicable": {
+        "loading": "All samples ship inline.",
+        "empty": "The reference has a fixed inventory.",
+        "error": "Field errors appear beside the input."
+      }
     }
   ]
 }

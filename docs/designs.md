@@ -18,7 +18,7 @@ For the original tool-lending example, choose **Neighbours lending each other to
 | [Phone walkthrough](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=uBM51JckAURwCARCnmrm1V) | Three rows of six 390 × 844 views, including dark error and fallback states | Open a view or resize the live design |
 | [Play](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=fBerpamiJ59wYGfK8bfc3h) | Complete transitions with editable inputs | Set `browser` to ready, needs download, already downloading, unsupported, unavailable, insecure or check failed. Choose a one-time interruption with `download` or `model`. Set `clipboard` to denied for manual copy. |
 
-The [static HTML gallery](mocks/index.html) and its [coverage table](mocks/README.md#coverage) are an earlier visual reference. Open the HTML locally. They preserve the original palette and fixed examples. Use the linked project for current artwork, controls and live transitions.
+Open the [offline HTML gallery](mocks/index.html) from disk to inspect all 64 states and the [design manual](mocks/pages/manual/default.html). Choose **Try the interview** for a scripted walkthrough. The [coverage table](mocks/README.md#coverage) maps the files to requirements. Add `?theme=dark&chrome=0` to a state URL for an unobstructed dark view.
 
 ## Identity and components
 

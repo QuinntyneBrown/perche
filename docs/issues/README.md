@@ -18,6 +18,7 @@
 - [016 — Answer and inspect decisions](016-answer-round.md)
 - [017 — Correct, confirm and copy the review](017-review.md)
 - [018 — Verify parity, privacy and access](018-verify.md)
+- [019 — Bring the HTML gallery up to date](019-design-mocks.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 
