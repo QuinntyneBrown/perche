@@ -56,7 +56,7 @@ Select a screen, then choose the named **state**. Each state supports light and 
 
 ## Flow audit
 
-The [20 journeys](journeys.md) below trace to the [acceptance criteria](specs/L2.md). The numbers in the last column are L2 suffixes. These are design outcomes. Implementation and native model checks are tracked [separately](detailed-designs/verification.md).
+The [23 journeys](journeys.md) below trace to the [acceptance criteria](specs/L2.md). The numbers in the last column are L2 suffixes. These are design outcomes. Implementation and native model checks are tracked [separately](detailed-designs/verification.md).
 
 | Journey | What to verify in the design | L2 |
 | --- | --- | --- |
@@ -66,11 +66,12 @@ The [20 journeys](journeys.md) below trace to the [acceptance criteria](specs/L2
 | Choose an answer | Mix Yes, typed “yes” and original text. Change restores the prior draft reply. | 006 |
 | Change direction | A different reader changes the price prompt. Free loans retire the price and introduce funding. | 009 |
 | Resolve gaps | Leave one blank, reject another and settle a third. Only open questions return. | 007–008 |
+| Inspect interview progress | Check the tally, prerequisites and affected count before reopening a settled answer. | 023 |
 | Review the outcome | Check each answer against its source and compare the summary with the original proposal. | 010 |
-| Correct a decision | Revise the reader. Revisit price and launch in order while keeping the independent budget. | 011, 023–024 |
-| Confirm and keep the result | Choose **Yes, confirm this** when satisfied. Copy locally or make a correction and confirm again. | 011, 025 |
+| Correct a decision | Revise the reader. Revisit price and launch in order while keeping the independent budget. | 011, 024 |
+| Confirm and keep the result | Choose **Yes, confirm this** when satisfied. Check that the copy includes the draft, decisions and outstanding tests. | 011, 025 |
 | Recover a failed interview | Start error, invalid output, failed follow-up and length limits leave the last valid exchange available. | 012, 016 |
-| Draft an idea | Compose during checking, test blank input and undo an example replacement. | 001, 022 |
+| Draft an idea | Compose during checking, test blank input and check the character limit. | 001 |
 | Check device support | Recheck a failed probe. Compare a missing API with a missing model. | 003 |
 | Set up local AI | Only an explicit choice starts setup. Continue typing and start separately once ready. | 004 |
 | Retry setup | Interrupt at 64%, edit the retained draft and retry. | 012 |
@@ -80,5 +81,7 @@ The [20 journeys](journeys.md) below trace to the [acceptance criteria](specs/L2
 | Interview with a screen reader | Visible numbered labels identify replies. Live regions announce status and alerts. Focus moves to each heading or returns to the dialog trigger. | 019 |
 | Interview on a small screen | Below 1,024 px the map collapses above questions and the draft precedes review. Below 576 px stack actions. Keep the bottom controls reachable while scrolling. | 017 |
 | Start fresh | Clearing answers keeps the draft. Start a new draft after confirmation clears both. Reloading clears the tab. | 013, 015 |
+| Correct a confirmed result | Choose **Make a correction**, check that all answers remain editable and confirm again. | 025 |
+| Try an example | Replace multiline text with an example and restore the exact draft. | 022 |
 
 **Verification.** Magic Patterns type checking and builds passed. The portable design was exercised with the project’s desktop and phone Playwright fixtures. The layout pass checked 64 screen states and the manual at all 13 widths in L2, from 320 to 1,440 px. Keyboard, setup retry, decision order, revision, confirmation, clipboard denial and automated accessibility samples in both themes passed. The repository suite separately checks the application. Live generation, actual downloads, spoken screen-reader output and performance budgets remain outside this simulated design audit (020–021).

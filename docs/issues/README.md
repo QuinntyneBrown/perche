@@ -10,6 +10,7 @@
 - [008 — Design the identity and interview](008-design-interfaces.md)
 - [009 — Document the interview features](009-feature-designs.md)
 - [010 — Maintain the journey table](010-maintain-journeys.md)
+- [011 — Refresh journey estimates](011-refresh-journeys.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 
