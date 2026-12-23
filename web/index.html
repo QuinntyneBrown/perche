@@ -33,9 +33,10 @@
       </div>
       <div class="composition">
         <section>
+          <p role="alert" id="draft-alert" hidden>Your draft needs attention.</p>
           <div class="row between field"><label for="draft">Your draft</label><button id="copy" hidden>Copy draft</button></div>
           <textarea id="draft" rows="4" maxlength="4000" autocomplete="off" spellcheck="false" aria-describedby="draft-error" aria-keyshortcuts="Control+Enter Meta+Enter"></textarea>
-          <p id="draft-error" class="invalid" role="alert" hidden></p>
+          <p id="draft-error" class="invalid" hidden></p>
           <div id="notice"></div>
         </section>
         <section class="setup stack" aria-live="polite">

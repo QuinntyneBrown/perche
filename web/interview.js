@@ -22,7 +22,7 @@ function reply(item, input) {
   const value = text(input);
   if (/^yes[.!]*$/i.test(value)) return { ...item, answer: item.recommendation, source: 'Recommended' };
   if (/^(no|maybe|unsure|not sure|i don['’]?t know|skip|pass|idk)[.!?]*$/i.test(value)) {
-    return { ...item, note: value };
+    return { ...item, note: value, rejected: /^no[.!?]*$/i.test(value) };
   }
   return { ...item, reply: value };
 }
@@ -39,7 +39,7 @@ export function respond(state, answers) {
   return { ...state, decisions };
 }
 
-export function dependents(state, id) {
+export function dependents(state, id, includeOpen = false) {
   const affected = new Set([id]);
   for (let size = 0; size !== affected.size;) {
     size = affected.size;
@@ -47,7 +47,7 @@ export function dependents(state, id) {
       if (d.dependsOn.some(key => affected.has(key))) affected.add(d.id);
     }
   }
-  return state.decisions.filter(d => d.id !== id && affected.has(d.id) && d.answer);
+  return state.decisions.filter(d => d.id !== id && affected.has(d.id) && (includeOpen || d.answer));
 }
 
 export function reopen(state, id, includeSelf = true) {
@@ -58,7 +58,9 @@ export function reopen(state, id, includeSelf = true) {
     const { answer, source, note, ...open } = d;
     return { ...open, returning: true };
   });
-  return { ...state, decisions, summary: '', assumptions: [] };
+  const topic = state.decisions.find(d => d.id === id).title;
+  return { ...state, decisions, summary: '', assumptions: [],
+    lead: 'You ' + (includeSelf ? 'reopened ' : 'changed ') + topic + '. Revisit the questions that depend on it.' };
 }
 
 export function revise(state, id, input, keep = false) {
@@ -132,7 +134,7 @@ export function applyPlan(turn, plan) {
     requireValid(!proposed.has(id) && !retired.some(d => d.id === id) && !Object.hasOwn(draft, 'answer'));
     proposed.add(id);
     const old = graph.get(id);
-    if (old?.answer) continue;
+    requireValid(!old?.answer);
     const item = {
       ...old, id, challenge: draft.challenge === undefined ? '' : text(draft.challenge),
       title: text(draft.title, 150), question: text(draft.question),
@@ -145,6 +147,14 @@ export function applyPlan(turn, plan) {
     requireValid(!duplicate);
     graph.set(id, item);
   }
+  for (const prior of turn.decisions) {
+    if (prior.rejected && !prior.answer) {
+      const updated = graph.get(prior.id);
+      requireValid(updated && !same(prior.recommendation, updated.recommendation));
+      delete updated.rejected;
+    }
+    if (clarify.includes(prior.id)) requireValid(proposed.has(prior.id));
+  }
   validateGraph(graph);
 
   const state = { ...turn, retired, assumptions: [], decisions: [...graph.values()], summary: '' };
@@ -156,6 +166,7 @@ export function applyPlan(turn, plan) {
       d.number ??= ++number;
       d.asked = true;
     }
+    state.lead = plan.lead ? text(plan.lead) : '';
     state.round++;
   } else {
     requireValid(state.decisions.length && state.decisions.every(d => d.answer));

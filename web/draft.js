@@ -12,7 +12,7 @@ const examples = [
 ];
 
 export function setupDraft(generate, stop) {
-  let mode, operation, percent, version = 0;
+  let mode, operation, percent, exampleSelected = false, version = 0;
   const close = () => dialog.close();
   const back = () => button('Back', 'choice', close);
   $('#close').onclick = close;
@@ -24,11 +24,18 @@ export function setupDraft(generate, stop) {
     version++;
     $('#copy').hidden = !draft.value.trim();
     draft.removeAttribute('aria-invalid');
-    $('#draft-error').hidden = true;
+    $('#draft-alert').hidden = $('#draft-error').hidden = true;
     $('#notice').replaceChildren();
-    if (draft.value.length === 4000) notify('4,000 of 4,000 characters. Shorten your draft to add more.');
+    if (draft.value.length === 4000) {
+      const limit = element('p', '', '4,000 of 4,000 characters. Shorten your draft to add more.');
+      limit.role = 'status';
+      $('#notice').append(limit);
+    }
   }
-  draft.oninput = checkDraft;
+  draft.oninput = () => {
+    exampleSelected = false;
+    checkDraft();
+  };
 
   function notify(message, action, error = false) {
     const notice = element('div', 'notice stack');
@@ -53,19 +60,23 @@ export function setupDraft(generate, stop) {
   }
   $('#copy').onclick = copy;
 
-  function fill(value) {
+  function fill(value, example = false) {
+    exampleSelected = example;
     draft.value = value;
+    draft.setSelectionRange(0, 0);
+    draft.scrollTop = 0;
     checkDraft();
     draft.focus();
   }
   document.querySelectorAll('.example').forEach((control, index) => {
     control.onclick = () => {
       const old = draft.value;
-      if (!old || examples.includes(old)) return fill(examples[index]);
-      modal('Replace this draft?', ['The example will replace your current text.'], back(),
+      if (!old || exampleSelected) return fill(examples[index], true);
+      const name = ['tool lending idea', 'six-week plan', 'salary decision'][index];
+      modal('Replace this draft?', ['The ' + name + ' will replace your current text.'], back(),
         button('Replace draft', 'action', () => {
           close();
-          fill(examples[index]);
+          fill(examples[index], true);
           notify('The example replaced your draft.', button('Put my draft back', '', () => fill(old)));
         }));
     };
@@ -98,18 +109,34 @@ export function setupDraft(generate, stop) {
     row.replaceChildren();
     if (label) row.append(button(label, operation || value === 'starting' ? 'choice' : 'action', action));
     if (value === 'unsupported') row.append(button('Device requirements', '', support));
-    if (value === 'failed') row.append(button('Back to draft', '', () => { show('available'); draft.focus(); }));
+    if (value === 'failed') row.append(button('Back to draft', '', () => {
+      show('available');
+      notify('The model couldn’t start. Close unused tabs to free memory.', button('Try again', '', start), true);
+      draft.focus();
+    }));
     draft.readOnly = value === 'starting';
     for (const example of document.querySelectorAll('.example')) example.disabled = draft.readOnly;
     $('#support').disabled = draft.readOnly;
     if (draft.readOnly) row.firstChild.focus();
   }
 
+  dialog.onclose = () => {
+    if (dialog.open) return;
+    $('#choices').replaceChildren();
+    if (mode === 'checking') show('checking');
+  };
+
   async function check() {
-    close();
+    if (mode === 'checking') return;
     percent = undefined;
-    show('checking');
+    const waiting = element('div', 'skeleton');
+    if (dialog.open) {
+      mode = 'checking';
+      close();
+      modal('Checking this browser', ['Looking for an English model on this device.'], back(), waiting);
+    } else show('checking');
     const status = await availability();
+    if (waiting.isConnected) close();
     show(status === 'unavailable' ? 'unsupported' : status);
   }
 
@@ -123,6 +150,7 @@ export function setupDraft(generate, stop) {
   async function download() {
     close();
     if (operation) return;
+    $('#notice .paused')?.remove();
     const request = operation = new AbortController();
     percent = 0;
     show('downloading');
@@ -140,12 +168,23 @@ export function setupDraft(generate, stop) {
       if (operation !== request) return;
       operation = undefined;
       show('interrupted');
+      if (!navigator.onLine && !$('#notice').firstChild) {
+        notify('The download paused. Check your connection before resuming.', button('Resume', '', support));
+        $('#notice .notice').classList.add('paused');
+      }
+    }
+  }
+
+  function remind() {
+    close();
+    if (draft.value.trim() && !$('#notice').firstChild) {
+      notify('Only this tab holds your work. Copy the draft before reloading.', button('Copy draft', '', copy));
     }
   }
 
   function support() {
     const states = {
-      available: ['On-device AI is ready', 'Your answers stay on this device. Copy them before closing this tab.', 'Got it', close],
+      available: ['On-device AI is ready', 'Your answers stay on this device. Copy them before closing this tab.', 'Got it', remind],
       downloadable: ['Set up on-device AI', 'Chrome will download a model to this computer. Use a reliable connection and allow space for the download. You decide when to start the interview.', 'Download the model', download],
       downloading: ['Finish setting up AI', 'Chrome has already started the download.', 'View progress', operation ? close : download],
       checking: ['Checking this browser', 'This takes a moment.', 'Got it', close],
@@ -160,12 +199,14 @@ export function setupDraft(generate, stop) {
   function start() {
     if (!['available', 'failed'].includes(mode)) return;
     if (!draft.value.trim() || draft.value.length > 4000) {
-      $('#draft-error').hidden = false;
+      $('#draft-alert').hidden = $('#draft-error').hidden = false;
       $('#draft-error').textContent = 'Write a sentence or two first, so there is something to question.';
       draft.setAttribute('aria-invalid', 'true');
       draft.focus();
       return;
     }
+    version++;
+    $('#notice').replaceChildren();
     show('starting');
     generate(begin(draft.value));
   }

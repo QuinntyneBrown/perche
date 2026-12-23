@@ -153,13 +153,18 @@ hr, .divider { border: 0; border-top: 1px solid var(--color-border-default); mar
 
 [hidden] {display:none !important}
 html {scroll-behavior:auto}
-button {background:none;border:0;padding:0;font:inherit;text-align:left}
+:where(button) {background:none;border:0;padding:0;font:inherit;text-align:left}
 .product button {display:inline-flex;align-items:center;min-height:var(--space-6);text-decoration:underline}
 .product .example {width:100%;text-decoration:none}
-.product button:disabled {cursor:default;opacity:.6}
+.product button:disabled {cursor:default}
 .product #theme {text-decoration:none}
 .product .own {white-space:pre-wrap}
-.product .rail {max-height:calc(100dvh - var(--reserve));overflow:auto}
+.product .rail:has(.own:not(details > p)) {position:static}
 .product .map span {flex-shrink:0}
 .product .dock {z-index:1}
 .product .prompt .stack {overflow-wrap:anywhere}
+.choice {font:var(--text-body);gap:var(--space-3)}
+.product .map .topic {align-self:flex-start;font:inherit;text-decoration:none}
+.product .map .topic:hover {text-decoration:underline}
+.product:has(dialog[open]) #current > .wrap.exchange:not(.gap) + .dock {display:none}
+.product .item form {flex:1 1 var(--rail)}

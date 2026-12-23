@@ -12,7 +12,7 @@ const pending = new Map();
 let dark = matchMedia('(prefers-color-scheme: dark)').matches;
 function theme() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('#theme').ariaLabel = $('#theme').title = dark ? 'Use light theme' : 'Use dark theme';
+  $('#theme').ariaLabel = $('#theme').title = dark ? 'perche · Use light theme' : 'perche · Use dark theme';
 }
 $('#theme').onclick = () => { dark = !dark; theme(); };
 theme();

@@ -17,8 +17,9 @@
 - [015 — Prepare and recover a local draft](015-draft-setup.md)
 - [016 — Answer and inspect decisions](016-answer-round.md)
 - [017 — Correct, confirm and copy the review](017-review.md)
-- [018 — Verify parity, privacy and access](018-verify.md)
+- [018 — Verify interview behavior, privacy and access](018-verify.md)
 - [019 — Bring the HTML gallery up to date](019-design-mocks.md)
+- [020 — Match the updated Perche gallery](020-gallery-parity.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 

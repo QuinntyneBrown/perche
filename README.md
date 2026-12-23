@@ -2,7 +2,7 @@
 
 Stress-test an idea, plan, or decision in a private interview. Describe what you’re considering, answer a round of questions, and review the decisions you’ve reached.
 
-Suppose you want to launch a paid newsletter. Before asking what price to test, perche might ask which readers you can reach. If you change your audience during review, perche reopens the decisions that depended on it.
+Suppose you want to launch a paid newsletter. Before asking what price to test, perche might ask which readers you can reach. If you change your audience during review, perche lets you keep or revisit the decisions that depended on it.
 
 ## What works today
 
@@ -10,7 +10,7 @@ Interviews run in English using your browser’s on-device [Prompt API](https://
 
 **Reloading or closing the tab clears the interview.** Copy anything you want to keep. If setup or generation fails, you can edit your text and try again in the same tab.
 
-The [engineering requirements](docs/specs/L2.md) set targets for response time and screen widths beyond the automated suite. Live model quality and screen reader behavior also need separate checks.
+The automated checks cover the [specified viewport widths](docs/specs/L2.md#verification-assumptions), keyboard controls and accessibility tree. Live model quality and spoken screen reader output need separate checks.
 
 The [project brief](docs/project-brief.md) lists `https://perche.dev` as the intended site. Deployment and DNS are outside the project scope.
 
@@ -33,19 +33,22 @@ Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). The [development server](
 
 ### Try an interview
 
-Choose **Launch a product** to fill in the newsletter example, or write your own idea. Check the status beside the draft.
+Write an idea or choose one of the three examples under **Or try an example**. To restore your previous text, choose **Put my draft back** before editing the example. Select the perche wordmark to switch themes.
 
 | Status | Next step |
 | --- | --- |
-| AI ready | Choose **Start interview**. |
-| Setup needed | Choose **Set up AI**, then **Download and start**. The browser manages the download. You can cancel and keep your draft. |
-| Downloading AI | Choose **Set up AI**, then **View progress** to follow an existing download. |
-| AI unavailable | Choose **Check support** for guidance. You can still compose an idea on a phone and use **Copy draft** to take it to a compatible device. |
-| AI check failed | Choose **Check support**, then **Check again** to retry. |
+| Ready when you are | Choose **Start the interview**. |
+| Set up the model to begin | Choose **Download the model**. Continue writing while Chrome downloads it. Start the interview when ready. |
+| Downloading the model | Follow progress, join an existing download with **View progress**, or choose **Stop download**. |
+| This browser can’t run the interview | Check **Device requirements**. Use **Copy draft** to continue on another computer. |
+| Couldn’t check this browser | Choose **Check again** to retry. |
 
-1. Answer at least one numbered question. Type **yes** or choose **Accept recommendation** to use a suggestion. You can also write your own answer or leave a question blank to revisit it.
-2. Choose **Continue** or press **Ctrl+Enter** or **⌘+Enter**. Each round shows the open questions whose prerequisites are settled.
-3. Review the summary and decisions. To correct an answer, choose **Edit**, then **Update answer**. When you’re satisfied, choose **Confirm summary**, then **Copy summary** to keep the idea, summary, and answers.
+1. Choose **Yes** to accept a recommendation. **Change** restores your unsent text. You can also type “yes”, write a custom answer or leave a question blank to revisit it.
+2. Choose **Send answers** after answering at least one question. Open the settled tally and select a topic to inspect dependencies. **Reopen** revisits a decision and the answers that depend on it.
+3. Review your draft, answers and unchecked claims. Choose **Change** to edit a decision. Keep the affected answers or ask to revisit them. Answer any new questions before confirming.
+4. Choose **Yes, confirm this** and **Copy summary**. **Make a correction** withdraws approval. You’ll need to confirm again after editing.
+
+Ctrl+Enter or ⌘+Enter starts a ready draft, sends replies or saves an edit. **Start over** lets you clear answers while retaining your proposal. **Start a new draft** after confirmation clears everything in the tab.
 
 ## Local development
 
@@ -66,7 +69,7 @@ npm run check
 
 Playwright checks native model availability without starting a download. It simulates `LanguageModel` for downloads and interview responses.
 
-**Manual check for live generation** — Try the newsletter example on a supported device. Specify an audience of your own, such as first-time freelancers. Check that follow-ups reflect that choice, assumptions stay distinct from evidence, and the summary matches your answers and waits for confirmation. Record the outcome without sharing the conversation.
+**Manual check for live generation** — Write a paid newsletter proposal on a supported device. Specify an audience of your own, such as first-time freelancers. Check that follow-ups reflect that choice, assumptions stay distinct from evidence, and the summary matches your answers and waits for confirmation. Record the outcome without sharing the conversation.
 
 ## Documentation and code
 
@@ -74,7 +77,7 @@ Playwright checks native model availability without starting a download. It simu
 - The [technical design](docs/detailed-designs/README.md) describes the intended behavior, including work still to implement or verify. The [feature index](docs/detailed-designs/README.md#feature-designs) maps each design to its [acceptance criteria](docs/specs/L2.md).
 - [web/model.js](web/model.js) adapts [grill-me](.agents/skills/grill-me/SKILL.md) and [grilling](.agents/skills/grilling/SKILL.md) into instructions for a fresh local session each round.
 - [web/interview.js](web/interview.js) validates the model’s proposed changes, tracks answers, and decides which questions can be asked next.
-- [web/app.js](web/app.js) handles setup, cancellation, and the interview flow. [web/ui.js](web/ui.js) renders questions, answer edits, and review.
+- [web/app.js](web/app.js) handles setup, cancellation, and the interview flow. [web/ui.js](web/ui.js) supplies common controls for [draft](web/draft.js), [round](web/round.js) and [review](web/review.js).
 
 ## Contributing
 
@@ -87,4 +90,4 @@ Track work in numbered Markdown files under `docs/issues/`. [Repository instruct
 
 ## Credits and license
 
-perche uses the [MIT license](LICENSE). It started from the [bozza](https://github.com/QuinntyneBrown/bozza) template with skills from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529). The bundled [DM Sans](web/fonts/dm-sans-LICENSE.txt) and [Newsreader](web/fonts/newsreader-LICENSE.txt) fonts use the SIL Open Font License.
+perche uses the [MIT license](LICENSE). It started from the [bozza](https://github.com/QuinntyneBrown/bozza) template with skills from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529). The bundled [Schibsted Grotesk](web/fonts/schibsted-LICENSE.txt), [DM Sans](web/fonts/dm-sans-LICENSE.txt) and [Newsreader](web/fonts/newsreader-LICENSE.txt) fonts use the SIL Open Font License.

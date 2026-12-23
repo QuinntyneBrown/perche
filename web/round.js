@@ -15,6 +15,12 @@ function rail(state, ready, change) {
   const map = group('details', '', tally, list);
   map.dataset.map = '';
   map.open = wide.matches;
+  tally.role = 'button';
+  tally.ariaExpanded = String(map.open);
+  map.ontoggle = () => {
+    tally.ariaExpanded = String(map.open);
+    if (!map.open) populate(false);
+  };
   function populate(inspect) {
     list.replaceChildren();
     for (const item of decisions) {
@@ -24,9 +30,18 @@ function rail(state, ready, change) {
         continue;
       }
       const icon = item.answer ? '✓' : ready.includes(item) ? String(item.number) : '·';
-      list.append(group('li', '', el('span', item.answer ? 'marked' : '', icon), item.title));
+      let topic = item.title;
+      if (!inspect && !ready.includes(item)) {
+        topic = button(item.title, 'topic', () => {
+          populate(true);
+          (list.querySelectorAll('button')[settled.indexOf(item)] || tally).focus();
+        });
+        topic.title = 'Inspect decisions';
+        topic.ariaLabel = 'Inspect decisions · ' + item.title;
+      }
+      list.append(group('li', '', el('span', item.answer ? 'marked' : '', icon), topic));
       if (inspect && item.answer) {
-        const n = dependents(state, item.id).length;
+        const n = dependents(state, item.id, true).length;
         const impact = n ? ' · affects ' + n + ' other decision' + (n === 1 ? '' : 's') : '';
         const control = button('Reopen' + impact, '', () => change(reopen(state, item.id)));
         control.ariaLabel = 'Reopen ' + item.title + impact;
@@ -34,9 +49,10 @@ function rail(state, ready, change) {
       }
     }
     for (const item of state.retired) list.append(el('li', '', 'No longer needed: ' + item.title + '.'));
-    if (settled.length || decisions.length > ready.length) {
-      const control = button(inspect ? 'Hide details' : 'Inspect decisions', '', () => {
-        populate(!inspect);
+    const blocked = decisions.length - ready.length - settled.length;
+    if (!inspect && !state.lead && settled.length && (blocked || state.retired.length)) {
+      const control = button('Inspect decisions', '', () => {
+        populate(true);
         (list.querySelector('button') || tally).focus();
       });
       list.append(group('li', '', control));
@@ -87,7 +103,7 @@ export function showRound(state, pending, change, generate, stop) {
   const ready = frontier(state);
   const n = ready.length;
   const title = el('h1', 'round', n + (n === 1 ? ' question' : ' questions') + ' you can answer now');
-  const lead = el('p', 'lead', 'Answer what you can. Leave a question blank to come back to it.');
+  const lead = el('p', 'lead', state.lead || 'Answer what you can. Leave a question blank to come back to it.');
   const list = el('ol', 'lines');
   const form = group('form', 'reading', title, lead, list);
   const count = el('p');
@@ -99,7 +115,15 @@ export function showRound(state, pending, change, generate, stop) {
     return [id, reply.accepted ? 'yes' : reply.value];
   }));
   const answered = () => Object.values(answers()).filter(value => value.trim()).length;
+  const invalid = el('p', 'invalid', 'Answer here or choose Yes.');
+  invalid.id = 'reply-error';
+  const first = () => list.querySelector('textarea');
   function update(message, error = false) {
+    if (invalid.isConnected) {
+      invalid.remove();
+      first().removeAttribute('aria-invalid');
+      first().setAttribute('aria-describedby', first().getAttribute('aria-describedby').replace(' reply-error', ''));
+    }
     count.role = error ? 'alert' : 'status';
     count.textContent = message || answered() + ' of ' + n + ' answered';
     send.textContent = error && answered() ? 'Send again' : 'Send answers';
@@ -110,7 +134,14 @@ export function showRound(state, pending, change, generate, stop) {
   }
   form.onsubmit = event => {
     event.preventDefault();
-    if (!answered()) return update('Answer at least one question first.', true);
+    if (!answered()) {
+      update('Answer at least one question first.', true);
+      first().after(invalid);
+      first().setAttribute('aria-invalid', 'true');
+      first().setAttribute('aria-describedby', first().getAttribute('aria-describedby') + ' reply-error');
+      first().focus();
+      return;
+    }
     generate(respond(state, answers()));
   };
   const content = group('div', 'wrap exchange gap', rail(state, ready, change), form);
@@ -118,6 +149,7 @@ export function showRound(state, pending, change, generate, stop) {
   focusStage(title);
   function busy(value, failed = false) {
     for (const control of content.querySelectorAll('button, textarea')) control.disabled = value;
+    for (const control of list.querySelectorAll('.choice')) control.hidden = value;
     list.ariaBusy = String(value);
     send.hidden = value;
     cancel.hidden = !value;

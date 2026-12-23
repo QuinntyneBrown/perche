@@ -1,6 +1,6 @@
 # 013 — Complete the local interview
 
-**Status:** Open · **Type:** Epic · **Journey:** n/a · **Effort:** 14 days
+**Status:** Open · **Type:** Epic · **Journey:** n/a · **Effort:** 17 days
 
 ## Goal
 
@@ -16,4 +16,5 @@ None.
 - [x] [015 — Prepare and recover a local draft](015-draft-setup.md)
 - [x] [016 — Answer and inspect decisions](016-answer-round.md)
 - [x] [017 — Correct, confirm and copy the review](017-review.md)
-- [ ] [018 — Verify parity, privacy and access](018-verify.md)
+- [x] [018 — Verify interview behavior, privacy and access](018-verify.md)
+- [ ] [020 — Match the updated Perche gallery](020-gallery-parity.md)

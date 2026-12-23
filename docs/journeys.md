@@ -1,7 +1,7 @@
 | Name | Description | Effort (days) | Completion % |
 | --- | --- | ---: | ---: |
-| Stress-test a proposal privately | Start an on-device interview without signing in or sharing the conversation. | 1.5 | 75% |
-| Test an assumption | Identify unsupported claims and get a practical way to test them. | 1.5 | 25% |
+| Stress-test a proposal privately | Start an on-device interview without signing in or sharing the conversation. | 0 | 100% |
+| Test an assumption | Identify unsupported claims and get a practical way to test them. | 0 | 100% |
 | Resolve decisions in order | Answer all ready questions together before tackling dependent choices. | 0 | 100% |
 | Choose an answer | Accept a recommendation by button or “yes”, or restore a custom reply before sending. | 0 | 100% |
 | Change direction | See follow-ups adapt to new priorities without revisiting settled choices. | 0 | 100% |
@@ -17,9 +17,9 @@
 | Retry setup | Edit the retained draft and retry after a setup failure. | 0 | 100% |
 | Continue on another device | Copy the draft in any setup state or select it manually if copying fails. | 0 | 100% |
 | Stop a pending turn | Cancel download or generation and resume editing without stale results. | 0 | 100% |
-| Interview by keyboard | Navigate setup, questions, corrections and confirmation without a pointer. | 1 | 60% |
-| Interview with a screen reader | Identify each answer field and hear progress, errors and transitions. | 1.5 | 25% |
-| Interview on a small screen | Open the decision map, answer questions and review by touch without scrolling sideways. | 1.5 | 50% |
+| Interview by keyboard | Navigate setup, questions, corrections and confirmation without a pointer. | 0 | 100% |
+| Interview with a screen reader | Identify each answer field and hear progress, errors and transitions. | 0 | 100% |
+| Interview on a small screen | Open the decision map, answer questions and review by touch without scrolling sideways. | 0 | 100% |
 | Start fresh | Clear answers while keeping the proposal or start a blank draft after confirmation. | 0 | 100% |
 | Correct a confirmed result | Withdraw confirmation, revise the preserved answers and explicitly confirm again. | 0 | 100% |
 | Try an example | Explore an editable example and restore the original draft without losing any text. | 0 | 100% |

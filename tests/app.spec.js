@@ -22,6 +22,7 @@ async function device(page, outputs, status = 'available') {
   await page.addInitScript(({ outputs, status }) => {
     window.inputs = [];
     window.starts = 0;
+    window.destroyed = 0;
     const model = {
       availability: async () => status,
       async create({ monitor, signal }) {
@@ -44,7 +45,7 @@ async function device(page, outputs, status = 'available') {
             if (output === 'error') throw Error('Generation');
             return JSON.stringify(output);
           },
-          destroy() {}
+          destroy() { window.destroyed++; }
         };
       }
     };
@@ -198,7 +199,7 @@ test('setup and generation errors retain text, safely render replies and allow r
 
 test('help and dark mode work by keyboard', async ({ page }) => {
   await device(page, []);
-  await button(page, 'Use dark theme').press('Enter');
+  await button(page, 'perche · Use dark theme').press('Enter');
   // Measure the selected theme after the button colors finish transitioning.
   await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished)));
   await layout(page, 'dark');
@@ -286,7 +287,7 @@ test('L2-007–009, L2-023: inspect and reopen a chain without losing an indepen
   if (page.viewportSize().width < 1024) await page.getByText('4 of 5 settled').click();
   await button(page, 'Inspect decisions').click();
   await expect(page.getByText('No longer needed: Obsolete.')).toBeVisible();
-  await button(page, 'Reopen First audience · affects 2 other decisions').click();
+  await button(page, 'Reopen First audience · affects 3 other decisions').click();
   await expect(page.getByText('1 of 5 settled')).toBeVisible();
   await expect(button(page, 'Yes, question 1')).toBeVisible();
   await expect(page.getByText(/Still open/)).toBeVisible();
@@ -356,8 +357,9 @@ test('L2-005, L2-010–012, L2-024–025: correct, retry, keep, copy and withdra
   await expect(page.getByRole('alert')).toContainText('edit');
   await expect(field).toHaveValue('  Designers  ');
   await button(page, 'Try again').click();
-  await expect(change).toBeFocused();
+  await expect(button(page, 'Ask me again')).toBeFocused();
   await button(page, 'Keep those answers').click();
+  await expect(change).toBeFocused();
   await expect(page.getByText('In your words')).toBeVisible();
   await button(page, 'Yes, confirm this').click();
   await button(page, 'Copy summary').click();
@@ -375,4 +377,85 @@ test('L2-005, L2-010–012, L2-024–025: correct, retry, keep, copy and withdra
   await expect(page.getByText('What nobody has checked')).toHaveCount(0);
   await button(page, 'Yes, confirm this').click();
   await expect(page.getByRole('heading', { name: 'That’s settled.' })).toBeFocused();
+});
+
+test('L2-014–019: keyboard, accessibility tree, wrapping, privacy and reload', async ({ page, context }) => {
+  const marker = 'private-idea-987';
+  const reply = 'private-reply-765' + 'a'.repeat(1900);
+  const leaks = [];
+  page.on('request', request => {
+    const contents = [request.url(), JSON.stringify(request.headers()), request.postData()].join(' ');
+    if (contents.includes(marker) || contents.includes(reply) || !request.url().startsWith('http://127.0.0.1:4174/')) leaks.push('request');
+  });
+  page.on('console', message => {
+    if (message.text().includes(marker) || message.text().includes(reply)) leaks.push('console');
+  });
+  const plain = { ...first, decisions: [decision('a', 'A', '<img src=x onerror=alert(1)>', 'Test')] };
+  await device(page, [plain, final]);
+  const widths = [320, 375, 575, 576, 767, 768, 991, 992, 1023, 1024, 1199, 1200, 1440];
+  async function matrix(stage) {
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 812 });
+      await layout(page, stage + width);
+      if (stage === 'round') {
+        await expect(page.locator('[data-map]')).toHaveJSProperty('open', width >= 1024);
+      }
+      if (stage === 'round' || stage === 'review') {
+        const bar = page.locator('.dock .action');
+        await expect(bar).toBeInViewport({ ratio: 1 });
+      }
+    }
+  }
+  await draft(page).fill(marker + 'b'.repeat(3000));
+  await matrix('draft');
+  await draft(page).press('Control+Enter');
+  await expect(page.locator('img[src=x]')).toHaveCount(0);
+  const field = page.getByRole('textbox', { name: 'Or answer 1 in your own words' });
+  await expect(field).toHaveAccessibleDescription(/<img src=x.*Test/);
+  await field.fill(reply);
+  await matrix('round');
+  const map = page.locator('[data-map]');
+  await expect(map).toMatchAriaSnapshot('- group:\n  - button "0 of 1 settled" [expanded]\n  - list');
+  await map.locator('summary').press('Space');
+  await expect(map.locator('ul')).toBeHidden();
+  await expect(map.locator("summary")).toHaveAttribute("aria-expanded", "false");
+  await field.press('Control+Enter');
+  await matrix('review');
+  await button(page, 'Yes, confirm this').press('Enter');
+  await matrix('confirmed');
+  expect(await page.evaluate(async () => [
+    localStorage.length, sessionStorage.length, (await indexedDB.databases()).length,
+    (await caches.keys()).length, document.cookie, location.pathname + location.search + location.hash
+  ])).toEqual([0, 0, 0, 0, '', '/']);
+  const other = await context.newPage();
+  await other.goto('/');
+  await expect(draft(other)).toHaveValue('');
+  await page.reload();
+  await expect(draft(page)).toHaveValue('');
+  expect(leaks).toEqual([]);
+});
+
+test('L2-020: busy feedback is immediate and repeated submissions have one owner', async ({ page }) => {
+  await device(page, [first, 'wait', followUp]);
+  await draft(page).fill('A plan');
+  const times = await page.evaluate(() => {
+    const times = [];
+    for (let i = 0; i < 20; i++) {
+      const before = performance.now();
+      document.querySelector('#setup-actions button').click();
+      if (document.querySelector('#status').innerText === 'Reading your draft') times.push(performance.now() - before);
+      document.querySelector('#setup-actions button').click();
+    }
+    return times;
+  });
+  expect(times.filter(t => t < 200).length).toBeGreaterThanOrEqual(19);
+  expect(await page.evaluate(() => [window.starts, window.destroyed])).toEqual([20, 20]);
+  await start(page).click();
+  await button(page, 'Yes, question 1').click();
+  await button(page, 'Yes, question 2').click();
+  await next(page).evaluate(send => { for (let i = 0; i < 10; i++) send.click(); });
+  expect(await page.evaluate(() => window.inputs.length)).toBe(2);
+  await page.evaluate(() => window.release());
+  await expect(page.locator('#answer-3')).toBeVisible();
+  expect(await page.evaluate(() => [window.starts, window.destroyed])).toEqual([22, 22]);
 });

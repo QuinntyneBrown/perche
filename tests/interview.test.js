@@ -29,7 +29,7 @@ test('only the entire ready set appears, even when the plan arrives out of order
 test('yes accepts the exact recommendation, skipped decisions stay open and settled ones stay closed', () => {
   const first = initial();
   const next = applyPlan(respond(first, { audience: ' YES! ' }),
-    proposal({ ...audience, question: 'Choose again?' }, { ...price, question: 'What can they pay?' }));
+    proposal({ ...price, question: 'What can they pay?' }));
   assert.equal(next.decisions.find(d => d.id === 'audience').answer, 'Try audience');
   assert.deepEqual(ids(next), ['goal', 'price']);
   assert.equal(frontier(next)[1].question, 'What can they pay?');
@@ -42,7 +42,7 @@ test('yes accepts the exact recommendation, skipped decisions stay open and sett
 
 test('vague replies invite clarification before unlocking dependent questions', () => {
   const turn = respond(initial(), { audience: 'It depends on the buyer', goal: 'No.' });
-  const next = applyPlan(turn, { ...proposal({ ...audience, question: 'Which buyer first?' }), clarify: ['audience'] });
+  const next = applyPlan(turn, { ...proposal({ ...audience, question: 'Which buyer first?' }, { ...goal, recommendation: 'Measure deposits' }), clarify: ['audience'] });
   assert.deepEqual(ids(next), ['audience', 'goal']);
   assert.equal(frontier(next)[0].question, 'Which buyer first?');
   assert.match(context(next), /depends on the buyer/);
@@ -105,4 +105,15 @@ test('carry numbered questions, answer sources, retired topics and checked pairs
   assert.deepEqual(review.assumptions, assumptions);
   assert.deepEqual(review.decisions.map(d => d.source), ['Recommended', 'Recommended', 'In your words']);
   assert.throws(() => applyPlan(turn, { ...proposal(), summary: 'ok', assumptions: [{ claim: 'x' }] }));
+});
+
+// L2-008, L2-016
+test('a rejected recommendation must change and a model cannot rewrite a settled decision', () => {
+  const turn = respond(initial(), { audience: 'no', goal: 'yes' });
+  assert.throws(() => applyPlan(turn, proposal(audience)));
+  assert.throws(() => applyPlan(turn, proposal({ ...audience, recommendation: 'Ask schools' },
+    { ...goal, recommendation: 'Rewrite' })));
+  assert.throws(() => applyPlan(turn, proposal()));
+  const next = applyPlan(turn, proposal({ ...audience, recommendation: 'Ask schools' }));
+  assert.equal(frontier(next)[0].recommendation, 'Ask schools');
 });

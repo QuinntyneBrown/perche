@@ -10,6 +10,7 @@ Return one JSON update. The app numbers and presents ALL questions with settled 
 - decisions: On the first call include the essential decisions, with at least one root (dependsOn is []). Later include ONLY new or changed open decisions. Omitted decisions persist. Reuse the same id for a follow-up. Never repeat a settled decision, even under a new name.
 - answer is settled. A reply is a proposed answer. Accept it unless ambiguous or incomplete. Put only ambiguous reply ids in clarify and update their questions to address the gap. A note is unresolved. Follow up on notes and unanswered choices, offering a different recommendation when rejected. Leave clarify empty if nothing needs clarification.
 - Adapt the remaining tree to the answers. Use retire only for ids of obsolete, never-asked dependent decisions. Keep dependencies valid and acyclic. Empty lists are [].
+- lead: For a partial round, a clarification or a change of direction, briefly explain what remains open in one sentence. Otherwise use an empty string.
 - assumptions: At review list unchecked claims as {claim, test} pairs with a concrete way to verify each, for example asking prospective readers for preorders to test demand. Otherwise use []. Never reuse retired ids.
 - summary: Use an empty string while any choice remains open. Once all meaningful branches are resolved, return an empty decisions array and a concise, accurate summary of what was agreed, including the key trade-off. The user must explicitly confirm. Do not take action.`;
 
@@ -25,11 +26,12 @@ const item = {
 const schema = {
   type: 'object',
   properties: {
+    lead: string,
     assumptions: { type: 'array', items: {
       type: 'object', properties: { claim: string, test: string }, required: ['claim', 'test']
     } },
     decisions: { type: 'array', items: item }, clarify: ids, retire: ids, summary: string },
-  required: ['decisions', 'clarify', 'retire', 'summary', 'assumptions']
+  required: ['decisions', 'clarify', 'retire', 'summary', 'assumptions', 'lead']
 };
 
 export async function availability(model = globalThis.LanguageModel) {

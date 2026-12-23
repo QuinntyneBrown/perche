@@ -1,10 +1,10 @@
-# 018 — Verify parity, privacy and access
+# 018 — Verify interview behavior, privacy and access
 
-**Status:** Open · **Type:** Slice · **Journey:** n/a · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** n/a · **Effort:** 2 days
 
 ## Goal
 
-Verify parity, privacy and access in the private, single-tab experience described in the [brief](../project-brief.md) and [mocks](../mocks/).
+Verify interview behavior, privacy and access in the private, single-tab experience described in the [brief](../project-brief.md) and [mocks](../mocks/).
 
 ## Dependencies
 
@@ -25,11 +25,19 @@ See the [feature designs](../detailed-designs/README.md#feature-designs) and [pa
 
 ## Definition of done
 
-- [ ] Review L1 and L2 acceptance criteria
-- [ ] Review journey estimates
-- [ ] Use the linked Perche prototype (N/A for logic or verification only)
-- [ ] Check the HTML states in both themes (N/A for logic or verification only)
-- [ ] Reuse mock components and tokens (N/A for logic or verification only)
-- [ ] Check the detailed feature design
-- [ ] Run failing acceptance cases and implement the behavior
-- [ ] Run npm test and reconcile status and journeys
+- [x] Review L1 and L2 acceptance criteria
+- [x] Review journey estimates
+- [x] Use the linked Perche prototype
+- [x] Check the HTML states in both themes
+- [x] Reuse mock components and tokens
+- [x] Check the detailed feature design
+- [x] Run failing acceptance cases and implement the behavior
+- [x] Run npm test and reconcile status and journeys
+
+## Verification scope
+
+[Browser tests](../../tests/app.spec.js) exercise the 13 specified widths with long text, inspect accessible names and expanded state, check network and storage isolation and probe native availability. The timing test measures synchronous visible status updates and excludes model latency.
+
+The native probe reported a required download. Live generation and spoken assistive technology output remain unverified. Journey completion measures deterministic browser outcomes, including accessibility tree and axe checks.
+
+The [updated gallery](019-design-mocks.md) replaced the visual baseline during verification. [020](020-gallery-parity.md) tracks the new rendering and screenshot suite.
