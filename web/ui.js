@@ -32,7 +32,7 @@ const icon = (name) =>
 const button = (action, label, cls = '', name = '', off = false) =>
   `<button type="button" data-action="${action}" class="${cls}"${name ? ` aria-label="${esc(name)}" title="${esc(name)}"` : ''}${off ? ' disabled' : ''}>${label}</button>`;
 const art = (type = 'logo', base = '') =>
-  `<span class="${type === 'logo' ? 'identity' : type}"><img class="light" alt="perche" src="${base}${type}-light.svg"><img class="dark" alt="perche" src="${base}${type}-dark.svg"></span>`;
+  `<span class="${type === 'logo' ? 'identity' : type}"><img class="light" alt="perché" src="${base}${type}-light.svg"><img class="dark" alt="perché" src="${base}${type}-dark.svg"></span>`;
 const theme = button('theme', icon('moon') + icon('sun'), 'tool', 'Use dark theme');
 const privacy = `<p class="privacy">${icon('lock')}On this device only · Reloading clears this tab</p>`;
 const sketch = `<svg class="sketch" viewBox="0 0 290 102" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">

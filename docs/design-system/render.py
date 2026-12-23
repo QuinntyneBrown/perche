@@ -1,4 +1,4 @@
-"""Rebuild the offline Perche reference from its tokens and example inventory."""
+"""Rebuild the offline Perché reference from its tokens and example inventory."""
 
 from pathlib import Path
 from html import escape
@@ -261,7 +261,7 @@ def specimen(k, v=None, s="default", size="md"):
             )
         if k == "top-bar":
             return (
-                '<header class="row"><b>perche</b><nav aria-label="Interview">'
+                '<header class="row"><b>perché</b><nav aria-label="Interview">'
                 + (
                     field("Find", "search")
                     if v == "search"
@@ -600,7 +600,7 @@ def specimen(k, v=None, s="default", size="md"):
             )
         if k == "identity":
             return "".join(
-                f'<img class="brand-{mode}" src="../../assets/{"logo" if v=="signature" else "mark"}-{mode}.svg" alt="perche">'
+                f'<img class="brand-{mode}" src="../../assets/{"logo" if v=="signature" else "mark"}-{mode}.svg" alt="perché">'
                 for mode in themes
             )
         raise ValueError(k)
@@ -825,7 +825,7 @@ def advice(good, bad, good2, bad2):
 
 def page(g, k, sections):
     prefix = "../" if g else ""
-    title = name(k) if g else "Perche design system"
+    title = name(k) if g else "Perché design system"
     summary = (
         lead(g, k)
         if g
@@ -864,7 +864,7 @@ def page(g, k, sections):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · {name(g) or 'Reference'} · Perche</title>
+<title>{title} · {name(g) or 'Reference'} · Perché</title>
 <link rel="stylesheet" href="{prefix}tokens/tokens.css">
 <link rel="stylesheet" href="{prefix}assets/components.css">
 <link rel="stylesheet" href="{prefix}assets/ds.css">
@@ -873,7 +873,7 @@ def page(g, k, sections):
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="ds-shell">
-<nav class="ds-nav" aria-label="Design system"><div class="ds-nav__brand"><a href="{prefix}index.html">perche</a><button class="ds-theme-toggle">Theme</button></div>
+<nav class="ds-nav" aria-label="Design system"><div class="ds-nav__brand"><a href="{prefix}index.html">perché</a><button class="ds-theme-toggle">Theme</button></div>
 {nav}</nav>
 <main class="ds-main" id="main">
 <header class="ds-header"><p class="ds-kicker">{name(g) or 'Interface reference'}</p><h1>{title}</h1><p class="ds-lead">{summary}</p>
@@ -922,7 +922,7 @@ def aria(k):
         "recommendation": "Button. Enter or Space fills the editable answer. Keep the question label.",
         "action-dock": "Footer landmark. Keep Stop in the tab order and return to the interrupted field.",
         "review-summary": "Article with heading. Focus the changed decision after correction. Announce copy via status.",
-        "identity": "Image. Use perche as the accessible name once per signature.",
+        "identity": "Image. Use perché as the accessible name once per signature.",
     }
     if k in special:
         return special[k]
@@ -1188,7 +1188,7 @@ def category(t):
 def gallery(k, keys):
     if k == "color":
         ramps = (
-            '<h3>Perche · light to forest</h3><div class="ds-ramp">'
+            '<h3>Perché · light to forest</h3><div class="ds-ramp">'
             + "".join(
                 f'<span title="--{t}" style="--swatch:var(--{t})"></span>'
                 for t in ["cream", "wash", "quiet", "leaf", "flag", "sample"]
@@ -1349,7 +1349,7 @@ index = {
     )
     + "</div>"
 }
-readme = "# Perche design system\n\nExtracted on 22 December 2026 from [the gallery](../mocks/README.md). Open [the offline reference](index.html) in a browser. Run `python3 docs/design-system/render.py` from the repository to refresh the HTML. The catalog uses the checked-in skill references.\n"
+readme = "# Perché design system\n\nExtracted on 22 December 2026 from [the gallery](../mocks/README.md). Open [the offline reference](index.html) in a browser. Run `python3 docs/design-system/render.py` from the repository to refresh the HTML. The catalog uses the checked-in skill references.\n"
 for g, items in groups.items():
     index[g] = (
         '<div class="ds-cards">'

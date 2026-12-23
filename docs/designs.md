@@ -1,4 +1,4 @@
-# perche designs
+# perché designs
 
 [Play the interview](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=fBerpamiJ59wYGfK8bfc3h) · [Desktop canvas](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=7xNwZeG3PducVyKJeZe8MU) · [Phone walkthrough](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=uBM51JckAURwCARCnmrm1V) · [Design manual](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=e1NFqakT8UtWUsvMMQiXDD) · [Project](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G)
 
@@ -26,11 +26,11 @@ Open the [offline HTML gallery](mocks/index.html) from disk to inspect all 64 st
 
 | Placement | Use on light | Use on dark | Minimum width |
 | --- | --- | --- | --- |
-| Full signature for the app header | [![perche](assets/logo-light.svg)](assets/logo-light.svg) | [Reversed signature](assets/logo-dark.svg) | 104 px |
+| Full signature for the app header | [![perché](assets/logo-light.svg)](assets/logo-light.svg) | [Reversed signature](assets/logo-dark.svg) | 104 px |
 | Symbol for compact spaces | [Eight strokes](assets/mark-light.svg) | [Reversed symbol](assets/mark-dark.svg) | 16 px |
 | Name for text-led layouts | [Wordmark](assets/wordmark-light.svg) | [Reversed name](assets/wordmark-dark.svg) | 72 px |
 
-The eight strokes lean seven degrees to the left. Keep half a symbol of space around each signature. The lowercase letters are outlined from [Newsreader](../web/fonts/newsreader-LICENSE.txt) at weight 600 with adjusted spacing. Each file stands alone. Use the accessible name “perche” once per signature.
+The eight strokes lean seven degrees to the left. Keep half a symbol of space around each signature. The lowercase letters are outlined from [Newsreader](../web/fonts/newsreader-LICENSE.txt) at weight 600 with adjusted spacing. Each file stands alone. Use the accessible name “perché” once per signature.
 
 Apply `.pc` to the surface and `data-mode="dark"` to that same element for the alternate palette. The manual’s moon switches themes. Use Newsreader for decisions and questions, [DM Sans](../web/fonts/dm-sans-LICENSE.txt) for actions and explanations. The [bundled fonts](../web/style.css) work locally. Green marks decisions, yellow highlights an idea, blue marks focus and rust accompanies an error message. The sheet shows spacing, control sizes, field validation, buttons and motion.
 
