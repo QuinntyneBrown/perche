@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { begin } from '../web/interview.js';
+import { applyPlan, begin, respond } from '../web/interview.js';
 import { availability, interview } from '../web/model.js';
 
 const valid = JSON.stringify({
@@ -86,4 +86,76 @@ test('abort and device errors propagate without hidden retries', async () => {
   assert.equal(destroyed, true);
   await assert.rejects(interview(begin('trial'), { signal: AbortSignal.abort() }, model), /abort/i);
   assert.equal(prompts, 1);
+});
+
+test('a full-tree echo cannot answer pending questions or overwrite an accepted recommendation', async () => {
+  const initial = JSON.parse(valid);
+  const [risk] = initial.decisions;
+  const cost = { ...risk, id: 'cost', title: 'Cost', question: 'What budget?', dependsOn: ['risk'] };
+  initial.decisions.push(cost);
+  const turn = respond(applyPlan(begin('tool lending'), initial), { risk: 'yes' });
+  const prompts = [];
+  const model = { async create({ initialPrompts }) {
+    assert.match(initialPrompts[0].content, /Settled IDs: \["risk"\]/);
+    return {
+      async prompt(input, { responseConstraint }) {
+        prompts.push(input);
+        assert.equal(responseConstraint.properties.decisions.items.additionalProperties, false);
+        if (prompts.length === 2) assert.equal(responseConstraint.properties.decisions.maxItems, 0);
+        if (prompts.length === 1) return JSON.stringify({
+          ...initial, decisions: [{ ...risk, answer: risk.recommendation }, { ...cost, answer: 'Invented' }]
+        });
+        return JSON.stringify({ ...initial, decisions: [] });
+      },
+      destroy() {}
+    };
+  } };
+  const state = await interview(turn, {}, model);
+  assert.match(prompts[1], /Never include answer fields/);
+  assert.equal(state.decisions[0].answer, risk.recommendation);
+  assert.equal(state.decisions[1].answer, undefined);
+  assert.equal(state.decisions[1].number, 2);
+});
+
+test('repair excludes every answered ID but still allows clarification of a custom reply', async () => {
+  const initial = JSON.parse(valid);
+  const [risk] = initial.decisions;
+  const cost = { ...risk, id: 'cost', title: 'Cost', question: 'What budget?' };
+  initial.decisions.push(cost);
+  const turn = respond(applyPlan(begin('tool lending'), initial), { risk: 'yes', cost: 'A little' });
+  let attempts = 0;
+  const model = { async create() {
+    return {
+      async prompt(input, { responseConstraint }) {
+        if (++attempts === 1) return JSON.stringify(initial);
+        assert.match(input, /Exclude ALL these IDs from decisions: \["risk","cost"\]/);
+        assert.equal(responseConstraint.properties.decisions.maxItems, undefined);
+        return JSON.stringify({ ...initial, decisions: [{ ...cost, question: 'How many dollars?' }], clarify: ['cost'] });
+      },
+      destroy() {}
+    };
+  } };
+  const state = await interview(turn, {}, model);
+  assert.equal(state.decisions[1].note, 'A little');
+  assert.equal(state.decisions[1].question, 'How many dollars?');
+});
+
+test('a repair after the last acceptance requires a nonempty review summary', async () => {
+  const plan = JSON.parse(valid);
+  const turn = respond(applyPlan(begin('tool lending'), plan), { risk: 'yes' });
+  let attempts = 0;
+  const model = { async create() {
+    return {
+      async prompt(input, { responseConstraint }) {
+        if (++attempts === 1) return valid;
+        assert.match(input, /All decisions are settled/);
+        assert.equal(responseConstraint.properties.summary.minLength, 1);
+        return JSON.stringify({ ...plan, decisions: [], summary: 'Run a trial.' });
+      },
+      destroy() {}
+    };
+  } };
+  const state = await interview(turn, {}, model);
+  assert.equal(state.summary, 'Run a trial.');
+  assert.equal(state.confirmed, false);
 });

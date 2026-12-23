@@ -1,6 +1,8 @@
 // The model proposes changes. The page owns the decision graph and accepted answers.
-function requireValid(condition) {
-  if (!condition) throw new Error('Invalid interview update');
+export class InvalidUpdate extends Error {}
+
+function requireValid(condition, message = 'Invalid interview update') {
+  if (!condition) throw new InvalidUpdate(message);
 }
 
 function text(value, limit = 2000) {
@@ -92,7 +94,7 @@ function validateGraph(graph) {
   const path = new Set();
   function visit(id) {
     if (seen.has(id)) return;
-    requireValid(graph.has(id) && !path.has(id));
+    requireValid(graph.has(id) && !path.has(id), 'Use existing prerequisite IDs and remove dependency cycles.');
     path.add(id);
     graph.get(id).dependsOn.forEach(visit);
     path.delete(id);
@@ -110,7 +112,8 @@ export function applyPlan(turn, plan) {
   requireValid(Array.isArray(plan.decisions) && typeof plan.summary === 'string' && !turn.confirmed);
   const clarify = keys(plan.clarify);
   const retire = keys(plan.retire);
-  requireValid(clarify.every(id => turn.decisions.some(d => d.id === id && d.reply)));
+  requireValid(clarify.every(id => turn.decisions.some(d => d.id === id && d.reply)),
+    'Only include IDs with a pending reply in clarify.');
   // Only an author's correction can make a previously settled branch obsolete.
   // Its descendants must be asked again against valid, updated prerequisites.
   const related = turn.correction ? dependents(turn, turn.correction) : [];
@@ -145,10 +148,11 @@ export function applyPlan(turn, plan) {
   const proposed = new Set();
   for (const draft of plan.decisions) {
     const id = identifier(draft.id);
-    requireValid(!proposed.has(id) && !retired.some(d => d.id === id) && !Object.hasOwn(draft, 'answer'));
+    requireValid(!proposed.has(id) && !retired.some(d => d.id === id), 'Use unique IDs and omit retired decisions.');
+    requireValid(!Object.hasOwn(draft, 'answer'), 'Never include answer fields. Return only new or changed open questions.');
     proposed.add(id);
     const old = graph.get(id);
-    requireValid(!old?.answer);
+    requireValid(!old?.answer, `Omit settled ID "${id}" from decisions. If nothing changed, return decisions: [].`);
     const item = {
       ...old, id, challenge: draft.challenge === undefined ? '' : text(draft.challenge),
       title: text(draft.title, 150), question: text(draft.question),
@@ -158,13 +162,14 @@ export function applyPlan(turn, plan) {
     const duplicate = [...graph.values()].find(d => d.id !== id &&
       (same(d.title, item.title) || same(d.question, item.question)));
     if (duplicate?.answer && !old) continue;
-    requireValid(!duplicate);
+    requireValid(!duplicate, 'Use distinct titles and questions. Reuse the original ID for a follow-up.');
     graph.set(id, item);
   }
   for (const prior of turn.decisions) {
     if (prior.rejected && !prior.answer) {
       const updated = graph.get(prior.id);
-      requireValid(updated && !same(prior.recommendation, updated.recommendation));
+      requireValid(updated && !same(prior.recommendation, updated.recommendation),
+        `Offer a different recommendation for rejected ID "${prior.id}".`);
       delete updated.rejected;
     }
     if (clarify.includes(prior.id)) requireValid(proposed.has(prior.id));
@@ -185,6 +190,7 @@ export function applyPlan(turn, plan) {
     state.round++;
   } else {
     requireValid(state.decisions.length && state.decisions.every(d => d.answer));
+    requireValid(plan.summary.trim(), 'All choices are settled. Return decisions: [] and a nonempty summary.');
     state.summary = text(plan.summary, 4000);
     const assumptions = plan.assumptions === undefined ? [] : plan.assumptions;
     requireValid(Array.isArray(assumptions));
@@ -194,5 +200,8 @@ export function applyPlan(turn, plan) {
 }
 
 export function context(turn) {
-  return JSON.stringify({ idea: turn.idea, correction: turn.correction, decisions: turn.decisions, retired: turn.retired.map(d => d.id) });
+  // Keep page metadata and the full proposal shape out of the model's examples.
+  const decisions = turn.decisions.map(({ id, title, dependsOn, question, recommendation, answer, reply, note, rejected, asked }) =>
+    answer ? { id, title, question, dependsOn, answer } : { id, title, dependsOn, question, recommendation, reply, note, rejected, asked });
+  return JSON.stringify({ idea: turn.idea, correction: turn.correction, decisions, retired: turn.retired.map(d => d.id) });
 }
