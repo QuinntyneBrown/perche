@@ -7,6 +7,7 @@
 - [005 — Link the perche prototype](005-magic-patterns.md)
 - [006 — Mock the local interview](006-html-mocks.md)
 - [007 — Align interview requirements with the prototype](007-align-specs.md)
+- [008 — Design the identity and interview](008-design-interfaces.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 
