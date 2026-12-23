@@ -1,6 +1,6 @@
 # 008 — Design the identity and interview
 
-**Status:** Open · **Type:** Slice · **Journey:** n/a · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** n/a · **Effort:** 2 days
 
 ## Goal
 
@@ -13,6 +13,6 @@ Give perche a recognizable identity and make the [brief](../project-brief.md) re
 ## Definition of done
 
 - [x] Supply scalable light and dark artwork, a visual system and reusable tokens.
-- [ ] Make every screen, dialog and recovery path inspectable in the linked project.
-- [ ] Audit the journeys, responsive layouts, focus and status feedback against the brief.
-- [ ] Verify the links and run the repository checks.
+- [x] Make every screen, dialog and recovery path inspectable in the linked project.
+- [x] Audit the journeys, responsive layouts, focus and status feedback against the brief.
+- [x] Verify the links and run the repository checks.
