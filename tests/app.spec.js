@@ -1,3 +1,6 @@
+// Acceptance Test
+// Traces to: L2-001 through L2-025
+// Description: Exercise the private interview on desktop and phone.
 import { expect, test } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 
@@ -26,7 +29,7 @@ async function device(page, outputs, status = 'available') {
         if (status.startsWith('download')) {
           monitor({ addEventListener(_, notify) { notify({ loaded: 0.36 }); } });
           await new Promise((resolve, reject) => {
-            window.finishDownload = resolve;
+            window.finishDownload = () => { status = 'available'; resolve(); };
             signal.addEventListener('abort', () => reject(signal.reason));
           });
         }
@@ -48,8 +51,8 @@ async function device(page, outputs, status = 'available') {
 }
 
 const button = (page, name) => page.getByRole('button', { name, exact: true });
-const draft = page => page.getByRole('textbox', { name: 'Your idea' });
-const start = page => button(page, 'Start interview');
+const draft = page => page.getByRole('textbox', { name: 'Your draft' });
+const start = page => button(page, 'Start the interview');
 const next = page => button(page, 'Continue');
 async function layout(page, name) {
   await page.evaluate(() => document.fonts.ready);
@@ -103,7 +106,7 @@ test('keyboard interview waits, adapts, reviews and confirms without requests', 
 
 test('partial answers, revision and reset preserve the correct decisions', async ({ page }) => {
   await device(page, [first, { ...followUp, decisions: [] }, followUp, final, followUp]);
-  await button(page, 'Change careers').click();
+  await button(page, 'Decision Taking a smaller salary to lead a team').click();
   await expect(draft(page)).toBeFocused();
   await start(page).click();
   await next(page).click();
@@ -125,32 +128,37 @@ test('partial answers, revision and reset preserve the correct decisions', async
   await page.keyboard.press('Escape');
   await expect(page.getByText('First price')).toBeVisible();
   await button(page, 'Start over').click();
-  await button(page, 'Discard interview').click();
-  await expect(draft(page)).toHaveValue('');
+  await button(page, 'Clear answers').click();
+  await expect(draft(page)).toHaveValue(/smaller company/);
 });
 
 test('setup is opt-in, progress is visible and cancellation preserves the draft', async ({ page }) => {
   await device(page, [first], 'downloadable');
   await draft(page).fill('My plan');
-  await button(page, 'Set up AI').click();
+  await button(page, 'On-device AI').click();
   expect(await page.evaluate(() => window.starts)).toBe(0);
-  await button(page, 'Download and start').click();
+  await button(page.getByRole('dialog'), 'Download the model').click();
   await expect(page.getByText(/36%/)).toBeVisible();
-  await button(page, 'Cancel').click();
+  await button(page, 'Stop download').click();
   await expect(draft(page)).toHaveValue('My plan');
-  await button(page, 'Set up AI').click();
-  await button(page, 'Download and start').click();
+  await button(page, 'On-device AI').click();
+  await button(page.getByRole('dialog'), 'Download the model').click();
+  await draft(page).fill('Edited during setup');
   await page.evaluate(() => window.finishDownload());
+  await expect(start(page)).toBeVisible();
+  expect(await page.evaluate(() => window.inputs)).toEqual([]);
+  await start(page).click();
+  expect(await page.evaluate(() => JSON.parse(window.inputs[0]).idea)).toBe('Edited during setup');
   await expect(page.getByText('Round 1')).toBeVisible();
 });
 
 test('missing model gives clear guidance and preserves the draft at 320px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 650 });
   await device(page, [], 'missing');
-  await expect(page.getByText('AI unavailable')).toBeVisible();
+  await expect(page.getByText('This browser can’t run the interview')).toBeVisible();
   await draft(page).fill('A'.repeat(1000));
   await layout(page, 'narrow');
-  await button(page, 'Check support').click();
+  await button(page, 'Device requirements').click();
   await expect(page.getByRole('dialog')).toContainText('desktop Chrome');
   await layout(page, 'support');
   await accessible(page);
@@ -165,7 +173,7 @@ test('setup and generation errors retain text, safely render replies and allow r
   await start(page).click();
   await expect(page.getByRole('alert')).toContainText('start');
   await expect(draft(page)).toHaveValue(text);
-  await start(page).click();
+  await button(page, 'Try again').click();
   await expect(page.locator('img[src=x]')).toHaveCount(0);
   const fields = page.getByRole('textbox');
   await fields.first().fill('Shops');
@@ -186,7 +194,7 @@ test('help and dark mode work by keyboard', async ({ page }) => {
   await layout(page, 'dark');
   await accessible(page);
   await button(page, 'How it works').press('Enter');
-  await expect(page.getByRole('dialog')).toContainText('device');
+  await expect(page.getByRole('dialog')).toContainText('English');
   await page.keyboard.press('Escape');
   await expect(button(page, 'How it works')).toBeFocused();
 });
@@ -194,10 +202,59 @@ test('help and dark mode work by keyboard', async ({ page }) => {
 test('the real browser reports a capability state without starting a download', async ({ page }) => {
   await page.goto('/');
   const status = page.locator('#status');
-  await expect(status).not.toHaveText('Checking AI…');
+  await expect(status).not.toHaveText('Checking this browser');
   const native = await page.evaluate(() => typeof globalThis.LanguageModel?.availability === 'function');
-  if (!native) await expect(status).toHaveText('AI unavailable');
-  else await expect(status).toHaveText(/AI ready|Setup needed|Downloading AI|AI unavailable|AI check failed/);
+  if (!native) await expect(status).toHaveText('This browser can’t run the interview');
+  else await expect(status).toHaveText(/Ready when you are|Set up the model|Downloading the model|can’t run|Couldn’t check/);
   console.log('Native Prompt API exposed:', native, 'Status:', await status.innerText());
   await layout(page, 'native');
+});
+
+test('L2-001, L2-022: validate and restore original text exactly', async ({ page }) => {
+  await device(page, []);
+  await start(page).click();
+  await expect(draft(page)).toBeFocused();
+  await expect(draft(page)).toHaveAttribute('aria-invalid', 'true');
+  const text = '  My draft\nLine two ';
+  await draft(page).fill(text);
+  await button(page, 'Plan Moving a team to six-week cycles').click();
+  await button(page, 'Replace draft').click();
+  await expect(draft(page)).toHaveValue(/six-week/);
+  await button(page, 'Put my draft back').click();
+  await expect(draft(page)).toHaveValue(text);
+});
+
+test('L2-002–004, L2-012: type through probe, copy, recheck and recover a download', async ({ page }) => {
+  await page.addInitScript(() => {
+    let checks = 0, attempts = 0;
+    Object.defineProperty(navigator, 'clipboard', { value: { async writeText(value) {
+      if (window.copied) throw Error();
+      window.copied = value;
+    } } });
+    Object.defineProperty(window, 'LanguageModel', { value: {
+      availability: () => ++checks === 1 ? new Promise(resolve => { window.checked = resolve; }) : 'downloadable',
+      async create({ monitor }) {
+        monitor({ addEventListener(_, notify) { notify({ loaded: .64 }); } });
+        if (!attempts++) throw Error();
+        return { destroy() {} };
+      }
+    } });
+  });
+  await page.goto('/');
+  await expect(button(page, 'Copy draft')).toHaveCount(0);
+  const proposal = '  test\nsecond line ';
+  await draft(page).fill(proposal);
+  await page.evaluate(() => window.checked('unknown'));
+  await button(page, 'Copy draft').click();
+  expect(await page.evaluate(() => window.copied)).toBe(proposal);
+  await button(page, 'Copy draft').click();
+  await button(page, 'Select draft').click();
+  expect(await draft(page).evaluate(el => el.selectionEnd - el.selectionStart)).toBe(proposal.length);
+  await button(page, 'Check again').click();
+  await button(page, 'Download the model').click();
+  await expect(page.getByText(/64%/)).toBeVisible();
+  await draft(page).fill('edited');
+  await button(page, 'Try the download again').click();
+  await expect(start(page)).toBeVisible();
+  await expect(draft(page)).toHaveValue('edited');
 });

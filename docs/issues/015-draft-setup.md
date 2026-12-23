@@ -1,6 +1,6 @@
 # 015 — Prepare and recover a local draft
 
-**Status:** Open · **Type:** Slice · **Journey:** n/a · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** n/a · **Effort:** 3 days
 
 ## Goal
 
@@ -24,11 +24,11 @@ See the [feature designs](../detailed-designs/README.md#feature-designs) and [pa
 
 ## Definition of done
 
-- [ ] Review L1 and L2 acceptance criteria
-- [ ] Review journey estimates
-- [ ] Use the linked Perche prototype
-- [ ] Check the HTML states in both themes
-- [ ] Reuse mock components and tokens
-- [ ] Check the detailed feature design
-- [ ] Run failing acceptance cases and implement the behavior
-- [ ] Run npm test and reconcile status and journeys
+- [x] Review L1 and L2 acceptance criteria
+- [x] Review journey estimates
+- [x] Use the linked Perche prototype
+- [x] Check the HTML states in both themes
+- [x] Reuse mock components and tokens
+- [x] Check the detailed feature design
+- [x] Run failing acceptance cases and implement the behavior
+- [x] Run npm test and reconcile status and journeys

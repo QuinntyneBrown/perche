@@ -11,15 +11,15 @@
 | Correct a decision | Edit a reviewed answer, resolve new questions or choose whether to revisit dependent answers. | 1.5 | 50% |
 | Confirm and keep the result | Confirm and copy the draft, decisions and unchecked assumptions, selecting the text manually if copying fails. | 1 | 65% |
 | Recover a failed interview | Retry a failed round or review update without losing decisions or unsent edits. | 1 | 70% |
-| Draft an idea | Write and revise a proposal while the browser checks support. | 0.5 | 75% |
-| Check device support | Find out what the browser needs and recheck after changes. | 0.5 | 75% |
-| Set up local AI | Approve the download, edit the draft during setup and start the interview when ready. | 1.5 | 45% |
-| Retry setup | Edit the retained draft and retry after a setup failure. | 0.5 | 75% |
-| Continue on another device | Copy the draft in any setup state or select it manually if copying fails. | 1 | 50% |
+| Draft an idea | Write and revise a proposal while the browser checks support. | 0 | 100% |
+| Check device support | Find out what the browser needs and recheck after changes. | 0 | 100% |
+| Set up local AI | Approve the download, edit the draft during setup and start the interview when ready. | 0 | 100% |
+| Retry setup | Edit the retained draft and retry after a setup failure. | 0 | 100% |
+| Continue on another device | Copy the draft in any setup state or select it manually if copying fails. | 0 | 100% |
 | Stop a pending turn | Cancel download or generation and resume editing without stale results. | 1 | 50% |
 | Interview by keyboard | Navigate setup, questions, corrections and confirmation without a pointer. | 1 | 60% |
 | Interview with a screen reader | Identify each answer field and hear progress, errors and transitions. | 1.5 | 25% |
 | Interview on a small screen | Open the decision map, answer questions and review by touch without scrolling sideways. | 1.5 | 50% |
 | Start fresh | Clear answers while keeping the proposal or start a blank draft after confirmation. | 1 | 50% |
 | Correct a confirmed result | Withdraw confirmation, revise the preserved answers and explicitly confirm again. | 1 | 0% |
-| Try an example | Explore an editable example and restore the original draft without losing any text. | 1 | 40% |
+| Try an example | Explore an editable example and restore the original draft without losing any text. | 0 | 100% |

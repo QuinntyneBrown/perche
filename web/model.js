@@ -74,3 +74,16 @@ export async function interview(turn, { signal, progress, generating }, model = 
     session.destroy();
   }
 }
+
+// Installation has no interview data and never submits a prompt.
+export async function install(signal, progress, model = globalThis.LanguageModel) {
+  const session = await model.create({
+    ...options, signal,
+    monitor(monitor) {
+      monitor.addEventListener('downloadprogress', event => {
+        if (!signal.aborted) progress(Math.round(event.loaded * 100));
+      });
+    }
+  });
+  session.destroy();
+}
