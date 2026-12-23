@@ -9,17 +9,18 @@ function text(value, limit = 2000) {
 }
 
 export function begin(idea) {
-  return { idea: text(idea, 4000), decisions: [], round: 0, summary: '', confirmed: false };
+  return { idea: text(idea, 4000), decisions: [], retired: [], assumptions: [], round: 0, summary: '', confirmed: false };
 }
 
 export function frontier(state) {
   const settled = new Set(state.decisions.filter(d => d.answer).map(d => d.id));
-  return state.decisions.filter(d => !d.answer && d.dependsOn.every(id => settled.has(id)));
+  return state.decisions.filter(d => !d.answer && d.dependsOn.every(id => settled.has(id)))
+    .sort((a, b) => (a.number ?? Infinity) - (b.number ?? Infinity));
 }
 
 function reply(item, input) {
   const value = text(input);
-  if (/^yes[.!]*$/i.test(value)) return { ...item, answer: item.recommendation };
+  if (/^yes[.!]*$/i.test(value)) return { ...item, answer: item.recommendation, source: 'Recommended' };
   if (/^(no|maybe|unsure|not sure|i don['’]?t know|skip|pass|idk)[.!?]*$/i.test(value)) {
     return { ...item, note: value };
   }
@@ -38,22 +39,35 @@ export function respond(state, answers) {
   return { ...state, decisions };
 }
 
-export function revise(state, id, input) {
-  requireValid(state.summary && !state.confirmed && state.decisions.some(d => d.id === id));
+export function dependents(state, id) {
   const affected = new Set([id]);
-  // A change to a prerequisite invalidates previous answers along that branch.
   for (let size = 0; size !== affected.size;) {
     size = affected.size;
     for (const d of state.decisions) {
       if (d.dependsOn.some(key => affected.has(key))) affected.add(d.id);
     }
   }
+  return state.decisions.filter(d => d.id !== id && affected.has(d.id) && d.answer);
+}
+
+export function reopen(state, id, includeSelf = true) {
+  requireValid(!state.confirmed && state.decisions.some(d => d.id === id && d.answer));
+  const affected = dependents(state, id);
   const decisions = state.decisions.map(d => {
-    if (!affected.has(d.id)) return d;
-    const { answer, note, ...open } = d;
-    return d.id === id ? reply(open, input) : open;
+    if (!(includeSelf && d.id === id) && !affected.includes(d)) return d;
+    const { answer, source, note, ...open } = d;
+    return { ...open, returning: true };
   });
-  return { ...state, decisions, summary: '' };
+  return { ...state, decisions, summary: '', assumptions: [] };
+}
+
+export function revise(state, id, input, keep = false) {
+  requireValid(state.summary && !state.confirmed && state.decisions.some(d => d.id === id));
+  requireValid(!reply({}, input).note);
+  const base = keep ? state : reopen(state, id, false);
+  const decisions = base.decisions.map(d => d.id === id
+    ? { ...d, answer: text(input), source: 'In your words' } : d);
+  return { ...base, decisions, summary: '' };
 }
 
 export function confirm(state) {
@@ -97,12 +111,16 @@ export function applyPlan(turn, plan) {
   requireValid(clarify.every(id => turn.decisions.some(d => d.id === id && d.reply)));
   requireValid(retire.every(id => turn.decisions.some(d => d.id === id && !d.asked && !d.answer)));
 
+  const retired = [...turn.retired, ...turn.decisions.filter(d => retire.includes(d.id))];
   const graph = new Map();
   for (const { reply, ...item } of turn.decisions) {
     if (retire.includes(item.id)) continue;
     if (reply) {
       if (clarify.includes(item.id)) item.note = reply;
-      else item.answer = reply;
+      else {
+        item.answer = reply;
+        item.source = 'In your words';
+      }
     }
     if (item.answer) delete item.note;
     graph.set(item.id, item);
@@ -111,12 +129,13 @@ export function applyPlan(turn, plan) {
   const proposed = new Set();
   for (const draft of plan.decisions) {
     const id = identifier(draft.id);
-    requireValid(!proposed.has(id) && !retire.includes(id));
+    requireValid(!proposed.has(id) && !retired.some(d => d.id === id) && !Object.hasOwn(draft, 'answer'));
     proposed.add(id);
     const old = graph.get(id);
     if (old?.answer) continue;
     const item = {
-      ...old, id, title: text(draft.title, 150), question: text(draft.question),
+      ...old, id, challenge: draft.challenge === undefined ? '' : text(draft.challenge),
+      title: text(draft.title, 150), question: text(draft.question),
       recommendation: text(draft.recommendation), dependsOn: keys(draft.dependsOn)
     };
     // A reworded follow-up may keep its ID, but aliases must not reopen settled work.
@@ -128,18 +147,26 @@ export function applyPlan(turn, plan) {
   }
   validateGraph(graph);
 
-  const state = { ...turn, decisions: [...graph.values()], summary: '' };
+  const state = { ...turn, retired, assumptions: [], decisions: [...graph.values()], summary: '' };
   const ready = frontier(state);
   if (ready.length) {
-    for (const d of ready) d.asked = true;
+    let number = Math.max(0, ...state.decisions.map(d => d.number || 0));
+    for (const d of ready) {
+      d.returning = Boolean(d.asked);
+      d.number ??= ++number;
+      d.asked = true;
+    }
     state.round++;
   } else {
     requireValid(state.decisions.length && state.decisions.every(d => d.answer));
     state.summary = text(plan.summary, 4000);
+    const assumptions = plan.assumptions === undefined ? [] : plan.assumptions;
+    requireValid(Array.isArray(assumptions));
+    state.assumptions = assumptions.map(a => ({ claim: text(a.claim), test: text(a.test) }));
   }
   return state;
 }
 
 export function context(turn) {
-  return JSON.stringify({ idea: turn.idea, decisions: turn.decisions });
+  return JSON.stringify({ idea: turn.idea, decisions: turn.decisions, retired: turn.retired.map(d => d.id) });
 }

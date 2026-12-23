@@ -12,6 +12,12 @@
 - [010 — Maintain the journey table](010-maintain-journeys.md)
 - [011 — Refresh journey estimates](011-refresh-journeys.md)
 - [012 — Cross-check journey sources](012-journey-sources.md)
+- [013 — Complete the local interview](013-finish-interview.md)
+- [014 — Track challenge evidence and decision history](014-decision-state.md)
+- [015 — Prepare and recover a local draft](015-draft-setup.md)
+- [016 — Answer and inspect decisions](016-answer-round.md)
+- [017 — Correct, confirm and copy the review](017-review.md)
+- [018 — Verify parity, privacy and access](018-verify.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 

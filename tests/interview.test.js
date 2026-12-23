@@ -1,3 +1,6 @@
+// Acceptance Test
+// Traces to: L2-005 through L2-011, L2-016, L2-023
+// Description: Validate decision transactions before committing them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { begin, frontier, respond, revise, applyPlan, confirm, context } from '../web/interview.js';
@@ -8,7 +11,7 @@ function decision(id, dependsOn = []) {
 const audience = decision('audience');
 const goal = decision('goal');
 const price = decision('price', ['audience']);
-const testPlan = decision('experiment', ['price', 'goal']);
+const testPlan = decision('experiment', ['goal', 'price']);
 const proposal = (...decisions) => ({ decisions, clarify: [], retire: [], summary: '' });
 const initial = () => applyPlan(begin('  My idea  '), proposal(testPlan, audience, price, goal));
 const ids = state => frontier(state).map(item => item.id);
@@ -28,8 +31,8 @@ test('yes accepts the exact recommendation, skipped decisions stay open and sett
   const next = applyPlan(respond(first, { audience: ' YES! ' }),
     proposal({ ...audience, question: 'Choose again?' }, { ...price, question: 'What can they pay?' }));
   assert.equal(next.decisions.find(d => d.id === 'audience').answer, 'Try audience');
-  assert.deepEqual(ids(next), ['price', 'goal']);
-  assert.equal(frontier(next)[0].question, 'What can they pay?');
+  assert.deepEqual(ids(next), ['goal', 'price']);
+  assert.equal(frontier(next)[1].question, 'What can they pay?');
   assert.equal(next.round, 2);
   assert.deepEqual(ids(first), ['audience', 'goal']);
   const third = applyPlan(respond(next, { price: '$15', goal: 'yes' }), proposal());
@@ -84,6 +87,22 @@ test('reject empty, malformed, duplicate or unresolvable graphs without mutating
   const turn = respond(state, { audience: 'yes' });
   const next = applyPlan(turn, { ...proposal({ ...audience, id: 'alias' }), summary: 'Too soon' });
   assert.equal(next.summary, '');
-  assert.deepEqual(ids(next), ['price', 'goal']);
+  assert.deepEqual(ids(next), ['goal', 'price']);
   assert.deepEqual(ids(state), ['audience', 'goal']);
+});
+
+// L2-005–010, L2-023. Preserve the evidence and order even for out-of-order plans.
+test('carry numbered questions, answer sources, retired topics and checked pairs through review', () => {
+  const start = initial();
+  assert.deepEqual(frontier(start).map(d => d.number), [1, 2]);
+  const next = applyPlan(respond(start, { audience: 'yes' }),
+    { ...proposal(), retire: ['experiment'] });
+  assert.deepEqual(frontier(next).map(d => d.number), [2, 3]);
+  assert.equal(next.retired[0].title, 'experiment');
+  const assumptions = [{ claim: 'Readers will pay', test: 'Ask for five preorders' }];
+  const turn = respond(next, { goal: 'Demand', price: 'yes' });
+  const review = applyPlan(turn, { ...proposal(), assumptions, summary: 'Test demand.' });
+  assert.deepEqual(review.assumptions, assumptions);
+  assert.deepEqual(review.decisions.map(d => d.source), ['Recommended', 'Recommended', 'In your words']);
+  assert.throws(() => applyPlan(turn, { ...proposal(), summary: 'ok', assumptions: [{ claim: 'x' }] }));
 });
