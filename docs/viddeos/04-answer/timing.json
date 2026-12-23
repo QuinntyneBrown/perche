@@ -1,0 +1,22 @@
+{
+  "name": "04-answer",
+  "journey": "Choose an answer",
+  "headline": "Yes, or / your way.",
+  "payoff": "Your words count.",
+  "lines": [
+    "A good suggestion can still be a few streets off.",
+    "Write your own version. Start with the coffee shops on King Street.",
+    "Try Yes. The recommended answer takes its place. Now choose Change.",
+    "There's your original line. Keep it, and send the answer in your own words.",
+    "You're the one making the call."
+  ],
+  "starts": [
+    0.0,
+    4.6,
+    11.2,
+    17.8,
+    24.4
+  ],
+  "duration": 29.0,
+  "musicOffset": 21
+}

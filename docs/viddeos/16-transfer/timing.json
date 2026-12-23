@@ -1,0 +1,22 @@
+{
+  "name": "16-transfer",
+  "journey": "Continue on another device",
+  "headline": "Take it / along.",
+  "payoff": "A portable draft.",
+  "lines": [
+    "Your idea is ready. This computer isn't.",
+    "Write the proposal anyway. You can copy the draft before the model is set up.",
+    "Choose Copy draft. The button tells you when the text has been copied.",
+    "If copying is blocked, the draft is selected. Copy it manually and paste it on your other device.",
+    "You choose how the idea travels."
+  ],
+  "starts": [
+    0.0,
+    4.6,
+    11.2,
+    17.8,
+    24.92
+  ],
+  "duration": 29.52,
+  "musicOffset": 49
+}

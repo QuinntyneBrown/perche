@@ -1,0 +1,22 @@
+{
+  "name": "17-stop",
+  "journey": "Stop a pending turn",
+  "headline": "Call / time out.",
+  "payoff": "Back in control.",
+  "lines": [
+    "Ever spot the right answer just after you hit send?",
+    "Send the audience and your first estimate. Watch for the reading indicator.",
+    "Choose Stop while the round is still running. Your replies return to the form.",
+    "Change the target to five deposits. Send again and watch the price question appear.",
+    "This time, it's the answer you meant."
+  ],
+  "starts": [
+    0.0,
+    4.6,
+    11.2,
+    17.8,
+    24.4
+  ],
+  "duration": 29.0,
+  "musicOffset": 0
+}

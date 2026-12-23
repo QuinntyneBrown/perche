@@ -1,0 +1,22 @@
+{
+  "name": "08-review",
+  "journey": "Review the outcome",
+  "headline": "Read / it back.",
+  "payoff": "The whole proposal.",
+  "lines": [
+    "A handful of answers just became a plan. Does it sound like yours?",
+    "Send the pilot price. The review puts your original proposal beside the choices you made.",
+    "Compare the recommended audience with the deposit target you wrote yourself.",
+    "Read the remaining assumption and its test. Leave confirmation for when you're satisfied.",
+    "One last look can change the whole plan."
+  ],
+  "starts": [
+    0.0,
+    5.44,
+    12.04,
+    18.64,
+    25.24
+  ],
+  "duration": 29.96,
+  "musicOffset": 49
+}

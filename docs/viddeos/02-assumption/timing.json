@@ -1,0 +1,22 @@
+{
+  "name": "02-assumption",
+  "journey": "Test an assumption",
+  "headline": "Prove / the hunch.",
+  "payoff": "A test you can run.",
+  "lines": [
+    "Everyone loves the idea. Would anybody actually pay for it?",
+    "Take a café booking tool. Decide what counts as demand before you set a price.",
+    "Try forty dollars for a pilot. Then look at the difference between a decision and a fact.",
+    "The review flags an assumption. Ask five owners for a deposit, and count how many say yes.",
+    "Now you've got an experiment for Monday morning."
+  ],
+  "starts": [
+    0.0,
+    5.12,
+    11.72,
+    18.32,
+    25.4
+  ],
+  "duration": 30.32,
+  "musicOffset": 7
+}

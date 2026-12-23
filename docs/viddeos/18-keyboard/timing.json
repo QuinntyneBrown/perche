@@ -1,0 +1,22 @@
+{
+  "name": "18-keyboard",
+  "journey": "Interview by keyboard",
+  "headline": "All / keys.",
+  "payoff": "Hands on the keys.",
+  "lines": [
+    "Let's take a proposal from draft to approval using the keyboard.",
+    "Type your proposal. Hold Control and press Enter to begin. Tab into the first reply.",
+    "Type yes, move to the next answer, and set your target. Send with the same shortcut.",
+    "Accept the price. Then move through the review to the confirmation button and press Enter.",
+    "A whole interview without reaching for the mouse."
+  ],
+  "starts": [
+    0.0,
+    5.12,
+    11.76,
+    18.36,
+    24.96
+  ],
+  "duration": 29.72,
+  "musicOffset": 9
+}

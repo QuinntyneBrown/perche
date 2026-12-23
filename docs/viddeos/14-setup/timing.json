@@ -1,0 +1,22 @@
+{
+  "name": "14-setup",
+  "journey": "Set up local AI",
+  "headline": "Set up / once.",
+  "payoff": "Ready on this device.",
+  "lines": [
+    "The first interview starts with a choice about your device.",
+    "Read the download details. On a suitable connection, choose Download the model.",
+    "Watch the progress. You can keep working on the proposal while the browser finishes setup.",
+    "When it says ready, start the interview. The questions use the latest version of your draft.",
+    "From here, the interview runs on your device."
+  ],
+  "starts": [
+    0.0,
+    4.6,
+    11.2,
+    17.8,
+    24.4
+  ],
+  "duration": 29.36,
+  "musicOffset": 35
+}

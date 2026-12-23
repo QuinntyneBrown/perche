@@ -1,0 +1,22 @@
+{
+  "name": "09-correct",
+  "journey": "Correct a decision",
+  "headline": "Edit the / decision.",
+  "payoff": "Revisit the price.",
+  "lines": [
+    "You read the plan back, and the audience feels wrong.",
+    "Choose Change beside the first audience. Replace café owners with independent bookshops.",
+    "Save the answer. The review calls out the pilot price because it depends on that choice.",
+    "Choose Ask me again. The price question comes back, with the other answers intact.",
+    "A small edit deserves a second look."
+  ],
+  "starts": [
+    0.0,
+    4.6,
+    11.2,
+    17.8,
+    24.4
+  ],
+  "duration": 29.0,
+  "musicOffset": 0
+}

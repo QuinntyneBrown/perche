@@ -1,0 +1,22 @@
+{
+  "name": "10-keep",
+  "journey": "Confirm and keep the result",
+  "headline": "Make it / yours.",
+  "payoff": "A copy to keep.",
+  "lines": [
+    "Here's a plan worth taking into the next meeting.",
+    "Read the review. When it matches your decision, confirm it.",
+    "Copy the summary. The proposal, decisions, and open assumption travel together.",
+    "If the browser blocks copying, the text is selected for you. Use your keyboard to copy it.",
+    "Keep that copy before you close the tab."
+  ],
+  "starts": [
+    0.0,
+    4.6,
+    11.2,
+    17.8,
+    24.4
+  ],
+  "duration": 29.08,
+  "musicOffset": 7
+}

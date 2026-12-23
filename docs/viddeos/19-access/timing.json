@@ -1,0 +1,22 @@
+{
+  "name": "19-access",
+  "journey": "Interview with a screen reader",
+  "headline": "Follow / the focus.",
+  "payoff": "Listen for feedback.",
+  "lines": [
+    "What does an interview sound like when you navigate by ear?",
+    "Send a blank round. The alert explains what's missing, and focus moves to the first answer.",
+    "The field is named for the audience. Type yes. The progress message now counts one answer.",
+    "Send the round. Focus moves to the next heading and the unanswered question stays open.",
+    "Names, alerts, and focus tell you where you are."
+  ],
+  "starts": [
+    0.0,
+    4.6,
+    11.28,
+    18.0,
+    24.6
+  ],
+  "duration": 29.64,
+  "musicOffset": 14
+}

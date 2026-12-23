@@ -1,0 +1,22 @@
+{
+  "name": "23-example",
+  "journey": "Try an example",
+  "headline": "Borrow / a start.",
+  "payoff": "Back to your draft.",
+  "lines": [
+    "Curious about an example, but already halfway through a draft?",
+    "Write a first thought. Then pick the example about neighbours lending each other tools.",
+    "Read the prompt before replacing the draft. You can still get your own words back.",
+    "Before editing the example, choose Put my draft back. There's your original idea.",
+    "Borrow a little inspiration. Keep your own voice."
+  ],
+  "starts": [
+    0.0,
+    4.92,
+    11.52,
+    18.12,
+    24.72
+  ],
+  "duration": 29.96,
+  "musicOffset": 44
+}

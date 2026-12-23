@@ -1,0 +1,22 @@
+{
+  "name": "20-mobile",
+  "journey": "Interview on a small screen",
+  "headline": "Think / on the go.",
+  "payoff": "Made for a thumb.",
+  "lines": [
+    "A phone screen still has room for a big decision.",
+    "Tap the decision map. Check what's waiting on your first two answers, then fold the map away.",
+    "Tap Yes for the audience. Add the demand target and send the round.",
+    "Choose a price and open the review. Scroll down through your choices with one thumb.",
+    "The whole plan fits in your hand."
+  ],
+  "starts": [
+    0.0,
+    4.6,
+    11.2,
+    17.8,
+    24.4
+  ],
+  "duration": 29.0,
+  "musicOffset": 21
+}

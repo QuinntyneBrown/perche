@@ -1,0 +1,22 @@
+{
+  "name": "12-draft",
+  "journey": "Draft an idea",
+  "headline": "Start / small.",
+  "payoff": "A draft in motion.",
+  "lines": [
+    "An idea can start with just five words.",
+    "Type a first thought while the browser checks for local support. A booking tool for cafés.",
+    "Make it specific. Add a Saturday rush, and a way to cut the queue.",
+    "Read the new draft. Even when the model is ready, the interview waits for you.",
+    "A sentence is enough to begin."
+  ],
+  "starts": [
+    0.0,
+    4.6,
+    11.2,
+    17.8,
+    24.4
+  ],
+  "duration": 29.0,
+  "musicOffset": 21
+}
