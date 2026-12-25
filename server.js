@@ -3,12 +3,12 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
 const types = {
-  html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', woff2: 'font/woff2'
+  html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2'
 };
 const port = Number(process.env.PORT || 4173);
 createServer(async (request, response) => {
   const path = request.url === '/' ? '/index.html' : request.url.split('?')[0];
-  const match = /^\/(?:fonts\/)?[\w-]+\.(html|css|js|svg|woff2)$/.exec(path);
+  const match = /^\/(?:fonts\/)?[\w-]+\.(html|css|js|svg|png|woff2)$/.exec(path);
   if (match && request.method === 'GET') {
     try {
       const file = await readFile(new URL('./web' + path, import.meta.url));

@@ -47,3 +47,5 @@ Playwright checks native model availability without starting a download. It simu
 - [web/app.js](web/app.js) handles setup, cancellation, and the interview flow. [web/round.js](web/round.js) prepares the decision map and review data. [web/ui.js](web/ui.js) renders all three screens.
 
 For visual changes, edit the [gallery templates](docs/mocks/assets/views.js) and run `node docs/mocks/render.mjs`. Rebuild the design reference with `python3 docs/design-system/render.py` when its sources change. Review generated files in both themes and include the relevant outputs in your pull request.
+
+If the logo or opening sketch changes, run `node tools/share/render.mjs` to rebuild the [link preview image](web/share.png) and [site icon](web/icon.png).

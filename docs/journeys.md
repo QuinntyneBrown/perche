@@ -23,3 +23,4 @@
 | Start fresh | Clear answers while keeping the proposal or start a blank draft after confirmation. | 0 | 100% |
 | Correct a confirmed result | Withdraw confirmation, revise the preserved answers and explicitly confirm again. | 0 | 100% |
 | Try an example | Explore an editable example and restore the original draft without losing any text. | 0 | 100% |
+| Share Perche | Send the site address and let recipients recognize it from an image, title and description. | 0 | 100% |
