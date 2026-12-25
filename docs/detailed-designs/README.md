@@ -17,6 +17,7 @@ Each feature describes the target behaviour in the [detailed requirements](../sp
 | Review | [Correct and confirm decisions](review/correct-and-confirm/) | L2-011, L2-024 |
 | Review | [Copy a confirmed summary](review/copy-summary/) | L2-025 |
 | Build plan | [Turn a summary into a build plan](plan/build-plan/) | L2-027, L2-028, L2-029, L2-030 |
+| Contact | [Send an enquiry](contact/send-enquiry/) | L2-031, L2-032, L2-033, L2-034, L2-035 |
 | Recovery | [Retry interrupted work](recovery/retry-operation/) | L2-012 |
 | Recovery | [Stop or clear work](recovery/stop-work/) | L2-013 |
 | Privacy | [Protect the exchange](privacy/protect-exchange/) | L2-014, L2-015, L2-016 |
@@ -26,7 +27,7 @@ Each feature describes the target behaviour in the [detailed requirements](../sp
 
 ## Reading the diagrams
 
-The C4 views move from the author and browser services to the deployed page and its modules. Class diagrams describe data and responsibilities, including proposed extensions to JavaScript objects. Sequence diagrams use Frontend for controls and Backend for local logic and browser services. The static host serves files. It receives no interview data.
+The C4 views move from the author and browser services to the deployed page and its modules. Class diagrams describe data and responsibilities, including proposed extensions to JavaScript objects. Sequence diagrams use Frontend for controls and Backend for local logic and browser services. The static host serves files. It receives no interview data. The contact API receives only an enquiry the person has checked and sent.
 
 ## Earlier design
 

@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Send an enquiry
+System_Ext(mail, "Email provider", "SMTP")
+Container_Boundary(web, "perche · contact tab") {
+ Component(ui, "ui.js", "JavaScript", "renders the form")
+ Component(page, "contact.js", "JavaScript", "receives the summary and sends once")
+}
+Container_Boundary(api, "Contact API") {
+ Component(entry, "api/contact.js", "Azure Functions", "handles HTTP and SMTP")
+ Component(rules, "api/enquiry.js", "JavaScript", "checks, limits and composes")
+}
+Rel(ui, page, "Forwards actions")
+Rel(page, entry, "POST /api/contact")
+Rel(entry, rules, "Content type and body")
+Rel(rules, entry, "Message to send")
+Rel(entry, mail, "Sends one email")
+@enduml

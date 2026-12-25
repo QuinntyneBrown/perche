@@ -15,7 +15,7 @@ None.
 - [x] [028 — Specify the build plan and the offer of help](028-build-plan-requirements.md)
 - [x] [029 — Turn a confirmed summary into a build plan](029-build-plan-screen.md)
 - [ ] [030 — Try the build prompts on two real ideas](030-prompt-trial.md)
-- [ ] [031 — Email an enquiry from the site](031-contact-api.md)
+- [x] [031 — Email an enquiry from the site](031-contact-api.md)
 - [ ] [032 — Ask for help from the build plan](032-contact-page.md)
 - [ ] [033 — Send a real enquiry from the live site](033-live-enquiry.md)
 

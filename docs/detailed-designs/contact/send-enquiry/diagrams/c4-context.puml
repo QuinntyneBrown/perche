@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Send an enquiry
+Person(user, "Author")
+Person(quinn, "Quinn")
+System(app, "perche", "Private proposal interview")
+System_Ext(mail, "Email provider", "SMTP")
+Rel(user, app, "Checks and sends an enquiry")
+Rel(app, mail, "Sends one plain text email")
+Rel(mail, quinn, "Delivers")
+Rel(quinn, user, "Replies by email")
+@enduml

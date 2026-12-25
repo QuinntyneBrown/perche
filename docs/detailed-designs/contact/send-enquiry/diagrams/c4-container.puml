@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Send an enquiry
+Person(user, "Author")
+System_Ext(mail, "Email provider", "SMTP")
+System_Boundary(perche, "perche") {
+ Container(tab, "Interview tab", "HTML, CSS, JavaScript", "Holds the summary. All connections blocked")
+ Container(contact, "Contact tab", "HTML, CSS, JavaScript", "Shows what will be sent")
+ Container(api, "Contact API", "Azure managed function", "Checks and emails. Stores nothing")
+}
+Rel(user, tab, "Talk to Quinn")
+Rel(tab, contact, "Hands over the summary", "postMessage")
+Rel(user, contact, "Edits and sends")
+Rel(contact, api, "POST /api/contact", "HTTPS, JSON")
+Rel(api, mail, "Sends one email", "SMTP over TLS")
+@enduml

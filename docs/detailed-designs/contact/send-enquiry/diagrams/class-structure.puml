@@ -1,0 +1,28 @@
+@startuml
+title Structure — Send an enquiry
+skinparam classAttributeIconSize 0
+hide circle
+class "Enquiry" as q {
+  +id: string
+  +email: string
+  +name: string
+  +summary: string
+  +website: string
+  +elapsed: number
+}
+class "Receiver" as r {
+  -day: number
+  -sent: Map
+  +receive(type, body)
+}
+class "Message" as m {
+  +from: string
+  +to: string
+  +replyTo: address
+  +subject: string
+  +messageId: string
+  +text: string
+}
+r ..> q : checks
+r ..> m : composes
+@enduml
