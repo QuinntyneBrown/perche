@@ -24,3 +24,17 @@ Show the right image, title and description when someone shares https://perche.d
 - Detailed design: N/A. The change adds static tags and images, with no runtime behavior.
 - Each app decides how to draw a preview and may cache an old one. Instagram shows link previews in direct messages, not in post captions.
 - Sources: [Open Graph](https://ogp.me/), [Facebook](https://developers.facebook.com/docs/sharing/webmasters/images/), [WhatsApp](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews), [LinkedIn](https://www.linkedin.com/help/linkedin/answer/a521928), [Apple Messages](https://developer.apple.com/documentation/technotes/tn3156-create-rich-previews-for-messages) and [Slack](https://docs.slack.dev/messaging/unfurling-links-in-messages).
+
+## Preview checks
+
+Checked against https://perche.dev on 2026-12-25.
+
+| App | Result |
+| --- | --- |
+| LinkedIn | Seen in Post Inspector: correct image and title. It read the full description, and its length warning cleared after the text was extended. |
+| Facebook | Seen in Sharing Debugger: correct image, title and description. It also suggests an optional `fb:app_id`, which needs a Facebook app. |
+| X | Not seen. The draft composer showed no card before posting. A request with its crawler name returned all tags and the image. |
+| Slack, WhatsApp | Not seen. Requests with their crawler names returned all tags and the image. |
+| Instagram, text messages | Not seen. Requests with approximate crawler names returned the title, description and image address. |
+
+Seeing the remaining cards requires sending the link in each app.
