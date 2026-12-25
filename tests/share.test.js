@@ -30,6 +30,7 @@ test('L2-026: page source describes the shared link', () => {
   assert.equal(meta('og:site_name'), 'perché');
   assert.ok(meta('og:title'));
   assert.equal(meta('og:description'), meta('description'));
+  assert.ok(meta('og:description').length >= 100, 'LinkedIn asks for at least 100 characters');
   assert.equal(meta('og:url'), link('canonical'));
   assert.ok(meta('og:image:alt'));
   assert.equal(meta('twitter:card'), 'summary_large_image');
