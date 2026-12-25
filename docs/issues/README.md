@@ -27,6 +27,13 @@
 - [025 — Publish the repository guide](025-repository-docs.md)
 - [026 — Publish Perche to Azure on every push to main](026-publish-to-azure.md)
 - [027 — Show a preview when Perche is shared](027-link-previews.md)
+- [028 — Specify the build plan and the offer of help](028-build-plan-requirements.md)
+- [029 — Turn a confirmed summary into a build plan](029-build-plan-screen.md)
+- [030 — Try the build prompts on two real ideas](030-prompt-trial.md)
+- [031 — Email an enquiry from the site](031-contact-api.md)
+- [032 — Ask for help from the build plan](032-contact-page.md)
+- [033 — Send a real enquiry from the live site](033-live-enquiry.md)
+- [034 — Add a build plan and an offer of help](034-optional-layers.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 

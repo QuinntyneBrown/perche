@@ -24,9 +24,18 @@ Keep attention on the prompt and the current exchange. Make it comfortable to re
 
 ## Implementation assumptions and success criteria
 
-- The first release works in English and holds the exchange in memory for the current tab. Reloading clears it. No account or server-side processing is needed.
+- The first release works in English and holds the exchange in memory for the current tab. Reloading clears it. No account is needed, and the interview needs no server-side processing.
 - Local inference is required. On unsupported devices the user can still compose and copy a draft. The app explains what is needed to continue.
 - The agent uses the information in the exchange. It distinguishes assumptions from established facts and can suggest a way to test a claim without inventing evidence or looking it up online.
-- Setup and generation failures leave editable text intact. No request includes an interview prompt or reply.
+- Setup and generation failures leave editable text intact. No request from the interview page includes a prompt, reply or summary. See the exception under [Optional layers](#optional-layers).
 - A keyboard user can start, answer, review and confirm. Narrow screens require no horizontal scrolling. Status changes are announced, and every answer has a visible label.
-- Tests cover the decision order, follow-ups, explicit confirmation, recoverable errors and the phone and desktop layouts. Deployment and domain administration are outside this project.
+- Tests cover the decision order, follow-ups, explicit confirmation, recoverable errors and the phone and desktop layouts. Domain administration is outside this project.
+
+## Optional layers
+
+Added on 25 December 2026. The interview stays as it is. Each layer opens only after the one before it is finished, and someone who stops at any layer has a complete result.
+
+1. **The build plan.** A confirmed summary can become five prompts to paste into an AI coding tool, one stage at a time. The prompts come from written templates in the page. There is no model call and no request.
+2. **The offer of help.** The build plan ends with one button that opens a contact page in a new tab.
+
+**Privacy exception.** The contact page may send one thing: text the person has seen and chosen to send. It is a separate page, so the interview page keeps its block on network connections. Nothing is sent before **Send to Quinn** is pressed. The message is emailed, not stored. There are no analytics. Success is measured by enquiries received.
