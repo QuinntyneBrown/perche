@@ -866,6 +866,66 @@
   }
 }
 
+.app .onward {
+  margin-top: var(--size-24);
+  text-align: center;
+}
+.app .plan {
+  max-width: var(--size-760);
+}
+.app .plan .sub {
+  margin-top: var(--size-12);
+}
+.app .plan .error {
+  margin-bottom: var(--size-12);
+}
+.app .steps {
+  list-style: none;
+  display: grid;
+  gap: var(--size-12);
+  margin-top: var(--size-24);
+  padding: 0;
+}
+.app .step h2 button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  gap: var(--size-14);
+  padding: var(--size-16) var(--size-20);
+  border-radius: var(--size-18);
+  font: inherit;
+}
+.app .step .name {
+  flex: 1;
+}
+.app .step small {
+  font: 400 var(--size-14)/1.5 var(--body);
+  letter-spacing: 0;
+}
+.app .step h2 small {
+  display: block;
+}
+.app .step .tag {
+  display: flex;
+  align-items: center;
+  gap: var(--size-6);
+  color: var(--leaf);
+  font: 600 var(--size-13)/1.5 var(--body);
+  letter-spacing: 0;
+}
+.app .step > div {
+  padding: 0 var(--size-20) var(--size-20);
+}
+.app .step textarea {
+  font-size: var(--size-15);
+}
+.app .step .row {
+  margin-top: var(--size-14);
+}
+.app .step .row small {
+  flex: 1 1 var(--size-220);
+}
+
 .pc a {
   color: var(--leaf);
   text-underline-offset: var(--size-4);

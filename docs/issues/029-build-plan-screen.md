@@ -1,6 +1,6 @@
 # 029 — Turn a confirmed summary into a build plan
 
-**Status:** Open · **Type:** Slice · **Journey:** Get a build plan · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** Get a build plan · **Effort:** 2 days
 
 ## Goal
 
@@ -19,10 +19,17 @@ Turn a confirmed summary into five prompts that someone can paste into an AI cod
 
 ## Definition of done
 
-- [ ] Journeys, Magic Patterns, HTML mocks and design system cover the new screen.
-- [ ] Write the [detailed design](../detailed-designs/plan/build-plan/).
-- [ ] Watch the acceptance tests fail, then make them pass.
-- [ ] Show the offer only on the confirmed summary, under the existing three buttons.
-- [ ] Open one prompt at a time, advance on copy and fall back to manual selection.
-- [ ] Make the browser’s Back button return to the confirmed summary.
-- [ ] Pass `npm run check`.
+- [x] Journeys, Magic Patterns, HTML mocks and design system cover the new screen.
+- [x] Write the [detailed design](../detailed-designs/plan/build-plan/).
+- [x] Watch the acceptance tests fail, then make them pass.
+- [x] Show the offer only on the confirmed summary, under the existing three buttons.
+- [x] Open one prompt at a time, advance on copy and fall back to manual selection.
+- [x] Make the browser’s Back button return to the confirmed summary.
+- [x] Pass `npm run check`.
+
+## Notes
+
+- The interview does not rank its unchecked claims, so the line above the prompts shows the first one listed.
+- Two sentences go beyond the plan’s wording: a note that **Copy all** includes the summary, and a note under stages 2 to 5 that those prompts read the files saved by the first.
+- The gallery takes its prompt text from `web/plan.js`, and `render.mjs` now ignores Windows line endings when it embeds the logo masks.
+- The five prompts still need [a trial on two real ideas](030-prompt-trial.md) before the feature is promoted.

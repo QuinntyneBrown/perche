@@ -3,7 +3,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import './assets/examples.js';
 import './assets/interview.js';
 import './assets/views.js';
+import * as prompts from '../../web/plan.js';
 
+globalThis.perchePrompts = prompts;
 const I = globalThis.percheInterview,
   UI = globalThis.percheViews;
 const url = (path) => new URL(path, import.meta.url);
@@ -23,14 +25,24 @@ function emit(path, html) {
 // silhouettes here, keeping the repository artwork as the only source.
 const mask = (name) =>
   'url("data:image/svg+xml;base64,' +
-  readFileSync(url('../assets/' + name + '-light.svg')).toString('base64') +
+  Buffer.from(readFileSync(url('../assets/' + name + '-light.svg'), 'utf8').replaceAll('\r\n', '\n')).toString('base64') +
   '")';
 emit(
   'assets/masks.css',
   ':root {\n  --mark: ' + mask('mark') + ';\n  --word: ' + mask('wordmark') + ';\n}\n'
 );
 
-const stages = ['draft', 'interview', 'review'];
+// Pages opened from disk cannot load modules. Copy the product's prompt
+// templates into a classic script so both show the same text.
+emit(
+  'assets/prompts.js',
+  '// Generated from web/plan.js by render.mjs. Do not edit.\nglobalThis.perchePrompts = (() => {\n' +
+    readFileSync(url('../../web/plan.js'), 'utf8').replaceAll('\r\n', '\n').replace(/^export /gm, '') +
+    'return { prompts, everything };\n})();\n'
+);
+
+const stages = ['draft', 'interview', 'review', 'plan'];
+const names = { plan: 'Build plan' };
 const files = manifest.screens.flatMap((screen) =>
   screen.states.map((state) => {
     const mapped = screen.design?.[state] || state;
@@ -40,7 +52,7 @@ const files = manifest.screens.flatMap((screen) =>
     return { screen, state, stage, design, path: `${screen.kind}s/${screen.id}/${state}.html` };
   })
 );
-const label = (str) => str[0].toUpperCase() + str.slice(1);
+const label = (str) => names[str] || str[0].toUpperCase() + str.slice(1);
 const pretty = (str) => label(str).replaceAll('-', ' ');
 const extra = [
   'idea',
@@ -70,7 +82,7 @@ ${meta}
 <a class="skip-link" href="#main">Skip to content</a>`;
 }
 function end(base = '') {
-  return `${(base ? ['examples', 'interview', 'views', 'mock'] : ['mock']).map((name) => `<script src="${base}assets/${name}.js"></script>`).join('\n')}
+  return `${(base ? ['examples', 'prompts', 'interview', 'views', 'mock'] : ['mock']).map((name) => `<script src="${base}assets/${name}.js"></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -122,6 +134,10 @@ const groups = [
     ['Correction', 'edit', 'invalid', 'unclear', 'limit', 'changed', 'kept', 'new question'],
     ['Confirmed summary', 'confirmed', 'copied', 'manual'],
     ['Start over', 'discard']
+  ],
+  [
+    ['One stage at a time', 'default', 'next', 'last', 'settled'],
+    ['Copying', 'copied all', 'manual', 'manual all']
   ]
 ];
 function gallery() {
@@ -132,11 +148,12 @@ function gallery() {
   }
   const cards = stages.map((stage, i) => {
     const find = (state) => files.find((f) => f.stage === stage && f.design === state);
-    const preview = find(['download', 'default', 'review'][i]);
+    const preview = find(['download', 'default', 'review', 'default'][i]);
     const description = [
       'Write a proposal and set up local AI.',
       'Test assumptions in dependency order.',
-      'Correct, confirm and copy the result.'
+      'Correct, confirm and copy the result.',
+      'Copy prompts for an AI coding tool.'
     ][i];
     return `<article class="paper stage" id="${stage}">
      <a class="preview" href="${preview.path}" aria-label="Open ${label(stage)}">
@@ -150,7 +167,7 @@ function gallery() {
     </article>`;
   });
   const others = files.filter((f) => !linked.has(f.path) && f !== manual);
-  if (linked.size !== 64 || others.some((f) => !extra.includes(f.design)))
+  if (linked.size !== groups.flat().reduce((n, g) => n + g.length - 1, 0) || others.some((f) => !extra.includes(f.design)))
     throw Error('Check the design state inventory');
   return `${head('Interview gallery')}
 <div class="gallery">
@@ -158,7 +175,7 @@ function gallery() {
  <main id="main">
   <div class="heading">
    <div><h1>Interview <em>gallery</em></h1>
-   <p>Walk through a private interview or open any of the 64 design states. Setup and responses are simulated. Use fictional text.</p></div>
+   <p>Walk through a private interview or open any of the ${linked.size} design states. Setup and responses are simulated. Use fictional text.</p></div>
    <a class="cta" href="pages/draft/setup.html">Try the interview ${UI.icon('arrow')}</a>
   </div>
   <div class="stages">${cards.join('\n')}</div>

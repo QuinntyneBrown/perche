@@ -16,6 +16,7 @@ Each feature describes the target behaviour in the [detailed requirements](../sp
 | Review | [Inspect the summary](review/inspect-summary/) | L2-010 |
 | Review | [Correct and confirm decisions](review/correct-and-confirm/) | L2-011, L2-024 |
 | Review | [Copy a confirmed summary](review/copy-summary/) | L2-025 |
+| Build plan | [Turn a summary into a build plan](plan/build-plan/) | L2-027, L2-028, L2-029, L2-030 |
 | Recovery | [Retry interrupted work](recovery/retry-operation/) | L2-012 |
 | Recovery | [Stop or clear work](recovery/stop-work/) | L2-013 |
 | Privacy | [Protect the exchange](privacy/protect-exchange/) | L2-014, L2-015, L2-016 |

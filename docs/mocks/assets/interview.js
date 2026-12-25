@@ -158,6 +158,12 @@ globalThis.percheInterview = (() => {
     return s;
   }
 
+  // Use the product's templates. The renderer copies them from web/plan.js.
+  function plan(s) {
+    const { text } = globalThis.percheViews.summary(s);
+    return { open: 0, copied: [], result: '', prompts: globalThis.perchePrompts.prompts(text) };
+  }
+
   function start(screen, state) {
     const v = {
       screen,
@@ -301,6 +307,18 @@ globalThis.percheInterview = (() => {
           }[state] || '';
       }
     }
+    if (screen === 'plan') {
+      v.s = demo('idea', 99);
+      if (state === 'settled') for (const a of Object.values(v.s.answers)) a.own = true;
+      v.done = true;
+      v.plan = plan(v.s);
+      if (state === 'next') Object.assign(v.plan, { open: 1, copied: [true], result: 'prompt' });
+      if (state === 'last') Object.assign(v.plan, { open: 4, copied: [true, true, true, true] });
+      if (state === 'copied all') v.plan.result = 'all';
+      if (state === 'manual') v.plan.result = 'prompt manual';
+      if (state === 'manual all') v.plan.result = 'all manual';
+      return v;
+    }
     if (state === 'discard') v.modal = 'discard';
     if (['copied', 'manual'].includes(state)) v.copy = state;
     return v;
@@ -318,6 +336,7 @@ globalThis.percheInterview = (() => {
     advance,
     reopen,
     revise,
+    plan,
     start
   };
 })();

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Turn a summary into a build plan
+Person(user, "Author")
+System_Ext(env, "the system clipboard")
+System_Boundary(perche, "perche") {
+ Container(page, "Interview tab", "HTML, CSS, JavaScript", "Writes and shows the prompts")
+ Container(host, "Static host", "HTTP", "Serves application files")
+}
+Rel(user, page, "Copies each prompt")
+Rel(page, host, "Loads assets once")
+Rel(page, env, "Writes one prompt")
+@enduml

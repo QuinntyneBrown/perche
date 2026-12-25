@@ -24,7 +24,7 @@ test('offline gallery links every snapshot and both themes fit', async ({ page }
     .locator('a[href*=".html"]')
     .evaluateAll((links) => links.map((a) => a.href.split('?')[0]));
   expect([...new Set(hrefs)].sort()).toEqual(paths.map((p) => new URL(p, root).href).sort());
-  await expect(page.locator('.stages .state-list a')).toHaveCount(64);
+  await expect(page.locator('.stages .state-list a')).toHaveCount(71);
 
   for (const file of ['index.html', ...paths]) {
     if (file !== 'index.html') await open(page, file);
@@ -165,9 +165,9 @@ test('free loans, blocked confirmation, denied copy and withdrawal', async ({ pa
   await expect(page.locator('#idea')).toHaveValue(/neighbours/);
 });
 
-test('draft, round and review meet automated accessibility checks in both themes', async ({ page }) => {
+test('draft, round, review and plan meet automated accessibility checks in both themes', async ({ page }) => {
   test.setTimeout(60000);
-  for (const stage of ['draft', 'interview', 'review']) {
+  for (const stage of ['draft', 'interview', 'review', 'plan']) {
     await open(page, 'pages/' + stage + '/default.html');
     for (const theme of ['light', 'dark']) {
       if (theme === 'dark') await button(page, 'Use dark theme').click();
@@ -180,4 +180,19 @@ test('draft, round and review meet automated accessibility checks in both themes
       ).toEqual([]);
     }
   }
+});
+
+test('L2-027–030: walk from a confirmed summary through the build plan and back', async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text) => { window.copied = text; } } })
+  );
+  await open(page, 'pages/review/confirmed.html');
+  await button(page, 'Get a build plan').click();
+  await button(page, 'Copy prompt').click();
+  expect(await page.evaluate(() => window.copied)).toContain('--- BRIEF ---\nDraft\nAn app that lets neighbours');
+  await expect(page.getByRole('button', { name: /Design/ })).toBeFocused();
+  await button(page, 'Back to summary').click();
+  await expect(button(page, 'Get a build plan')).toBeFocused();
+  await button(page, 'Get a build plan').click();
+  await expect(page.getByRole('button', { name: /Requirements.*Copied/ })).toBeVisible();
 });

@@ -279,6 +279,25 @@
     if (result === 'manual') ($('#idea') || $('.manual textarea')).select();
     else focus(action('copy'));
   }
+  async function copyPlan(all) {
+    const { plan } = v;
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(
+        all ? globalThis.perchePrompts.everything(plan.prompts) : plan.prompts[plan.open].text
+      );
+    } catch {
+      copied = false;
+    }
+    if (plan !== v.plan) return;
+    plan.result = (all ? 'all' : 'prompt') + (copied ? '' : ' manual');
+    if (!all && copied) {
+      plan.copied[plan.open] = true;
+      plan.open = Math.min(plan.open + 1, plan.prompts.length - 1);
+    }
+    draw(action(all ? 'copy-all' : 'step-' + plan.open));
+    if (!copied) $(all ? '.manual textarea' : '.step textarea').select();
+  }
   app.addEventListener('input', (e) => {
     const { id, value } = e.target;
     if (id === 'idea') {
@@ -363,7 +382,25 @@
         v.done = true;
         v.message = '';
         return draw('h1', true);
+      case 'plan': {
+        const { plan } = v;
+        go('plan', 'default', v.s);
+        v.plan = plan || I.plan(v.s);
+        v.plan.result = '';
+        return draw('main h1', true);
+      }
+      case 'back': {
+        const { plan } = v;
+        go('review', 'confirmed', v.s);
+        v.plan = plan;
+        return focus(action('plan'));
+      }
+      case 'copy-prompt':
+        return copyPlan(false);
+      case 'copy-all':
+        return copyPlan(true);
       case 'correct':
+        delete v.plan;
         v.done = false;
         v.copy = '';
         v.message = 'Confirmation withdrawn.';
@@ -374,6 +411,10 @@
       if (v.draft.trim() && !globalThis.percheExamples.some((d) => d.draft === v.draft))
         showModal('replace', target);
       else fill(I.find(id).draft);
+    } else if (verb === 'step') {
+      v.plan.open = Number(id);
+      v.plan.result = '';
+      draw(action(key));
     } else if (verb === 'accept') {
       const reply = (v.s.replies[id] ??= { text: '' });
       reply.accepted = !reply.accepted;

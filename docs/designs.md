@@ -15,10 +15,11 @@ For the original tool-lending example, choose **Neighbours lending each other to
 | [Draft](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=sqDM9dDcVrnvjzBPJ27Eaj) | Compose, use an example, set up local AI, copy or recover | `state`, `progress`, `draft`, `theme` |
 | [Interview](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=mgaqPyf4iaHoLEpP1NwQn2) | Current questions, map, earlier answers, follow-ups, generation and recovery | `state`, `example`, `round`, `theme` |
 | [Review](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=t2zKxSQRHyRadp5HchT2Yc) | Summary, evidence gaps, corrections, confirmation and export | `state`, `example`, `theme` |
+| [Build plan](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=kyxsBpfoy7Y8fiRCeV7wGa) | Copy five prompts one stage at a time | `state`, `offer`, `theme`, `clipboard` |
 | [Phone walkthrough](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=uBM51JckAURwCARCnmrm1V) | Three rows of six 390 × 844 views, including dark error and fallback states | Open a view or resize the live design |
 | [Play](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=fBerpamiJ59wYGfK8bfc3h) | Complete transitions with editable inputs | Set `browser` to ready, needs download, already downloading, unsupported, unavailable, insecure or check failed. Choose a one-time interruption with `download` or `model`. Set `clipboard` to denied for manual copy. |
 
-Open the [offline HTML gallery](mocks/index.html) from disk to inspect all 64 states and the [design manual](mocks/pages/manual/default.html). Choose **Try the interview** for a scripted walkthrough. The [coverage table](mocks/README.md#coverage) maps the files to requirements. Add `?theme=dark&chrome=0` to a state URL for an unobstructed dark view.
+Open the [offline HTML gallery](mocks/index.html) from disk to inspect all 71 states and the [design manual](mocks/pages/manual/default.html). Choose **Try the interview** for a scripted walkthrough. The [coverage table](mocks/README.md#coverage) maps the files to requirements. Add `?theme=dark&chrome=0` to a state URL for an unobstructed dark view.
 
 ## Identity and components
 
@@ -52,11 +53,12 @@ Select a screen, then choose the named **state**. Each state supports light and 
 | [Start over dialog in Interview](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=mgaqPyf4iaHoLEpP1NwQn2) or [Review](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=t2zKxSQRHyRadp5HchT2Yc) | `discard` | Keep going preserves pending text. Clear answers returns to the original draft. |
 | [Shared understanding](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=t2zKxSQRHyRadp5HchT2Yc) | `review`, `simple`, `retired` | Show the proposal, trade-off, each decision and its source. Omit empty groups. Separate retired topics and untested claims. |
 | [Correction](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=t2zKxSQRHyRadp5HchT2Yc) | `edit`, `invalid`, `unclear`, `limit`, `changed`, `kept`, `new question` | Cancel or save a definite answer. Keep or revisit dependent answers. A required new question replaces confirmation with Answer now. |
-| [Confirmed summary](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=t2zKxSQRHyRadp5HchT2Yc) | `confirmed`, `copied`, `manual` | Only explicit confirmation locks the answers. Copy the draft, decisions and outstanding tests, select manually, withdraw approval or start a blank draft. |
+| [Confirmed summary](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=t2zKxSQRHyRadp5HchT2Yc) | `confirmed`, `copied`, `manual` | Only explicit confirmation locks the answers. Copy the draft, decisions and outstanding tests, select manually, withdraw approval or start a blank draft. One line below the summary offers a build plan. |
+| [Build plan](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=kyxsBpfoy7Y8fiRCeV7wGa) | `default`, `next`, `last`, `settled`, `copied all`, `manual`, `manual all` | Show the first unchecked claim, then one open prompt. Copying opens the next stage. Back to summary and the browser’s Back button keep the confirmed result. |
 
 ## Flow audit
 
-The [23 journeys](journeys.md) below trace to the [acceptance criteria](specs/L2.md). The numbers in the last column are L2 suffixes. These are design outcomes. Implementation and native model checks are tracked [separately](detailed-designs/verification.md).
+The [interview journeys](journeys.md) below trace to the [acceptance criteria](specs/L2.md). The numbers in the last column are L2 suffixes. These are design outcomes. Implementation and native model checks are tracked [separately](detailed-designs/verification.md).
 
 | Journey | What to verify in the design | L2 |
 | --- | --- | --- |
@@ -70,6 +72,7 @@ The [23 journeys](journeys.md) below trace to the [acceptance criteria](specs/L2
 | Review the outcome | Check each answer against its source and compare the summary with the original proposal. | 010 |
 | Correct a decision | Revise the reader. Revisit price and launch in order while keeping the independent budget. | 011, 024 |
 | Confirm and keep the result | Choose **Yes, confirm this** when satisfied. Check that the copy includes the draft, decisions and outstanding tests. | 011, 025 |
+| Get a build plan | Copy the first prompt, check that the next opens, return to the summary and reopen the plan at the same stage. A correction discards it. | 027–030 |
 | Recover a failed interview | Start error, invalid output, failed follow-up and length limits leave the last valid exchange available. | 012, 016 |
 | Draft an idea | Compose during checking, test blank input and check the character limit. | 001 |
 | Check device support | Recheck a failed probe. Compare a missing API with a missing model. | 003 |
@@ -84,4 +87,4 @@ The [23 journeys](journeys.md) below trace to the [acceptance criteria](specs/L2
 | Correct a confirmed result | Choose **Make a correction**, check that all answers remain editable and confirm again. | 025 |
 | Try an example | Replace multiline text with an example and restore the exact draft. | 022 |
 
-**Verification.** Magic Patterns type checking and builds passed. The portable design was exercised with the project’s desktop and phone Playwright fixtures. The layout pass checked 64 screen states and the manual at all 13 widths in L2, from 320 to 1,440 px. Keyboard, setup retry, decision order, revision, confirmation, clipboard denial and automated accessibility samples in both themes passed. The repository suite separately checks the application. Live generation, actual downloads, spoken screen-reader output and performance budgets remain outside this simulated design audit (020–021).
+**Verification.** Magic Patterns type checking and builds passed. The portable design was exercised with the project’s desktop and phone Playwright fixtures. The layout pass checked 64 screen states and the manual at all 13 widths in L2, from 320 to 1,440 px. The build plan was added on 25 December 2026 and is checked at the same widths. Keyboard, setup retry, decision order, revision, confirmation, clipboard denial and automated accessibility samples in both themes passed. The repository suite separately checks the application. Live generation, actual downloads, spoken screen-reader output and performance budgets remain outside this simulated design audit (020–021).

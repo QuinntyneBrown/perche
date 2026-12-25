@@ -14,7 +14,7 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-Describe a proposal in English. **perché** asks questions, shows which decisions depend on earlier answers, and turns your choices into a summary you can review and copy.
+Describe a proposal in English. **perché** asks questions, shows which decisions depend on earlier answers, and turns your choices into a summary you can review and copy. If you are building software, it can then turn that summary into a [build plan](docs/getting-started.md#get-a-build-plan): five prompts for your AI coding tool.
 
 > **Should I charge for my newsletter from day one?**
 >

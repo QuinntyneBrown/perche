@@ -1,0 +1,43 @@
+@startuml
+title Copy — Turn a summary into a build plan
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "plan.js" as c
+end box
+box "Backend — browser services" #FFF4E5
+ participant "the system clipboard" as e
+end box
+user -> a : Get a build plan
+a -> b : Open the plan L2-027
+b -> c : Summary text
+c --> b : Five prompts L2-028
+b --> a : First prompt open L2-029
+user -> a : Copy prompt
+a -> b : Copy the open prompt
+b -> e : Write text
+alt Allowed
+e --> b : Success
+b --> a : Mark Copied and open the next
+else Denied
+e --> b : Error
+b --> a : Select the text for manual copy
+end
+@enduml

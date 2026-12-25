@@ -354,7 +354,7 @@ globalThis.percheViews = (() => {
        <h2>What you decided</h2><p>${esc(line)}</p><p role="status" class="sub">${esc(v.message)}</p>
        ${decisions.map((d) => decision(v, d, affected)).join('\n')}
        ${claims.length ? '<h2>What nobody has checked</h2>' + claims.map((c) => `<div class="claim"><p><b>Assumption. </b>${esc(c.claim)}</p><p><b>Test. </b>${esc(c.test)}</p></div>`).join('\n') : ''}
-     </div>${privacy}</div>
+     </div>${done ? `<p class="onward">Building this as software? ${button('plan', 'Get a build plan', 'link')}</p>` : ''}${privacy}</div>
     </div>
    </main>
    ${
@@ -364,6 +364,35 @@ globalThis.percheViews = (() => {
    ${pending.length ? button('again', 'Answer now ' + icon('arrow'), 'primary', '', !!v.edit) : button('confirm', icon('check') + ' Yes, confirm this', 'primary', '', !!v.edit || !!affected.length)}
    </div></footer>`
    }`;
+  }
+
+  // One prompt is open at a time. The rest show their titles.
+  function plan(v) {
+    const { open, copied, prompts, result } = v.plan;
+    const claim = summary(v.s).claims[0];
+    const current = prompts[open];
+    const manual = (which) => (result === which ? '<p class="error" role="alert">Clipboard access is off. Select the text and choose Copy.</p>' : '');
+    return `<main id="main" class="wrap exchange plan">
+    <p class="eyebrow">Build plan</p>
+    <h1 tabindex="-1">Build it one stage at a time.</h1>
+    <p class="lead">Paste each prompt into your AI coding tool. Finish one stage before you copy the next.</p>
+    <div class="result gap"><div class="row actions">${button('back', icon('undo') + 'Back to summary', 'secondary')}${button('copy-all', icon(result === 'all' ? 'check' : 'copy') + (result === 'all' ? 'Copied all' : 'Copy all'))}</div>
+     <p class="sub">Reloading or closing this tab clears the plan. Copying all includes your summary.</p>
+     ${result === 'all manual' ? `<div class="manual">${manual('all manual')}<textarea readonly aria-label="Prompts to copy">${esc(globalThis.perchePrompts.everything(prompts))}</textarea></div>` : ''}</div>
+    ${claim ? `<div class="claim before"><p><b>Before you build, find out whether this is true.</b> ${esc(claim.claim)}</p><p><b>Test. </b>${esc(claim.test)}</p></div>` : ''}
+    <ol class="steps">${prompts
+      .map(
+        (p, i) => `<li class="paper step"><h2>${`<button type="button" data-action="step-${i}" aria-expanded="${i === open}"${i === open ? ` aria-controls="step-${i}"` : ''}><span class="num">${i + 1}</span><span class="name">${p.title}${p.note ? ` <small>${p.note}</small>` : ''}</span>${copied[i] ? `<span class="tag">${icon('check')} Copied</span>` : ''}${icon('down')}</button>`}</h2>${
+          i !== open
+            ? ''
+            : `<div id="step-${i}"><textarea readonly rows="12" aria-label="${p.title} prompt">${esc(current.text)}</textarea>${manual('prompt manual')}
+       <div class="row apart"><small>${i ? 'This prompt reads the files saved by the first.' : 'Pasting this shares your summary with that tool.'}</small>${button('copy-prompt', icon('copy') + 'Copy prompt', 'primary')}</div></div>`
+        }</li>`
+      )
+      .join('\n')}</ol>
+    <p class="sr" role="status">${result === 'prompt' ? 'Prompt copied' : result === 'all' ? 'All prompts copied' : ''}</p>
+    ${privacy}
+   </main>`;
   }
 
   function manual() {
@@ -404,7 +433,7 @@ globalThis.percheViews = (() => {
     ${reset ? button('discard', 'Start over', '', '', v.state === 'thinking') : ''}
     ${button('help', icon('help') + '<span>How it works</span>', 'tool', 'How it works')}${theme}
    </nav></header>
-   ${{ draft, interview, review }[v.screen](v)}
+   ${{ draft, interview, review, plan }[v.screen](v)}
    ${v.modal ? dialog(v) : ''}`;
   }
   return {

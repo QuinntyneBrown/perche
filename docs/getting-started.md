@@ -27,4 +27,14 @@ Ctrl+Enter or ⌘+Enter starts a ready draft, sends replies or saves an edit. **
 
 Copy the summary to a document you control before closing the tab. Check any unresolved claims independently. The interviewer cannot look up facts.
 
+## Get a build plan
+
+If you are building software, choose **Get a build plan** below the confirmed summary.
+
+1. Read the claim at the top. Test it before you build anything.
+2. Choose **Copy prompt** and paste it into your AI coding tool. The first prompt shares your summary with that tool.
+3. Finish the stage, then copy the next prompt. Repeat **Build one slice** until the plan is done.
+
+The browser’s Back button returns to your summary. Reloading or closing the tab clears the plan, so use **Copy all** to keep it. **Make a correction** discards the plan. Confirm again to get a new one.
+
 [Get help with setup](../SUPPORT.md) · [How privacy works](../PRIVACY.md)

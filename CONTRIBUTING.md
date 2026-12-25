@@ -32,7 +32,7 @@ npm run check
 - `npm test` runs the [decision](tests/interview.test.js) and [model](tests/model.test.js) unit tests. They cover question order, partial replies, revisions, confirmation, and invalid model output.
 - `npm run test:browser` starts its own app server on port 4174. The [Playwright tests](tests/app.spec.js) check desktop and emulated phone layouts, keyboard controls, accessibility with axe, network requests, cancellation, and recovery. [Viewer tests](tests/issues.spec.js) cover issue progress and dependency links.
 
-The [visual tests](tests/parity.spec.js) render the [gallery](docs/mocks/) examples with the app’s own templates and styles. They compare full-page screenshots for 73 product states in light and dark mode on phone and desktop.
+The [visual tests](tests/parity.spec.js) render the [gallery](docs/mocks/) examples with the app’s own templates and styles. They compare full-page screenshots for 80 product states in light and dark mode on phone and desktop.
 
 Playwright checks native model availability without starting a download. It simulates `LanguageModel` for downloads and interview responses.
 
@@ -44,7 +44,7 @@ Playwright checks native model availability without starting a download. It simu
 - The [technical design](docs/detailed-designs/README.md) describes the intended behavior, including how to verify it. The [feature index](docs/detailed-designs/README.md#feature-designs) maps each design to its [acceptance criteria](docs/specs/L2.md).
 - [web/model.js](web/model.js) adapts [grilling](.agents/skills/grilling/SKILL.md) into instructions for a fresh local session each round.
 - [web/interview.js](web/interview.js) validates the model’s proposed changes, tracks answers, and decides which questions can be asked next.
-- [web/app.js](web/app.js) handles setup, cancellation, and the interview flow. [web/round.js](web/round.js) prepares the decision map and review data. [web/ui.js](web/ui.js) renders all three screens.
+- [web/app.js](web/app.js) handles setup, cancellation, and the interview flow. [web/round.js](web/round.js) prepares the decision map and review data. [web/plan.js](web/plan.js) writes the build prompts. [web/ui.js](web/ui.js) renders every screen.
 
 For visual changes, edit the [gallery templates](docs/mocks/assets/views.js) and run `node docs/mocks/render.mjs`. Rebuild the design reference with `python3 docs/design-system/render.py` when its sources change. Review generated files in both themes and include the relevant outputs in your pull request.
 

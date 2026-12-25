@@ -1374,7 +1374,7 @@ index["usage"] = (
     '<p>Load <a href="tokens/tokens.css">tokens.css</a> and <a href="assets/components.css">components.css</a> in that order. Copy a component example and connect its events. Use <a href="tokens/tokens.json">tokens.json</a> for design tools. Toggle the theme with T outside a field.</p>'
 )
 index["provenance"] = (
-    '<p>Extracted on 22 December 2026 from <a href="../mocks/index.html">74 interview mocks</a>. See the <a href="README.md">verification record</a> for corrections and extensions.</p>'
+    '<p>Extracted on 22 December 2026 from <a href="../mocks/index.html">the interview mocks</a>. See the <a href="README.md">verification record</a> for corrections and extensions.</p>'
 )
 page("", "index", index)
 (root / "README.md").write_text(readme + (root / "notes.md").read_text())
