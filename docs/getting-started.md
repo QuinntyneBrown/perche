@@ -37,4 +37,6 @@ If you are building software, choose **Get a build plan** below the confirmed su
 
 The browser’s Back button returns to your summary. Reloading or closing the tab clears the plan, so use **Copy all** to keep it. **Make a correction** discards the plan. Confirm again to get a new one.
 
+On perche.dev the plan can end with **Talk to Quinn**. It opens a form that shows exactly what would be sent. Nothing leaves your browser until you choose **Send to Quinn**.
+
 [Get help with setup](../SUPPORT.md) · [How privacy works](../PRIVACY.md)

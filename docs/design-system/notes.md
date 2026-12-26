@@ -13,6 +13,7 @@ Load [tokens.css](tokens/tokens.css) before [components.css](assets/components.c
 | Manual and draft | Preserve the evergreen signature, cream, sun and sample ink across themes. Use starter ramps for supplementary status colours, extended elevations, motion and core controls absent from the interview. |
 | Map and draft | Preserve the existing 370, 575, 800 and 1023 px boundaries. The four, eight and twelve track grid guides new layouts. The interview uses its own fluid two-column split and a 760 px stacked cap. |
 | Build plan | The numbered stages reuse the accordion pattern as a list of papers with one open at a time. Their styles live with the other screen selectors because no other screen needs them. |
+| Contact | The page has the first single-line fields in the product. They use the textarea’s border, focus ring and error colour. |
 | Modal | A brighter dark raised surface distinguishes new overlays. Existing product dialogs retain paper. Existing buttons use 150 ms transitions and model preparation retains the slow spin. |
 
 ## Verification
@@ -23,7 +24,7 @@ Checked on 22 December 2026.
 
 | Check | Result |
 |---|---|
-| check_mocks.py | 11 groups and 81 snapshots, no errors or warnings |
+| check_mocks.py | 12 groups and 94 snapshots, no errors or warnings |
 | check_design_system.py | 65 pages, no errors or warnings |
 | check_contrast.py | 95 pairs per theme, 190 passes |
 | tokens_to_json.py | 298 named tokens and 72 theme overrides |

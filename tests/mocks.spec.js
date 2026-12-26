@@ -24,7 +24,7 @@ test('offline gallery links every snapshot and both themes fit', async ({ page }
     .locator('a[href*=".html"]')
     .evaluateAll((links) => links.map((a) => a.href.split('?')[0]));
   expect([...new Set(hrefs)].sort()).toEqual(paths.map((p) => new URL(p, root).href).sort());
-  await expect(page.locator('.stages .state-list a')).toHaveCount(71);
+  await expect(page.locator('.stages .state-list a')).toHaveCount(84);
 
   for (const file of ['index.html', ...paths]) {
     if (file !== 'index.html') await open(page, file);
@@ -165,9 +165,9 @@ test('free loans, blocked confirmation, denied copy and withdrawal', async ({ pa
   await expect(page.locator('#idea')).toHaveValue(/neighbours/);
 });
 
-test('draft, round, review and plan meet automated accessibility checks in both themes', async ({ page }) => {
+test('draft, round, review, plan and contact meet automated accessibility checks in both themes', async ({ page }) => {
   test.setTimeout(60000);
-  for (const stage of ['draft', 'interview', 'review', 'plan']) {
+  for (const stage of ['draft', 'interview', 'review', 'plan', 'contact']) {
     await open(page, 'pages/' + stage + '/default.html');
     for (const theme of ['light', 'dark']) {
       if (theme === 'dark') await button(page, 'Use dark theme').click();
@@ -195,4 +195,16 @@ test('L2-027–030: walk from a confirmed summary through the build plan and bac
   await expect(button(page, 'Get a build plan')).toBeFocused();
   await button(page, 'Get a build plan').click();
   await expect(page.getByRole('button', { name: /Requirements.*Copied/ })).toBeVisible();
+});
+
+test('L2-031–033: walk from the build plan to a sent message without a request', async ({ page }) => {
+  await open(page, 'pages/plan/offer.html');
+  await button(page, 'Talk to Quinn').click();
+  await expect(page.getByLabel('What you’ll send')).toHaveValue(/Decided/);
+  await page.getByLabel('Email').fill('ada');
+  await button(page, 'Send to Quinn').click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await page.getByLabel('Email').fill('ada@example.com');
+  await button(page, 'Send to Quinn').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sent.');
 });

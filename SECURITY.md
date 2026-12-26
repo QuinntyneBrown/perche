@@ -8,6 +8,6 @@ Include the commit, browser and operating system, the impact you observed, and t
 
 ## What to report
 
-Examples include an interview leaving the device unexpectedly, generated text executing as code, or the local server exposing files outside the app. Note whether you used the live app or the scripted gallery.
+Examples include an interview leaving the device unexpectedly, generated text executing as code, the contact page sending anything before **Send to Quinn** is pressed, or the local server exposing files outside the app. Note whether you used the live app or the scripted gallery.
 
 For browser compatibility or a failed model download, see [Support](SUPPORT.md).

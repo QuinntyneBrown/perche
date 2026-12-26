@@ -11,7 +11,7 @@
 | Correct a decision | Edit a reviewed answer, resolve new questions or choose whether to revisit dependent answers. | 0 | 100% |
 | Confirm and keep the result | Confirm and copy the draft, decisions and unchecked assumptions, selecting the text manually if copying fails. | 0 | 100% |
 | Get a build plan | Turn a confirmed summary into five prompts and copy them one at a time into an AI coding tool. | 1 | 85% |
-| Ask for help | Open a contact form from the build plan, check exactly what will be sent and email it to Quinn. | 2.5 | 45% |
+| Ask for help | Open a contact form from the build plan, check exactly what will be sent and email it to Quinn. | 0.5 | 90% |
 | Recover a failed interview | Retry a failed round or review update without losing decisions or unsent edits. | 0 | 100% |
 | Draft an idea | Write and revise a proposal while the browser checks support. | 0 | 100% |
 | Check device support | Find out what the browser needs and recheck after changes. | 0 | 100% |

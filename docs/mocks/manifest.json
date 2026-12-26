@@ -158,7 +158,9 @@
         "L2-027",
         "L2-028",
         "L2-029",
-        "L2-030"
+        "L2-030",
+        "L2-031",
+        "L2-032"
       ],
       "states": [
         "default",
@@ -167,7 +169,10 @@
         "settled",
         "copied-all",
         "manual",
-        "manual-all"
+        "manual-all",
+        "offer",
+        "paused",
+        "blocked"
       ],
       "not_applicable": {
         "loading": "Templates fill in immediately.",
@@ -179,6 +184,37 @@
         "copied-all": "copied all",
         "manual-all": "manual all"
       }
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "kind": "page",
+      "requirements": [
+        "L2-015",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-031",
+        "L2-032",
+        "L2-033"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "removed",
+        "invalid",
+        "limit",
+        "sending",
+        "failed",
+        "sent",
+        "paused",
+        "off"
+      ],
+      "not_applicable": {
+        "loading": "The form works before the summary arrives.",
+        "error": "See failed."
+      },
+      "route": "/contact"
     },
     {
       "id": "help",

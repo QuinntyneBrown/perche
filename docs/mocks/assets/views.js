@@ -391,7 +391,48 @@ globalThis.percheViews = (() => {
       )
       .join('\n')}</ol>
     <p class="sr" role="status">${result === 'prompt' ? 'Prompt copied' : result === 'all' ? 'All prompts copied' : ''}</p>
+    ${v.offer === 'open' || v.offer === 'paused' ? `<section class="result offer"><div class="row apart"><h2>Want help building this?</h2>${v.offer === 'open' ? button('contact', 'Talk to Quinn', 'secondary') : '<p>Not taking new projects right now</p>'}</div>
+     ${v.blocked ? '<p class="gap" role="status">Your browser blocked the new tab. Copy your summary first, then <a href="' + (v.contact || 'contact.html') + '" target="_blank" rel="noopener">open the contact page</a>.</p>' : ''}</section>` : ''}
     ${privacy}
+   </main>`;
+  }
+
+  // The contact page shows everything it will send. Only its Send button sends it.
+  function contact(v) {
+    if (v.status === 'paused' || v.status === 'off') {
+      const paused = v.status === 'paused';
+      return `<main id="main" class="wrap exchange contact">
+    <h1 tabindex="-1">${paused ? 'Not taking new projects right now.' : 'This form isn’t open.'}</h1>
+    <p class="lead">${paused ? 'Your build plan works without help. Copy it before you close its tab.' : 'This copy of perché has nobody to receive messages.'}</p>
+   </main>`;
+    }
+    if (v.status === 'sent') {
+      return `<main id="main" class="wrap exchange contact">
+    <h1 tabindex="-1" aria-describedby="reply">Sent.</h1>
+    <p class="lead" id="reply">Quinn will reply to ${esc(v.email)}.</p>
+   </main>`;
+    }
+    const busy = v.status === 'sending';
+    const lock = busy ? ' readonly' : '';
+    const wrong = (id) => (v.invalid === id ? ` aria-invalid="true" aria-describedby="${id}-error"` : '');
+    const fix = (id, text) => (v.invalid === id ? `<p class="error" role="alert" id="${id}-error">${text}</p>` : '');
+    return `<main id="main" class="wrap exchange contact">
+    <h1 tabindex="-1">Talk to Quinn.</h1>
+    <p class="lead">Check what you’re sending. You can change or remove anything.</p>
+    <form class="paper gap" novalidate autocomplete="on" aria-busy="${busy}">
+     <label class="label" for="email">Email</label>
+     <input id="email" type="email" autocomplete="email" required${lock}${wrong('email')} value="${esc(v.email)}">
+     ${fix('email', 'Enter one email address, such as name@example.com.')}
+     <label class="label" for="name">Name (optional)</label>
+     <input id="name" autocomplete="name" maxlength="100"${lock} value="${esc(v.name)}">
+     <div class="trap" aria-hidden="true"><label>Leave this empty <input id="website" tabindex="-1" autocomplete="off" value="${esc(v.website)}"></label></div>
+     <div class="row apart"><label class="label" for="summary">What you’ll send</label>${button('remove', v.removed ? 'Put it back' : 'Remove', 'link', v.removed ? 'Put it back' : 'Remove', busy)}</div>
+     ${v.removed ? '<p class="sub">Your summary won’t be sent.</p>' : `<textarea id="summary" rows="12" spellcheck="false" placeholder="Paste your summary or describe your project."${lock}${wrong('summary')}>\n${esc(v.text)}</textarea>`}
+     ${fix('summary', 'Shorten this to 60,000 characters.')}
+     <p class="promise">This goes to Quinn by email so he can reply to you. The interview itself stays on your device.</p>
+     ${v.status === 'failed' ? `<div class="error" role="alert"><b>Your message wasn’t sent.</b> Everything you typed is still here. Try again${v.address ? ` or write to <a href="mailto:${esc(v.address)}">${esc(v.address)}</a>` : ' in a few minutes'}.</div>` : ''}
+     <button type="submit" class="primary"${busy ? ' disabled' : ''}>${busy ? 'Sending…' : v.status === 'failed' ? 'Try again' : 'Send to Quinn'}</button>
+    </form>
    </main>`;
   }
 
@@ -427,6 +468,8 @@ globalThis.percheViews = (() => {
    </main>`;
   }
   function render(v) {
+    if (v.screen === 'contact') return `<header class="bar row apart">${art()}${theme}</header>
+   ${contact(v)}`;
     if (v.screen === 'manual') return manual();
     const reset = v.screen !== 'draft' && !v.done && !['starting', 'start error'].includes(v.state);
     return `<header class="bar row apart">${art()}<nav class="row" aria-label="Interview tools">

@@ -16,10 +16,11 @@ For the original tool-lending example, choose **Neighbours lending each other to
 | [Interview](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=mgaqPyf4iaHoLEpP1NwQn2) | Current questions, map, earlier answers, follow-ups, generation and recovery | `state`, `example`, `round`, `theme` |
 | [Review](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=t2zKxSQRHyRadp5HchT2Yc) | Summary, evidence gaps, corrections, confirmation and export | `state`, `example`, `theme` |
 | [Build plan](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=kyxsBpfoy7Y8fiRCeV7wGa) | Copy five prompts one stage at a time | `state`, `offer`, `theme`, `clipboard` |
+| [Contact](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=s8XzqYH6B8yrSTa41r816Q) | Check, edit and send a request for help | `state`, `theme` |
 | [Phone walkthrough](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=uBM51JckAURwCARCnmrm1V) | Three rows of six 390 × 844 views, including dark error and fallback states | Open a view or resize the live design |
 | [Play](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=fBerpamiJ59wYGfK8bfc3h) | Complete transitions with editable inputs | Set `browser` to ready, needs download, already downloading, unsupported, unavailable, insecure or check failed. Choose a one-time interruption with `download` or `model`. Set `clipboard` to denied for manual copy. |
 
-Open the [offline HTML gallery](mocks/index.html) from disk to inspect all 71 states and the [design manual](mocks/pages/manual/default.html). Choose **Try the interview** for a scripted walkthrough. The [coverage table](mocks/README.md#coverage) maps the files to requirements. Add `?theme=dark&chrome=0` to a state URL for an unobstructed dark view.
+Open the [offline HTML gallery](mocks/index.html) from disk to inspect all 84 states and the [design manual](mocks/pages/manual/default.html). Choose **Try the interview** for a scripted walkthrough. The [coverage table](mocks/README.md#coverage) maps the files to requirements. Add `?theme=dark&chrome=0` to a state URL for an unobstructed dark view.
 
 ## Identity and components
 
@@ -55,6 +56,8 @@ Select a screen, then choose the named **state**. Each state supports light and 
 | [Correction](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=t2zKxSQRHyRadp5HchT2Yc) | `edit`, `invalid`, `unclear`, `limit`, `changed`, `kept`, `new question` | Cancel or save a definite answer. Keep or revisit dependent answers. A required new question replaces confirmation with Answer now. |
 | [Confirmed summary](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=t2zKxSQRHyRadp5HchT2Yc) | `confirmed`, `copied`, `manual` | Only explicit confirmation locks the answers. Copy the draft, decisions and outstanding tests, select manually, withdraw approval or start a blank draft. One line below the summary offers a build plan. |
 | [Build plan](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=kyxsBpfoy7Y8fiRCeV7wGa) | `default`, `next`, `last`, `settled`, `copied all`, `manual`, `manual all` | Show the first unchecked claim, then one open prompt. Copying opens the next stage. Back to summary and the browser’s Back button keep the confirmed result. |
+| [Offer of help](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=kyxsBpfoy7Y8fiRCeV7wGa) | `offer`: `open`, `paused`, `off` | End the plan with one button, a note that no projects are being taken, or nothing. The gallery also shows a blocked tab. |
+| [Contact](https://www.magicpatterns.com/os/oNxHjsEXNqRSmroRFBjc5G?file=s8XzqYH6B8yrSTa41r816Q) | `default`, `empty`, `removed`, `invalid`, `sending`, `failed`, `sent`, `paused`, `off` | Show everything that will be sent. Send only on request, keep every field after a failure and confirm the reply address. The gallery also shows a summary over the limit. |
 
 ## Flow audit
 
@@ -73,6 +76,7 @@ The [interview journeys](journeys.md) below trace to the [acceptance criteria](s
 | Correct a decision | Revise the reader. Revisit price and launch in order while keeping the independent budget. | 011, 024 |
 | Confirm and keep the result | Choose **Yes, confirm this** when satisfied. Check that the copy includes the draft, decisions and outstanding tests. | 011, 025 |
 | Get a build plan | Copy the first prompt, check that the next opens, return to the summary and reopen the plan at the same stage. A correction discards it. | 027–030 |
+| Ask for help | Open the contact page from the plan, edit or remove the summary, then send. A failure keeps the text. | 031–035 |
 | Recover a failed interview | Start error, invalid output, failed follow-up and length limits leave the last valid exchange available. | 012, 016 |
 | Draft an idea | Compose during checking, test blank input and check the character limit. | 001 |
 | Check device support | Recheck a failed probe. Compare a missing API with a missing model. | 003 |
@@ -87,4 +91,4 @@ The [interview journeys](journeys.md) below trace to the [acceptance criteria](s
 | Correct a confirmed result | Choose **Make a correction**, check that all answers remain editable and confirm again. | 025 |
 | Try an example | Replace multiline text with an example and restore the exact draft. | 022 |
 
-**Verification.** Magic Patterns type checking and builds passed. The portable design was exercised with the project’s desktop and phone Playwright fixtures. The layout pass checked 64 screen states and the manual at all 13 widths in L2, from 320 to 1,440 px. The build plan was added on 25 December 2026 and is checked at the same widths. Keyboard, setup retry, decision order, revision, confirmation, clipboard denial and automated accessibility samples in both themes passed. The repository suite separately checks the application. Live generation, actual downloads, spoken screen-reader output and performance budgets remain outside this simulated design audit (020–021).
+**Verification.** Magic Patterns type checking and builds passed. The portable design was exercised with the project’s desktop and phone Playwright fixtures. The layout pass checked 64 screen states and the manual at all 13 widths in L2, from 320 to 1,440 px. The build plan and contact page were added on 25 December 2026 and are checked at the same widths. Keyboard, setup retry, decision order, revision, confirmation, clipboard denial and automated accessibility samples in both themes passed. The repository suite separately checks the application. Live generation, actual downloads, spoken screen-reader output and performance budgets remain outside this simulated design audit (020–021).

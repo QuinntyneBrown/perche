@@ -3,6 +3,7 @@ import { begin, respond, revise, confirm, reopen, frontier, dependents } from '.
 import { present } from './round.js';
 import { examples } from './examples.js';
 import { everything, prompts } from './plan.js';
+import { offer } from './offer.js';
 import * as UI from './ui.js';
 
 const root = document.body;
@@ -337,7 +338,7 @@ function openPlan() {
   copyId++;
   plan ??= { open: 0, copied: [], prompts: prompts(UI.summary(v.s).text) };
   plan.result = '';
-  v = { ...v, screen: 'plan', plan, copy: '' };
+  v = { ...v, screen: 'plan', plan, copy: '', offer: offer.status, blocked: false };
   draw('main h1', true);
 }
 window.addEventListener('popstate', () => {
@@ -350,6 +351,19 @@ window.addEventListener('popstate', () => {
     v = { ...v, screen: 'review' };
     draw(action('plan'));
   }
+});
+// This page cannot connect to anything. Hand the summary straight to a contact
+// tab opened from here, and only when that tab asks from this origin.
+const contacts = new Set();
+function contact() {
+  const tab = window.open('contact.html');
+  if (tab) return contacts.add(tab);
+  v.blocked = true;
+  draw('.offer a');
+}
+window.addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !contacts.has(e.source) || e.data !== 'perche:ready' || !plan) return;
+  e.source.postMessage({ perche: 'summary', text: UI.summary(v.s).text }, location.origin);
 });
 async function copyPlan(all) {
   const operation = ++copyId;
@@ -472,6 +486,8 @@ function act(target) {
       if (!leaving) history.back();
       leaving = true;
       return;
+    case 'contact':
+      return contact();
     case 'copy-prompt':
       return copyPlan(false);
     case 'copy-all':

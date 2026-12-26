@@ -2,13 +2,13 @@
 
 ## Overview
 
-The exchange consists of the proposal, questions, replies and review in one tab. The browser runs the interview locally. The author controls the only export through an explicit copy action.
+The exchange consists of the proposal, questions, replies and review in one tab. The browser runs the interview locally. The author controls every export: an explicit copy, or text they check and send from the separate [contact page](../../contact/send-enquiry/).
 
 ## Description
 
 The page in `index.html` disables connections and form destinations through its content security policy. The `interview()` function in `model.js` uses the local Prompt API. A missing model ends the attempt. Browser installation traffic remains separate from page activity.
 
-The design confines state to `app.js` and unsent values to form controls. It excludes exchange data from storage, caches, navigation, logs and cross-tab messages. Fresh pages initialize empty fields with form restoration disabled. A reload discards the previous graph.
+The design confines state to `app.js` and unsent values to form controls. It excludes exchange data from storage, caches, navigation and logs. One cross-tab message is allowed: the summary, after the author opens the contact page. Fresh pages initialize empty fields with form restoration disabled. A reload discards the previous graph.
 
 The `applyPlan()` function in `interview.js` builds a candidate map. The `validateGraph()` walk rejects unknown edges and cycles. The design rejects the entire update for duplicate IDs or attempted settled rewrites. The current merge skips settled proposals. Only the page sets confirmation. The `element()` helper in `ui.js` assigns text content. Locally assigned IDs keep untrusted strings out of markup and resource URLs.
 
@@ -16,8 +16,8 @@ The `applyPlan()` function in `interview.js` builds a candidate map. The `valida
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| `L2-014` | `L1-007` | The app must use the browser Prompt API without an account, backend inference or external lookup. |
-| `L2-015` | `L1-007` | Only the active tab must hold interview state, apart from copies explicitly requested by the user. |
+| `L2-014` | `L1-007` | The app must use the browser Prompt API without an account, backend inference or external lookup. The interview page must send nothing the person writes. |
+| `L2-015` | `L1-007` | Only the active tab must hold interview state, apart from copies the user explicitly requests and a summary the user carries to the contact page. |
 | `L2-016` | `L1-007` | The page must retain control over decisions and render user and model strings as text. |
 
 ## Diagrams

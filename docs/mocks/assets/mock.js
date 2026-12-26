@@ -279,6 +279,29 @@
     if (result === 'manual') ($('#idea') || $('.manual textarea')).select();
     else focus(action('copy'));
   }
+  // Nothing leaves this page. Sending only shows the next state.
+  function readContact() {
+    v.email = $('#email').value.trim();
+    v.name = $('#name').value.trim();
+    if (!v.removed) v.text = $('#summary').value;
+  }
+  app.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (v.status === 'sending') return;
+    readContact();
+    v.invalid = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)
+      ? 'email'
+      : !v.removed && v.text.length > 60000
+        ? 'summary'
+        : '';
+    if (v.invalid) return draw('#' + v.invalid);
+    v.status = 'sending';
+    draw();
+    timer = setTimeout(() => {
+      v.status = 'sent';
+      draw('h1', true);
+    }, 1350);
+  });
   async function copyPlan(all) {
     const { plan } = v;
     let copied = true;
@@ -300,6 +323,7 @@
   }
   app.addEventListener('input', (e) => {
     const { id, value } = e.target;
+    if (v.screen === 'contact') return;
     if (id === 'idea') {
       v.draft = value;
       v.error = v.message = v.old = v.copy = '';
@@ -387,6 +411,7 @@
         go('plan', 'default', v.s);
         v.plan = plan || I.plan(v.s);
         v.plan.result = '';
+        v.offer = 'open';
         return draw('main h1', true);
       }
       case 'back': {
@@ -395,6 +420,16 @@
         v.plan = plan;
         return focus(action('plan'));
       }
+      case 'contact': {
+        const { text } = UI.summary(v.s);
+        go('contact', 'default');
+        v.text = text;
+        return draw('main h1', true);
+      }
+      case 'remove':
+        readContact();
+        v.removed = !v.removed;
+        return draw(action('remove'));
       case 'copy-prompt':
         return copyPlan(false);
       case 'copy-all':

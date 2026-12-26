@@ -307,6 +307,19 @@ globalThis.percheInterview = (() => {
           }[state] || '';
       }
     }
+    if (screen === 'contact') {
+      const done = ['sending', 'failed', 'sent'].includes(state);
+      return Object.assign(v, {
+        status: ['sending', 'failed', 'sent', 'paused', 'off'].includes(state) ? state : '',
+        invalid: { invalid: 'email', limit: 'summary' }[state] || '',
+        email: done || state === 'limit' ? 'ada@example.com' : state === 'invalid' ? 'ada@example' : '',
+        name: done ? 'Ada' : '',
+        text: state === 'empty' ? '' : state === 'limit' ? 'A'.repeat(60001) : globalThis.percheViews.summary(demo('idea', 99)).text,
+        website: '',
+        address: 'hello@example.com',
+        removed: state === 'removed'
+      });
+    }
     if (screen === 'plan') {
       v.s = demo('idea', 99);
       if (state === 'settled') for (const a of Object.values(v.s.answers)) a.own = true;
@@ -317,6 +330,10 @@ globalThis.percheInterview = (() => {
       if (state === 'copied all') v.plan.result = 'all';
       if (state === 'manual') v.plan.result = 'prompt manual';
       if (state === 'manual all') v.plan.result = 'all manual';
+      if (['offer', 'blocked'].includes(state)) v.offer = 'open';
+      if (state === 'paused') v.offer = state;
+      v.blocked = state === 'blocked';
+      v.contact = '../contact/default.html';
       return v;
     }
     if (state === 'discard') v.modal = 'discard';

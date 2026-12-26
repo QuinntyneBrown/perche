@@ -1,6 +1,6 @@
 # 032 — Ask for help from the build plan
 
-**Status:** Open · **Type:** Slice · **Journey:** Ask for help · **Effort:** 2 days
+**Status:** Completed · **Type:** Slice · **Journey:** Ask for help · **Effort:** 2 days
 
 ## Goal
 
@@ -20,10 +20,18 @@ Give someone who has a build plan one quiet way to ask Quinn for help. They see 
 
 ## Definition of done
 
-- [ ] Journeys, Magic Patterns, HTML mocks and design system cover the contact page and the offer.
-- [ ] Extend the [detailed design](../detailed-designs/contact/send-enquiry/).
-- [ ] Watch the acceptance tests fail, then make them pass.
-- [ ] Hand the summary to the new tab without putting it in an address, storage or a log.
-- [ ] Prove the interview page still sends nothing and the contact page sends only after Send.
-- [ ] Update the brief, [PRIVACY.md](../../PRIVACY.md) and L2-014 together.
-- [ ] Pass `npm run check`.
+- [x] Journeys, Magic Patterns, HTML mocks and design system cover the contact page and the offer.
+- [x] Extend the [detailed design](../detailed-designs/contact/send-enquiry/).
+- [x] Watch the acceptance tests fail, then make them pass.
+- [x] Hand the summary to the new tab without putting it in an address, storage or a log.
+- [x] Prove the interview page still sends nothing and the contact page sends only after Send.
+- [x] Update the brief, [PRIVACY.md](../../PRIVACY.md) and L2-014 together.
+- [x] Pass `npm run check`.
+
+## Notes
+
+- The offer is off until `PERCHE_OFFER` is set, so merging this work shows nothing new to visitors. The [settings](../detailed-designs/contact/send-enquiry/README.md#settings) list what to enter.
+- The tests ran against the page with the implementation removed to confirm that they fail without it.
+- If someone sends within two seconds of opening the form, the page waits out the rest of the API’s minimum before it sends.
+- Screenshots exposed a clash between a new class and the help icon’s class. A test now guards the header.
+- Real delivery is [issue 033](033-live-enquiry.md).

@@ -2,6 +2,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createReceiver, limits } from './api/enquiry.js';
+import { publish } from './tools/offer.mjs';
 
 const types = {
   html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2'
@@ -29,6 +30,11 @@ const port = Number(process.env.PORT || 4173);
 createServer(async (request, response) => {
   const path = request.url === '/' ? '/index.html' : request.url.split('?')[0];
   if (path === '/api/contact' && request.method === 'POST') return contact(request, response).catch(() => response.destroy());
+  // Preview the offer locally with PERCHE_OFFER=open.
+  if (path === '/offer.js' && process.env.PERCHE_OFFER) {
+    response.writeHead(200, { 'Content-Type': types.js, 'Cache-Control': 'no-store' });
+    return response.end(publish(process.env));
+  }
   const match = /^\/(?:fonts\/)?[\w-]+\.(html|css|js|svg|png|woff2)$/.exec(path);
   if (match && request.method === 'GET') {
     try {

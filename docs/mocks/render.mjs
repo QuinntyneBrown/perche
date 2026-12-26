@@ -41,7 +41,7 @@ emit(
     'return { prompts, everything };\n})();\n'
 );
 
-const stages = ['draft', 'interview', 'review', 'plan'];
+const stages = ['draft', 'interview', 'review', 'plan', 'contact'];
 const names = { plan: 'Build plan' };
 const files = manifest.screens.flatMap((screen) =>
   screen.states.map((state) => {
@@ -100,7 +100,7 @@ function snapshot(file) {
 <meta name="mock:state" content="${state}">
 <meta name="mock:requirements" content="${screen.requirements.join(' ')}">
 <meta name="description" content="${title} in the perché offline walkthrough.">`;
-  const note = ['starting', 'thinking', 'downloading', 'finishing', 'checking', 'loading'].includes(design)
+  const note = ['starting', 'thinking', 'downloading', 'finishing', 'checking', 'loading', 'sending'].includes(design)
     ? 'Paused for inspection. Choose another state to advance.'
     : 'Scripted interview · Use fictional text';
   return `${head(title, meta, '../../')}
@@ -137,7 +137,13 @@ const groups = [
   ],
   [
     ['One stage at a time', 'default', 'next', 'last', 'settled'],
-    ['Copying', 'copied all', 'manual', 'manual all']
+    ['Copying', 'copied all', 'manual', 'manual all'],
+    ['Offer of help', 'offer', 'paused', 'blocked']
+  ],
+  [
+    ['Form', 'default', 'empty', 'removed', 'invalid', 'limit'],
+    ['Sending', 'sending', 'failed', 'sent'],
+    ['Closed', 'paused', 'off']
   ]
 ];
 function gallery() {
@@ -148,12 +154,13 @@ function gallery() {
   }
   const cards = stages.map((stage, i) => {
     const find = (state) => files.find((f) => f.stage === stage && f.design === state);
-    const preview = find(['download', 'default', 'review', 'default'][i]);
+    const preview = find(['download', 'default', 'review', 'default', 'default'][i]);
     const description = [
       'Write a proposal and set up local AI.',
       'Test assumptions in dependency order.',
       'Correct, confirm and copy the result.',
-      'Copy prompts for an AI coding tool.'
+      'Copy prompts for an AI coding tool.',
+      'Check and send a request for help.'
     ][i];
     return `<article class="paper stage" id="${stage}">
      <a class="preview" href="${preview.path}" aria-label="Open ${label(stage)}">
