@@ -35,6 +35,7 @@
 - [033 — Send a real enquiry from the live site](033-live-enquiry.md)
 - [034 — Add a build plan and an offer of help](034-optional-layers.md)
 - [035 — Set creative defaults for videos](035-video-defaults.md)
+- [036 — Film the build plan and the offer of help](036-build-plan-film.md)
 
 The [live index](http://127.0.0.1:4321) reads numbered files directly and refreshes when you save.
 

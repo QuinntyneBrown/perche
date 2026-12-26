@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Now build it</title>
+<link rel="stylesheet" href="/web/tokens.css">
+<style>
+  html, body { margin: 0; background: #0f2a20; }
+  #frame { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  .line { position: absolute; margin: 0; font: 500 118px/1.02 Newsreader; letter-spacing: -.03em; white-space: nowrap; font-optical-sizing: auto; }
+  .line em { font-style: italic; font-weight: 400; }
+  .line .w { display: inline-block; overflow: hidden; padding: .12em .09em .22em; margin: -.12em -.09em -.22em; vertical-align: top; }
+  .line .w > i { display: inline-block; font-style: inherit; }
+  .tag { position: absolute; left: 96px; bottom: 40px; font: 500 21px/1 'DM Sans'; letter-spacing: .01em; }
+  .logo { position: absolute; }
+</style>
+<script type="importmap">{ "imports": { "three": "/.cache/launch/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body><div id="frame"><canvas width="1920" height="1080"></canvas></div><script type="module" src="film.js"></script></body>
+</html>

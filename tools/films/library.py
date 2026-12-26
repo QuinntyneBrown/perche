@@ -33,7 +33,7 @@ cards=[]
 index=['# Perche journey films','','Open the [video library](index.html) in a browser or choose a film below. The [production guide](../../tools/films/README.md) explains how to rebuild them.','',
 'These are recordings of the local Perche app in Chromium. The demo supplies scripted responses from the model, device support and download events, and clipboard results. The screen reader film demonstrates browser accessibility information with narration. It does not record a screen reader voice.','',
 'Kokoro AF Heart narrates over *Port of Spain Carnival Flow* by u_98673jp944. The player has no captions. Each folder includes a separate transcript, soundtrack, chapter player and run sheet.','',
-'| Film | Journey | Runtime |','| --- | --- | ---: |']
+'**New:** [Now build it](build-plan/README.md) shows the build plan and the offer of help in 81 seconds.','','| Film | Journey | Runtime |','| --- | --- | ---: |']
 for i,(folder,(journey,description)) in enumerate(zip(movies,rows),1):
     m=json.loads((folder/'timing.json').read_text())
     name=folder.name
@@ -61,4 +61,5 @@ for i,(folder,(journey,description)) in enumerate(zip(movies,rows),1):
 (base/'README.md').write_text('\n'.join(index)+'\n')
 (base/'index.html').write_text(page('Journey films',"""<h1>One idea. <em>23 journeys.</em></h1>
 <p>Watch a café booking idea take shape in Perche. Each short film shows the running app with scripted AI and browser services.</p>
+<p><a href="build-plan/slides.html">New: watch the build plan film</a></p>
 <div class="grid">"""+'\n'.join(cards)+'</div>'))
