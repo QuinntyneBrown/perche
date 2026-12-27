@@ -354,7 +354,7 @@ globalThis.percheViews = (() => {
        <h2>What you decided</h2><p>${esc(line)}</p><p role="status" class="sub">${esc(v.message)}</p>
        ${decisions.map((d) => decision(v, d, affected)).join('\n')}
        ${claims.length ? '<h2>What nobody has checked</h2>' + claims.map((c) => `<div class="claim"><p><b>Assumption. </b>${esc(c.claim)}</p><p><b>Test. </b>${esc(c.test)}</p></div>`).join('\n') : ''}
-     </div>${privacy}</div>
+     </div>${done ? `<p class="onward">Building this as software? ${button('plan', 'Get a build plan', 'link')}</p>` : ''}${privacy}</div>
     </div>
    </main>
    ${
@@ -364,6 +364,76 @@ globalThis.percheViews = (() => {
    ${pending.length ? button('again', 'Answer now ' + icon('arrow'), 'primary', '', !!v.edit) : button('confirm', icon('check') + ' Yes, confirm this', 'primary', '', !!v.edit || !!affected.length)}
    </div></footer>`
    }`;
+  }
+
+  // One prompt is open at a time. The rest show their titles.
+  function plan(v) {
+    const { open, copied, prompts, result } = v.plan;
+    const claim = summary(v.s).claims[0];
+    const current = prompts[open];
+    const manual = (which) => (result === which ? '<p class="error" role="alert">Clipboard access is off. Select the text and choose Copy.</p>' : '');
+    return `<main id="main" class="wrap exchange plan">
+    <p class="eyebrow">Build plan</p>
+    <h1 tabindex="-1">Build it one stage at a time.</h1>
+    <p class="lead">Paste each prompt into your AI coding tool. Finish one stage before you copy the next.</p>
+    <div class="result gap"><div class="row actions">${button('back', icon('undo') + 'Back to summary', 'secondary')}${button('copy-all', icon(result === 'all' ? 'check' : 'copy') + (result === 'all' ? 'Copied all' : 'Copy all'))}</div>
+     <p class="sub">Reloading or closing this tab clears the plan. Copying all includes your summary.</p>
+     ${result === 'all manual' ? `<div class="manual">${manual('all manual')}<textarea readonly aria-label="Prompts to copy">${esc(globalThis.perchePrompts.everything(prompts))}</textarea></div>` : ''}</div>
+    ${claim ? `<div class="claim before"><p><b>Before you build, find out whether this is true.</b> ${esc(claim.claim)}</p><p><b>Test. </b>${esc(claim.test)}</p></div>` : ''}
+    <ol class="steps">${prompts
+      .map(
+        (p, i) => `<li class="paper step"><h2>${`<button type="button" data-action="step-${i}" aria-expanded="${i === open}"${i === open ? ` aria-controls="step-${i}"` : ''}><span class="num">${i + 1}</span><span class="name">${p.title}${p.note ? ` <small>${p.note}</small>` : ''}</span>${copied[i] ? `<span class="tag">${icon('check')} Copied</span>` : ''}${icon('down')}</button>`}</h2>${
+          i !== open
+            ? ''
+            : `<div id="step-${i}"><textarea readonly rows="12" aria-label="${p.title} prompt">${esc(current.text)}</textarea>${manual('prompt manual')}
+       <div class="row apart"><small>${i ? 'This prompt reads the files saved by the first.' : 'Pasting this shares your summary with that tool.'}</small>${button('copy-prompt', icon('copy') + 'Copy prompt', 'primary')}</div></div>`
+        }</li>`
+      )
+      .join('\n')}</ol>
+    <p class="sr" role="status">${result === 'prompt' ? 'Prompt copied' : result === 'all' ? 'All prompts copied' : ''}</p>
+    ${v.offer === 'open' || v.offer === 'paused' ? `<section class="result offer"><div class="row apart"><h2>Want help building this?</h2>${v.offer === 'open' ? button('contact', 'Talk to Quinn', 'secondary') : '<p>Not taking new projects right now</p>'}</div>
+     ${v.blocked ? '<p class="gap" role="status">Your browser blocked the new tab. Copy your summary first, then <a href="' + (v.contact || 'contact.html') + '" target="_blank" rel="noopener">open the contact page</a>.</p>' : ''}</section>` : ''}
+    ${privacy}
+   </main>`;
+  }
+
+  // The contact page shows everything it will send. Only its Send button sends it.
+  function contact(v) {
+    if (v.status === 'paused' || v.status === 'off') {
+      const paused = v.status === 'paused';
+      return `<main id="main" class="wrap exchange contact">
+    <h1 tabindex="-1">${paused ? 'Not taking new projects right now.' : 'This form isn’t open.'}</h1>
+    <p class="lead">${paused ? 'Your build plan works without help. Copy it before you close its tab.' : 'This copy of perché has nobody to receive messages.'}</p>
+   </main>`;
+    }
+    if (v.status === 'sent') {
+      return `<main id="main" class="wrap exchange contact">
+    <h1 tabindex="-1" aria-describedby="reply">Sent.</h1>
+    <p class="lead" id="reply">Quinn will reply to ${esc(v.email)}.</p>
+   </main>`;
+    }
+    const busy = v.status === 'sending';
+    const lock = busy ? ' readonly' : '';
+    const wrong = (id) => (v.invalid === id ? ` aria-invalid="true" aria-describedby="${id}-error"` : '');
+    const fix = (id, text) => (v.invalid === id ? `<p class="error" role="alert" id="${id}-error">${text}</p>` : '');
+    return `<main id="main" class="wrap exchange contact">
+    <h1 tabindex="-1">Talk to Quinn.</h1>
+    <p class="lead">Check what you’re sending. You can change or remove anything.</p>
+    <form class="paper gap" novalidate autocomplete="on" aria-busy="${busy}">
+     <label class="label" for="email">Email</label>
+     <input id="email" type="email" autocomplete="email" required${lock}${wrong('email')} value="${esc(v.email)}">
+     ${fix('email', 'Enter one email address, such as name@example.com.')}
+     <label class="label" for="name">Name (optional)</label>
+     <input id="name" autocomplete="name" maxlength="100"${lock} value="${esc(v.name)}">
+     <div class="trap" aria-hidden="true"><label>Leave this empty <input id="website" tabindex="-1" autocomplete="off" value="${esc(v.website)}"></label></div>
+     <div class="row apart"><label class="label" for="summary">What you’ll send</label>${button('remove', v.removed ? 'Put it back' : 'Remove', 'link', v.removed ? 'Put it back' : 'Remove', busy)}</div>
+     ${v.removed ? '<p class="sub">Your summary won’t be sent.</p>' : `<textarea id="summary" rows="12" spellcheck="false" placeholder="Paste your summary or describe your project."${lock}${wrong('summary')}>\n${esc(v.text)}</textarea>`}
+     ${fix('summary', 'Shorten this to 60,000 characters.')}
+     <p class="promise">This goes to Quinn by email so he can reply to you. The interview itself stays on your device.</p>
+     ${v.status === 'failed' ? `<div class="error" role="alert"><b>Your message wasn’t sent.</b> Everything you typed is still here. Try again${v.address ? ` or write to <a href="mailto:${esc(v.address)}">${esc(v.address)}</a>` : ' in a few minutes'}.</div>` : ''}
+     <button type="submit" class="primary"${busy ? ' disabled' : ''}>${busy ? 'Sending…' : v.status === 'failed' ? 'Try again' : 'Send to Quinn'}</button>
+    </form>
+   </main>`;
   }
 
   function manual() {
@@ -398,13 +468,15 @@ globalThis.percheViews = (() => {
    </main>`;
   }
   function render(v) {
+    if (v.screen === 'contact') return `<header class="bar row apart">${art()}${theme}</header>
+   ${contact(v)}`;
     if (v.screen === 'manual') return manual();
     const reset = v.screen !== 'draft' && !v.done && !['starting', 'start error'].includes(v.state);
     return `<header class="bar row apart">${art()}<nav class="row" aria-label="Interview tools">
     ${reset ? button('discard', 'Start over', '', '', v.state === 'thinking') : ''}
     ${button('help', icon('help') + '<span>How it works</span>', 'tool', 'How it works')}${theme}
    </nav></header>
-   ${{ draft, interview, review }[v.screen](v)}
+   ${{ draft, interview, review, plan }[v.screen](v)}
    ${v.modal ? dialog(v) : ''}`;
   }
   return {

@@ -6,6 +6,8 @@ These are recordings of the local Perche app in Chromium. The demo supplies scri
 
 Kokoro AF Heart narrates over *Port of Spain Carnival Flow* by u_98673jp944. The player has no captions. Each folder includes a separate transcript, soundtrack, chapter player and run sheet.
 
+**New:** [Now build it](build-plan/README.md) shows the build plan and the offer of help in 81 seconds.
+
 | Film | Journey | Runtime |
 | --- | --- | ---: |
 | [01](01-private/README.md) | [Stress-test a proposal privately](01-private/01-private.mp4) | 0:31 |

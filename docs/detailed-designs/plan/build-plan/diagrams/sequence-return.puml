@@ -1,0 +1,41 @@
+@startuml
+title Return — Turn a summary into a build plan
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — perche page" #E0F2FE
+ participant "ui.js" as a
+end box
+box "Backend — local application logic" #ECFDF3
+ participant "app.js" as b
+ participant "plan.js" as c
+end box
+box "Backend — browser services" #FFF4E5
+ participant "browser history" as e
+end box
+user -> e : Back
+e -> b : popstate L2-030
+b --> a : Confirmed summary, plan kept
+user -> a : Get a build plan
+a -> b : Open the plan
+b --> a : Same stage and copied marks
+user -> e : Back
+user -> a : Make a correction
+a -> b : Withdraw confirmation
+b -> b : Discard the plan
+user -> e : Forward
+e -> b : popstate
+b -> b : Ignore while unconfirmed
+@enduml

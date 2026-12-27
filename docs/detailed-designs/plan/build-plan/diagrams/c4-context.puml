@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Turn a summary into a build plan
+Person(user, "Author")
+System(app, "perche", "Private proposal interview")
+System_Ext(env, "the system clipboard")
+System_Ext(tool, "AI coding tool", "Chosen by the author")
+Rel(user, app, "Asks for a build plan")
+Rel(app, env, "Writes one prompt")
+Rel(user, tool, "Pastes each prompt")
+@enduml

@@ -2,12 +2,14 @@ import { availability, install, interview } from './model.js';
 import { begin, respond, revise, confirm, reopen, frontier, dependents } from './interview.js';
 import { present } from './round.js';
 import { examples } from './examples.js';
+import { everything, prompts } from './plan.js';
+import { offer } from './offer.js';
 import * as UI from './ui.js';
 
 const root = document.body;
 const $ = (selector) => document.querySelector(selector);
 const app = $('#surface');
-let active, graph, opener, copyId = 0;
+let active, graph, opener, plan, leaving, copyId = 0;
 let v = draftView('');
 function draftView(draft) {
   return { screen: 'draft', status: 'checking', draft, error: '', message: '', progress: 0 };
@@ -101,7 +103,7 @@ function reset(blank) {
   abort();
   close();
   v = draftView(blank ? '' : v.s.draft);
-  graph = undefined;
+  graph = plan = undefined;
   draw('#idea', true);
   check();
 }
@@ -328,6 +330,61 @@ async function copy() {
   if (result === 'manual') ($('#idea') || $('.manual textarea')).select();
   else focus(action('copy'));
 }
+
+// The plan belongs to one confirmed summary. Keep it between visits and let a
+// correction discard it. The history entry only names the screen.
+function openPlan() {
+  close();
+  copyId++;
+  plan ??= { open: 0, copied: [], prompts: prompts(UI.summary(v.s).text) };
+  plan.result = '';
+  v = { ...v, screen: 'plan', plan, copy: '', offer: offer.status, blocked: false };
+  draw('main h1', true);
+}
+window.addEventListener('popstate', () => {
+  leaving = false;
+  if (history.state?.screen === 'plan') {
+    if (v.screen === 'review' && graph.confirmed) openPlan();
+  } else if (v.screen === 'plan') {
+    close();
+    copyId++;
+    v = { ...v, screen: 'review' };
+    draw(action('plan'));
+  }
+});
+// This page cannot connect to anything. Hand the summary straight to a contact
+// tab opened from here, and only when that tab asks from this origin.
+const contacts = new Set();
+function contact() {
+  const tab = window.open('contact.html');
+  if (tab) return contacts.add(tab);
+  v.blocked = true;
+  draw('.offer a');
+}
+window.addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !contacts.has(e.source) || e.data !== 'perche:ready' || !plan) return;
+  e.source.postMessage({ perche: 'summary', text: UI.summary(v.s).text }, location.origin);
+});
+async function copyPlan(all) {
+  const operation = ++copyId;
+  const { open } = plan;
+  let copied = true;
+  try {
+    await navigator.clipboard.writeText(all ? everything(plan.prompts) : plan.prompts[open].text);
+  } catch {
+    copied = false;
+  }
+  if (operation !== copyId) return;
+  plan.result = (all ? 'all' : 'prompt') + (copied ? '' : ' manual');
+  if (all || !copied) {
+    draw(all && copied ? action('copy-all') : '');
+    if (!copied) $(all ? '.manual textarea' : '.step textarea').select();
+    return;
+  }
+  plan.copied[open] = true;
+  plan.open = Math.min(open + 1, plan.prompts.length - 1);
+  draw(action('step-' + plan.open));
+}
 app.addEventListener('input', (e) => {
   const { id, value } = e.target;
   if (id === 'idea') {
@@ -421,8 +478,23 @@ function act(target) {
       v.done = true;
       v.message = '';
       return draw('h1', true);
+    case 'plan':
+      history.pushState({ screen: 'plan' }, '');
+      return openPlan();
+    case 'back':
+      // A second activation before the browser responds would leave the site.
+      if (!leaving) history.back();
+      leaving = true;
+      return;
+    case 'contact':
+      return contact();
+    case 'copy-prompt':
+      return copyPlan(false);
+    case 'copy-all':
+      return copyPlan(true);
     case 'correct':
       copyId++;
+      plan = undefined;
       graph = { ...graph, confirmed: false };
       v.done = false;
       v.copy = '';
@@ -434,6 +506,11 @@ function act(target) {
     if (v.draft && !v.example)
       showModal('replace', target);
     else fill(v.replacement);
+  } else if (verb === 'step') {
+    copyId++;
+    plan.open = Number(id);
+    plan.result = '';
+    draw(action(key));
   } else if (verb === 'accept') {
     const reply = (v.s.replies[id] ??= { text: '' });
     reply.accepted = !reply.accepted;
@@ -454,5 +531,7 @@ function act(target) {
   }
 }
 
+// A reload clears the interview, so an old plan entry has nothing to reopen.
+history.replaceState(null, '');
 draw();
 check();

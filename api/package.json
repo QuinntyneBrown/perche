@@ -1,0 +1,13 @@
+{
+  "name": "perche-api",
+  "private": true,
+  "type": "module",
+  "main": "contact.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@azure/functions": "4.17.1",
+    "nodemailer": "11.2.0"
+  }
+}

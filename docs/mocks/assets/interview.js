@@ -158,6 +158,12 @@ globalThis.percheInterview = (() => {
     return s;
   }
 
+  // Use the product's templates. The renderer copies them from web/plan.js.
+  function plan(s) {
+    const { text } = globalThis.percheViews.summary(s);
+    return { open: 0, copied: [], result: '', prompts: globalThis.perchePrompts.prompts(text) };
+  }
+
   function start(screen, state) {
     const v = {
       screen,
@@ -301,6 +307,35 @@ globalThis.percheInterview = (() => {
           }[state] || '';
       }
     }
+    if (screen === 'contact') {
+      const done = ['sending', 'failed', 'sent'].includes(state);
+      return Object.assign(v, {
+        status: ['sending', 'failed', 'sent', 'paused', 'off'].includes(state) ? state : '',
+        invalid: { invalid: 'email', limit: 'summary' }[state] || '',
+        email: done || state === 'limit' ? 'ada@example.com' : state === 'invalid' ? 'ada@example' : '',
+        name: done ? 'Ada' : '',
+        text: state === 'empty' ? '' : state === 'limit' ? 'A'.repeat(60001) : globalThis.percheViews.summary(demo('idea', 99)).text,
+        website: '',
+        address: 'hello@example.com',
+        removed: state === 'removed'
+      });
+    }
+    if (screen === 'plan') {
+      v.s = demo('idea', 99);
+      if (state === 'settled') for (const a of Object.values(v.s.answers)) a.own = true;
+      v.done = true;
+      v.plan = plan(v.s);
+      if (state === 'next') Object.assign(v.plan, { open: 1, copied: [true], result: 'prompt' });
+      if (state === 'last') Object.assign(v.plan, { open: 4, copied: [true, true, true, true] });
+      if (state === 'copied all') v.plan.result = 'all';
+      if (state === 'manual') v.plan.result = 'prompt manual';
+      if (state === 'manual all') v.plan.result = 'all manual';
+      if (['offer', 'blocked'].includes(state)) v.offer = 'open';
+      if (state === 'paused') v.offer = state;
+      v.blocked = state === 'blocked';
+      v.contact = '../contact/default.html';
+      return v;
+    }
     if (state === 'discard') v.modal = 'discard';
     if (['copied', 'manual'].includes(state)) v.copy = state;
     return v;
@@ -318,6 +353,7 @@ globalThis.percheInterview = (() => {
     advance,
     reopen,
     revise,
+    plan,
     start
   };
 })();

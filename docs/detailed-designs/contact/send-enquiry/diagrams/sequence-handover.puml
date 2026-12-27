@@ -1,0 +1,35 @@
+@startuml
+title Handover — Send an enquiry
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Author" as user
+box "Frontend — interview tab" #E0F2FE
+ participant "app.js" as a
+end box
+box "Frontend — contact tab" #ECFDF3
+ participant "contact.js" as b
+end box
+user -> a : Talk to Quinn L2-031
+a -> b : Open in a new tab
+alt Opened
+b -> a : ready, own origin only
+a -> a : Check window and origin L2-032
+a -> b : Summary, own origin only
+b -> b : Check opener and origin
+b --> user : Summary in the form
+else Blocked
+a --> user : Link to an empty form
+end
+@enduml

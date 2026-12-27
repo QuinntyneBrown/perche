@@ -1,0 +1,188 @@
+{
+ "duration": 81.328,
+ "beat": 0.5357142857142857,
+ "first": 0.435,
+ "cues": [
+  {
+   "id": "untangled",
+   "part": "The blank page",
+   "text": "You untangled the idea.",
+   "start": 0.971,
+   "end": 2.369
+  },
+  {
+   "id": "answered",
+   "text": "You answered the hard questions.",
+   "start": 3.114,
+   "end": 4.802
+  },
+  {
+   "id": "blank",
+   "text": "So why is the next page still blank?",
+   "start": 5.792,
+   "end": 7.707
+  },
+  {
+   "id": "settled",
+   "part": "One more line",
+   "text": "Perché used to stop here. That's settled.",
+   "start": 10.078,
+   "end": 12.484
+  },
+  {
+   "id": "line",
+   "text": "Now there's one more line.",
+   "start": 13.828,
+   "end": 15.216
+  },
+  {
+   "id": "plan",
+   "text": "Get a build plan.",
+   "start": 15.971,
+   "end": 16.984
+  },
+  {
+   "id": "instant",
+   "text": "One click. No waiting. No new questions.",
+   "start": 18.114,
+   "end": 20.602
+  },
+  {
+   "id": "check",
+   "part": "Check this first",
+   "text": "First, it points to something nobody has checked yet, and how to test it, before you build.",
+   "start": 22.935,
+   "end": 27.787
+  },
+  {
+   "id": "five",
+   "part": "Five prompts",
+   "text": "Then, five prompts for the AI coding tool you already use.",
+   "start": 29.364,
+   "end": 32.951
+  },
+  {
+   "id": "s0",
+   "text": "Requirements.",
+   "start": 33.649,
+   "end": 34.541
+  },
+  {
+   "id": "s1",
+   "text": "Design.",
+   "start": 34.721,
+   "end": 35.395
+  },
+  {
+   "id": "s2",
+   "text": "Slices.",
+   "start": 35.792,
+   "end": 36.576
+  },
+  {
+   "id": "s3",
+   "text": "Build one slice.",
+   "start": 36.864,
+   "end": 37.919
+  },
+  {
+   "id": "s4",
+   "text": "Review before launch.",
+   "start": 38.471,
+   "end": 39.656
+  },
+  {
+   "id": "copy",
+   "part": "Copy and go",
+   "text": "Copy one, and the next one opens.",
+   "start": 41.685,
+   "end": 43.637
+  },
+  {
+   "id": "once",
+   "text": "The first one carries everything you decided, so you only explain it once.",
+   "start": 44.899,
+   "end": 49.007
+  },
+  {
+   "id": "alone",
+   "part": "Talk to Quinn",
+   "text": "And if you'd rather not build it alone?",
+   "start": 50.792,
+   "end": 52.526
+  },
+  {
+   "id": "talk",
+   "text": "Talk to Quinn.",
+   "start": 54.006,
+   "end": 54.897
+  },
+  {
+   "id": "comes",
+   "text": "Your summary comes with you.",
+   "start": 56.149,
+   "end": 57.556
+  },
+  {
+   "id": "read",
+   "text": "Read it.",
+   "start": 58.828,
+   "end": 59.467
+  },
+  {
+   "id": "change",
+   "text": "Change it.",
+   "start": 59.899,
+   "end": 60.642
+  },
+  {
+   "id": "take",
+   "text": "Take it out.",
+   "start": 61.506,
+   "end": 62.353
+  },
+  {
+   "id": "back",
+   "text": "Put it back.",
+   "start": 62.578,
+   "end": 63.334
+  },
+  {
+   "id": "send",
+   "text": "Nothing is sent, until you press Send.",
+   "start": 64.185,
+   "end": 66.312
+  },
+  {
+   "id": "tangle",
+   "part": "Now build it",
+   "text": "From a tangle,",
+   "start": 69.006,
+   "end": 69.824
+  },
+  {
+   "id": "toplan",
+   "text": "to a plan,",
+   "start": 70.614,
+   "end": 71.369
+  },
+  {
+   "id": "hand",
+   "text": "to a helping hand.",
+   "start": 72.221,
+   "end": 73.338
+  },
+  {
+   "id": "done",
+   "text": "That's settled.",
+   "start": 74.899,
+   "end": 75.705
+  },
+  {
+   "id": "build",
+   "text": "Now build it.",
+   "start": 76.506,
+   "end": 77.377
+  }
+ ]
+}

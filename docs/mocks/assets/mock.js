@@ -279,8 +279,51 @@
     if (result === 'manual') ($('#idea') || $('.manual textarea')).select();
     else focus(action('copy'));
   }
+  // Nothing leaves this page. Sending only shows the next state.
+  function readContact() {
+    v.email = $('#email').value.trim();
+    v.name = $('#name').value.trim();
+    if (!v.removed) v.text = $('#summary').value;
+  }
+  app.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (v.status === 'sending') return;
+    readContact();
+    v.invalid = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)
+      ? 'email'
+      : !v.removed && v.text.length > 60000
+        ? 'summary'
+        : '';
+    if (v.invalid) return draw('#' + v.invalid);
+    v.status = 'sending';
+    draw();
+    timer = setTimeout(() => {
+      v.status = 'sent';
+      draw('h1', true);
+    }, 1350);
+  });
+  async function copyPlan(all) {
+    const { plan } = v;
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(
+        all ? globalThis.perchePrompts.everything(plan.prompts) : plan.prompts[plan.open].text
+      );
+    } catch {
+      copied = false;
+    }
+    if (plan !== v.plan) return;
+    plan.result = (all ? 'all' : 'prompt') + (copied ? '' : ' manual');
+    if (!all && copied) {
+      plan.copied[plan.open] = true;
+      plan.open = Math.min(plan.open + 1, plan.prompts.length - 1);
+    }
+    draw(action(all ? 'copy-all' : 'step-' + plan.open));
+    if (!copied) $(all ? '.manual textarea' : '.step textarea').select();
+  }
   app.addEventListener('input', (e) => {
     const { id, value } = e.target;
+    if (v.screen === 'contact') return;
     if (id === 'idea') {
       v.draft = value;
       v.error = v.message = v.old = v.copy = '';
@@ -363,7 +406,36 @@
         v.done = true;
         v.message = '';
         return draw('h1', true);
+      case 'plan': {
+        const { plan } = v;
+        go('plan', 'default', v.s);
+        v.plan = plan || I.plan(v.s);
+        v.plan.result = '';
+        v.offer = 'open';
+        return draw('main h1', true);
+      }
+      case 'back': {
+        const { plan } = v;
+        go('review', 'confirmed', v.s);
+        v.plan = plan;
+        return focus(action('plan'));
+      }
+      case 'contact': {
+        const { text } = UI.summary(v.s);
+        go('contact', 'default');
+        v.text = text;
+        return draw('main h1', true);
+      }
+      case 'remove':
+        readContact();
+        v.removed = !v.removed;
+        return draw(action('remove'));
+      case 'copy-prompt':
+        return copyPlan(false);
+      case 'copy-all':
+        return copyPlan(true);
       case 'correct':
+        delete v.plan;
         v.done = false;
         v.copy = '';
         v.message = 'Confirmation withdrawn.';
@@ -374,6 +446,10 @@
       if (v.draft.trim() && !globalThis.percheExamples.some((d) => d.draft === v.draft))
         showModal('replace', target);
       else fill(I.find(id).draft);
+    } else if (verb === 'step') {
+      v.plan.open = Number(id);
+      v.plan.result = '';
+      draw(action(key));
     } else if (verb === 'accept') {
       const reply = (v.s.replies[id] ??= { text: '' });
       reply.accepted = !reply.accepted;

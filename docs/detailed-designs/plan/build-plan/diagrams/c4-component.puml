@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Turn a summary into a build plan
+Person(user, "Author")
+System_Ext(env, "the system clipboard")
+Container_Boundary(tab, "perche · browser tab") {
+ Component(ui, "ui.js", "JavaScript", "shows one open prompt")
+ Component(app, "app.js", "JavaScript", "owns progress, history and copying")
+ Component(plan, "plan.js", "JavaScript", "fills the templates")
+}
+Rel(user, ui, "Opens and copies stages")
+Rel(ui, app, "Forwards actions")
+Rel(app, plan, "Passes the summary text")
+Rel(app, env, "Writes text")
+@enduml

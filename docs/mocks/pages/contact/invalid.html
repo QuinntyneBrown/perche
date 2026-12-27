@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Invalid · perché</title>
+<meta name="mock:screen" content="contact">
+<meta name="mock:kind" content="page">
+<meta name="mock:state" content="invalid">
+<meta name="mock:requirements" content="L2-015 L2-017 L2-018 L2-019 L2-031 L2-032 L2-033">
+<meta name="description" content="Contact · Invalid in the perché offline walkthrough.">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+</head>
+<body class="pc" data-mode="light">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="mock-bar" aria-label="Mock navigation">
+ <a href="../../index.html"><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Gallery</a>
+ <details><summary>Contact · Invalid</summary><div class="paper siblings"><a href="../../pages/contact/default.html">Default</a>
+<a href="../../pages/contact/empty.html">Empty</a>
+<a href="../../pages/contact/removed.html">Removed</a>
+<a href="../../pages/contact/invalid.html" aria-current="page">Invalid</a>
+<a href="../../pages/contact/limit.html">Limit</a>
+<a href="../../pages/contact/sending.html">Sending</a>
+<a href="../../pages/contact/failed.html">Failed</a>
+<a href="../../pages/contact/sent.html">Sent</a>
+<a href="../../pages/contact/paused.html">Paused</a>
+<a href="../../pages/contact/off.html">Off</a></div></details>
+ <span class="mock-note">Scripted interview · Use fictional text</span>
+</nav>
+<div id="surface" class="app" data-screen="contact" data-state="invalid">
+<header class="bar row apart"><span class="identity"><img class="light" alt="perché" src="../../../assets/logo-light.svg"><img class="dark" alt="perché" src="../../../assets/logo-dark.svg"></span><button type="button" data-action="theme" class="tool" aria-label="Use dark theme" title="Use dark theme"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20.98 13A9 9 0 1 1 11 3.02 7 7 0 0 0 20.98 13Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button></header>
+   <main id="main" class="wrap exchange contact">
+    <h1 tabindex="-1">Talk to Quinn.</h1>
+    <p class="lead">Check what you’re sending. You can change or remove anything.</p>
+    <form class="paper gap" novalidate autocomplete="on" aria-busy="false">
+     <label class="label" for="email">Email</label>
+     <input id="email" type="email" autocomplete="email" required aria-invalid="true" aria-describedby="email-error" value="ada@example">
+     <p class="error" role="alert" id="email-error">Enter one email address, such as name@example.com.</p>
+     <label class="label" for="name">Name (optional)</label>
+     <input id="name" autocomplete="name" maxlength="100" value="">
+     <div class="trap" aria-hidden="true"><label>Leave this empty <input id="website" tabindex="-1" autocomplete="off" value=""></label></div>
+     <div class="row apart"><label class="label" for="summary">What you’ll send</label><button type="button" data-action="remove" class="link" aria-label="Remove" title="Remove">Remove</button></div>
+     <textarea id="summary" rows="12" spellcheck="false" placeholder="Paste your summary or describe your project.">
+Draft
+An app that lets neighbours lend each other tools, so nobody buys a drill they use twice a year. People list what they own and borrowers pay a small fee.
+
+Decided
+Your starting point is “My building has 40 flats. I can list about 12 tools myself.” Starting in one place keeps handovers simple but limits the range of tools.
+- First listings: My building has 40 flats. I can list about 12 tools myself.
+- Reason to borrow: Start with costly or bulky tools: tile saws, ladders, carpet cleaners.
+- Who pays: Borrowers pay for each loan. Listing costs owners nothing.
+- Price of a loan: A weekend loan costs 10% of the tool’s price new.
+- Broken tools: The borrower pays for repairs, up to a value agreed before pickup.
+- Handover: The two people arrange the handover themselves in the first version.
+- When to stop: I’ll pick a number of loans for week eight and stop if we miss it.
+
+Not checked yet
+- Buying a costly tool is enough of a nuisance that people would rather borrow. To find out: Ask five neighbours about the last tool they bought for one job.
+- The price feels cheap to borrowers and fair to owners. To find out: Offer three real loans at that price before building anything.</textarea>
+
+     <p class="promise">This goes to Quinn by email so he can reply to you. The interview itself stays on your device.</p>
+
+     <button type="submit" class="primary">Send to Quinn</button>
+    </form>
+   </main>
+</div>
+<script src="../../assets/examples.js"></script>
+<script src="../../assets/prompts.js"></script>
+<script src="../../assets/interview.js"></script>
+<script src="../../assets/views.js"></script>
+<script src="../../assets/mock.js"></script>
+</body>
+</html>

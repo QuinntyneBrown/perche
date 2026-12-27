@@ -1,0 +1,21 @@
+@startuml
+title Structure — Turn a summary into a build plan
+skinparam classAttributeIconSize 0
+hide circle
+class "Confirmed review" as r {
+  +confirmed: boolean
+  +text: string
+}
+class "Build plan" as p {
+  +open: number
+  +copied: boolean[]
+  +result: string
+}
+class "Prompt" as q {
+  +title: string
+  +note: string
+  +text: string
+}
+p ..> r : written from
+p *-- "5" q
+@enduml
