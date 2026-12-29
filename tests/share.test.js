@@ -25,6 +25,7 @@ function png(path) {
   return { width: file.readUInt32BE(16), height: file.readUInt32BE(20), size: file.length };
 }
 
+// AC: 026.1 026.2
 test('L2-026: page source describes the shared link', () => {
   assert.equal(meta('og:type'), 'website');
   assert.equal(meta('og:site_name'), 'perché');
@@ -36,6 +37,7 @@ test('L2-026: page source describes the shared link', () => {
   assert.equal(meta('twitter:card'), 'summary_large_image');
 });
 
+// AC: 026.2 026.3
 test('L2-026: preview image matches its declared type and size', () => {
   const image = new URL(meta('og:image'));
   assert.equal(image.origin, new URL(link('canonical')).origin);
@@ -47,6 +49,7 @@ test('L2-026: preview image matches its declared type and size', () => {
   assert.ok(size < 600_000, 'WhatsApp ignores images of 600 KB or more');
 });
 
+// AC: 026.5
 test('L2-026: site icon is a square PNG', () => {
   const icon = link('apple-touch-icon');
   assert.ok(icon, 'expected an apple-touch-icon link');

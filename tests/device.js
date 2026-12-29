@@ -21,12 +21,27 @@ export async function device(page, outputs, status = 'available') {
     window.inputs = [];
     window.starts = 0;
     window.destroyed = 0;
+    window.aborts = 0;
     const model = {
-      availability: async () => status,
+      simulated: true,
+      async availability() {
+        if (status !== 'pending') return status;
+        status = 'downloadable';
+        return new Promise(resolve => { window.checked = resolve; });
+      },
       async create({ monitor, signal }) {
         window.starts++;
+        signal.addEventListener('abort', () => window.aborts++, { once: true });
         if (status.startsWith('download')) {
-          monitor({ addEventListener(_, notify) { notify({ loaded: 0.36 }); } });
+          const interrupted = outputs[0] === 'download failure';
+          monitor({ addEventListener(_, notify) {
+            window.progress = loaded => notify({ loaded });
+            window.progress(interrupted ? 0.64 : 0.36);
+          } });
+          if (interrupted) {
+            outputs.shift();
+            throw Error('Download interrupted');
+          }
           await new Promise((resolve, reject) => {
             window.finishDownload = () => { status = 'available'; resolve(); };
             signal.addEventListener('abort', () => reject(signal.reason));
@@ -47,15 +62,11 @@ export async function device(page, outputs, status = 'available') {
         };
       }
     };
-    Object.defineProperty(window, 'LanguageModel', { value: status === 'missing' ? undefined : model });
+    Object.defineProperty(window, 'LanguageModel', { configurable: false, value: status === 'missing' ? undefined : model });
   }, { outputs, status });
   await page.goto('/');
 }
 
-export const button = (page, name) => page.getByRole('button', { name, exact: true });
-export const draft = page => page.getByRole('textbox', { name: 'Your draft' });
-export const start = page => button(page, 'Start the interview');
-export const next = page => button(page, 'Send answers');
 export async function layout(page, name) {
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -68,16 +79,6 @@ export async function accessible(page) {
   expect(result.violations).toEqual([]);
 }
 
-// Answer the whole scripted interview and stop at the confirmed summary.
-export async function settle(page, { idea = 'Booking tool', answer = 'yes', assumptions = [], outputs = [] } = {}) {
-  const only = { ...first, decisions: [decision('who', 'First audience', 'Who first?', 'Five cafés.')] };
-  await device(page, [only, { ...final, assumptions }, ...outputs]);
-  await draft(page).fill(idea);
-  await start(page).click();
-  await page.getByRole('textbox').fill(answer);
-  await next(page).click();
-  await button(page, 'Yes, confirm this').click();
-}
 export const widths = [320, 375, 575, 576, 767, 768, 991, 992, 1023, 1024, 1199, 1200, 1440];
 export async function clipboard(page, denied = false) {
   await page.addInitScript(denied => Object.defineProperty(navigator, 'clipboard', { value: {

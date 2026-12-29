@@ -22,6 +22,7 @@ function setup({ settings = env, fail = 0, clock = { now: Date.UTC(2026, 0, 1, 1
   return { post, sent, logged, clock };
 }
 
+// AC: 034.1 034.3 034.4
 test('L2-034: a valid enquiry becomes one plain text email', async () => {
   const { post, sent, logged } = setup();
   const summary = 'Draft\n<b>Lend</b> tools & "more"\n\nDecided\n- Who: Ada';
@@ -38,12 +39,14 @@ test('L2-034: a valid enquiry becomes one plain text email', async () => {
   assert.doesNotMatch(logged.join('\n'), /ada|Lend/i);
 });
 
+// AC: 034.1
 test('L2-034: email alone is enough', async () => {
   const { post, sent } = setup();
   assert.equal((await post(form({ name: '', summary: '' }))).status, 200);
   assert.match(sent[0].text, /No summary/);
 });
 
+// AC: 034.2
 test('L2-034: reject line breaks, address lists and malformed fields', async () => {
   const { post, sent } = setup();
   for (const over of [
@@ -56,6 +59,7 @@ test('L2-034: reject line breaks, address lists and malformed fields', async () 
   assert.equal(sent.length, 0);
 });
 
+// AC: 034.5
 test('L2-034: missing settings refuse the enquiry', async () => {
   for (const key of Object.keys(env)) {
     const { post, sent } = setup({ settings: { ...env, [key]: '' } });
@@ -64,6 +68,7 @@ test('L2-034: missing settings refuse the enquiry', async () => {
   }
 });
 
+// AC: 034.6
 test('L2-034: a provider failure is reported without details and can be retried', async () => {
   const { post, sent, logged } = setup({ fail: 1 });
   const reply = await post(form());
@@ -74,6 +79,7 @@ test('L2-034: a provider failure is reported without details and can be retried'
   assert.equal(sent.length, 1);
 });
 
+// AC: 035.1 035.2 035.5
 test('L2-035: refuse bots, oversized messages and foreign forms', async () => {
   const { post, sent } = setup();
   assert.equal((await post(form({ website: 'https://spam.example' }))).status, 400);
@@ -86,6 +92,7 @@ test('L2-035: refuse bots, oversized messages and foreign forms', async () => {
   assert.equal((await post(form({ summary: 'é'.repeat(limits.summary) }), 'application/json; charset=utf-8')).status, 200);
 });
 
+// AC: 035.4
 test('L2-035: a repeated form is sent once, even at the same moment', async () => {
   const { post, sent } = setup();
   const replies = await Promise.all([post(form()), post(form())]);
@@ -94,6 +101,7 @@ test('L2-035: a repeated form is sent once, even at the same moment', async () =
   assert.equal(sent.length, 1);
 });
 
+// AC: 035.3
 test('L2-035: a daily cap resets at midnight UTC and ignores failures', async () => {
   const { post, sent, clock } = setup({ fail: 1 });
   assert.equal((await post(form())).status, 502);
@@ -105,6 +113,7 @@ test('L2-035: a daily cap resets at midnight UTC and ignores failures', async ()
   assert.equal((await post(form({ id: id(999) }))).status, 200);
 });
 
+// AC: 031.4
 test('L2-034: deployment carries the API and no address or key', async () => {
   const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
   const workflow = await read('.github/workflows/publish.yml');
